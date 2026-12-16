@@ -1632,6 +1632,14 @@ a {
   color: rgba(255, 255, 255, 0.88);
 }
 
+/* 事業者情報リンクは、©表記の並びに静かに置く（目立たせない） */
+.footer-inner p a {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .case {
   padding: clamp(2.5rem, 7vw, 4rem) 0 clamp(3rem, 8vw, 5rem);
   /* 下の濃い緑を少し浅く（本文が続くため） */
@@ -2563,7 +2571,7 @@ body.lightbox-open {
   color: var(--brand-deep);
 }
 
-/* 連絡先：公式LINEボタン（白地・緑文字 #06C755・高さ56px・文字17px） */
+/* 連絡先：公式LINEボタン（白地・落ち着いた緑 #07883e の文字と枠・高さ56px・文字17px） */
 .contact-line-btn {
   display: inline-flex;
   align-items: center;
@@ -2571,8 +2579,8 @@ body.lightbox-open {
   min-height: 56px;
   padding: 0 34px;
   background: #fff;
-  color: #06C755;
-  border: 2px solid #06C755;
+  color: #07883e;
+  border: 2px solid #07883e;
   border-radius: 999px;
   font-size: 17px;
   font-weight: 700;

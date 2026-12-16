@@ -2484,3 +2484,281 @@ body.lightbox-open {
     }
   }
 }
+
+/* =========================================================
+   入口形への組み直しに伴う追記（2026-12-16）
+   トップ＝入口（ヒーロー＋行き先3つ＋連絡先）
+   工房とは＝別ページ（about.html）
+   ========================================================= */
+
+/* ヒーロー：写真とコピーを重ねず、縦に積む */
+.hero-stage--plain {
+  display: block;
+  aspect-ratio: auto;
+}
+
+.hero-stage--plain .hero-photo {
+  height: auto;
+}
+
+.hero-stage--plain .hero-copy {
+  min-height: 0;
+  padding: 1.75rem 1.25rem 2rem;
+}
+
+.hero-catch {
+  margin: 1rem auto 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1f3d18;
+}
+
+/* 行き先カード（3つだけを大きく置く） */
+.door-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.door-link {
+  display: block;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.door-link:hover,
+.door-link:focus-visible {
+  border-color: var(--brand);
+  outline: none;
+}
+
+.door-link h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.door-link p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.door-go {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--brand-deep);
+}
+
+/* 連絡先：公式LINEボタン（白地・緑文字 #06C755・高さ56px・文字17px） */
+.contact-line-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 34px;
+  background: #fff;
+  color: #06C755;
+  border: 2px solid #06C755;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.contact-line-btn:hover {
+  opacity: 0.92;
+}
+
+/* 連絡先：メールアドレスのリンク */
+.contact-email {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.contact-email a {
+  color: var(--brand-deep);
+  text-underline-offset: 0.2em;
+  word-break: break-all;
+}
+
+/* 緑の帯の中では白にして読めるようにする */
+.contact-band .contact-email a {
+  color: #fff;
+}
+
+/* 行き先カード：カード全体がリンクだと分かる見せ方 */
+.door-link {
+  box-shadow: 0 1px 4px rgba(31, 41, 32, 0.1);
+  cursor: pointer;
+}
+
+.door-go::after {
+  content: " →";
+}
+
+/* 「工房とは」ページの3つの姿勢：旧ヒーロー用の遅延アニメーションを外し、常時表示にする */
+.js .hero-value-list li {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* フッターの事業者情報 */
+.footer-biz {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.footer-biz p {
+  margin: 0;
+}
+
+.footer-biz-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.footer-biz a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+/* 工房とはページ：小見出し */
+.about h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 2rem 0 0.75rem;
+}
+
+/* お囃子アコーディオン（現行WPテーマから移植） */
+.about-ohayashi-acc {
+  margin-top: 2.5rem;
+}
+
+.about-ohayashi-acc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.about-ohayashi-acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-ohayashi-acc summary::after {
+  content: "＋";
+  flex: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #2d6a36;
+}
+
+.about-ohayashi-acc[open ] summary::after {
+  content: "－";
+}
+
+.about-ohayashi-in {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-top: 0.8rem;
+}
+
+.about-ohayashi-in img {
+  flex: none;
+  width: 45%;
+  height: auto;
+  border-radius: 0.6rem;
+  margin: 0;
+}
+
+.about-ohayashi-in p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.8;
+}
+
+@media (max-width: 40rem) {
+  .about-ohayashi-in {
+    flex-direction: column;
+  }
+
+  .about-ohayashi-in img {
+    width: 100%;
+  }
+}
+
+/* ヒーロー一文：肩書き行と本文の間に余白（2026-12-16 本人指示） */
+.hero-lead-role {
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* ヒーローの整え直し（2026-12-16 本人「ぐちゃっとしている」への対応） */
+.hero-copy {
+  padding: 34px 22px 30px;
+}
+.hero-copy h1 {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-bottom: 20px;
+}
+.hero-copy .hero-catch {
+  font-size: 27px;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  margin-bottom: 26px;
+}
+.hero-copy .hero-lead {
+  font-size: 15px;
+  line-height: 2.05;
+  color: #46523f;
+}
+.hero-lead-role {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #5c6b52;
+  margin-bottom: 14px;
+}
+
+/* 強弱の段階（2026-12-16 本人指示）：キャッチ→肩書き太字→本文 */
+.hero-lead-role {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #2f4423;
+}
+
+/* ヒーロー一文を一つの文に統合（2026-12-16 本人案） */
+.hero-lead-role {
+  display: inline;
+  margin-bottom: 0;
+}

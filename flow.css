@@ -1,0 +1,189 @@
+/* アーチデザイン工房 統合サイト（本番組み込み用ステージング）
+   色調：現行ポートフォリオのリーフグリーンに統一。
+   まとめ節だけ、画面共有用1枚ページの濃いネイビー＋アンバーを例外として維持。 */
+:root {
+  --bg: #fcfdfb;
+  --bg-soft: #f3f8ef;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #3d4a3a;
+  --brand: #399d26;
+  --brand-deep: #2d7a1e;
+  --line: rgba(57, 157, 38, 0.28);
+  --navy: #0d1117;
+  --navy-card: #171f2b;
+  --navy-line: #2a3442;
+  --amber: #ffb020;
+  --amber-ink: #1a1400;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand-deep); }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.site-header .inner {
+  max-width: 880px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: bold; font-size: 19px; color: var(--ink);
+  text-decoration: none; letter-spacing: .04em;
+}
+.brand span { color: var(--brand); }
+.site-header nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.site-header nav a {
+  text-decoration: none; font-size: 14px; font-weight: bold; color: var(--muted);
+  padding: 6px 10px; border-radius: 999px;
+}
+.site-header nav a:hover { background: var(--bg-soft); color: var(--brand-deep); }
+
+/* ---------- レイアウト ---------- */
+.wrap { max-width: 880px; margin: 0 auto; padding: 8px 20px 56px; }
+.sec { margin: 56px 0; }
+.slabel {
+  font-size: 12px; letter-spacing: .18em; color: var(--brand-deep);
+  font-weight: bold; text-transform: uppercase; margin: 0 0 8px;
+}
+h1, h2 { font-family: var(--font-display); line-height: 1.45; }
+h1 { font-size: 28px; margin: 22px 0 12px; }
+h2 { font-size: 23px; margin: 34px 0 10px; }
+h1.big, h2.big { line-height: 1.45; margin: 0 0 16px; }
+h1.big { font-size: clamp(28px, 6vw, 38px); }
+h2.big { font-size: clamp(24px, 5vw, 31px); }
+h3.subh { font-size: 16px; margin: 24px 0 6px; color: var(--brand-deep); }
+p { margin: 8px 0; }
+.catch { font-size: 21px; font-weight: bold; margin: 10px 0; line-height: 1.6; }
+
+/* ---------- 入口：ヒーロー ---------- */
+.hero { padding: 40px 0 8px; }
+.hero p { line-height: 1.9; }
+
+/* ---------- 入口：悩み ---------- */
+ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
+
+/* ---------- 入口：サービスカード ---------- */
+.card {
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); padding: 22px; margin: 16px 0;
+  box-shadow: 0 2px 10px rgba(45, 122, 30, 0.06);
+}
+.card .num { font-size: 24px; font-weight: bold; color: var(--brand); font-family: var(--font-display); }
+.card h3 { font-size: 19px; margin: 6px 0 8px; }
+.card p { margin: 6px 0; }
+.card .price-line { font-weight: bold; }
+
+/* ---------- 共通部品 ---------- */
+.box {
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); padding: 16px 18px; margin: 12px 0;
+}
+.box p { margin: 6px 0; }
+.free {
+  border: 2px solid var(--brand); border-radius: 12px;
+  background: var(--bg-soft); padding: 16px 18px; margin: 14px 0; font-weight: bold;
+}
+table.price { width: 100%; border-collapse: collapse; background: var(--surface); margin: 12px 0; }
+table.price th, table.price td {
+  border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top;
+}
+table.price th { background: var(--bg-soft); width: 42%; }
+.btn {
+  display: block; background: var(--brand-deep); color: #fff; border-radius: 999px;
+  padding: 14px 20px; text-align: center; text-decoration: none; font-weight: bold; margin: 12px 0;
+}
+.btn:hover { background: var(--brand); }
+.btn.sub { background: #fff; color: var(--brand-deep); border: 2px solid var(--brand-deep); }
+.btn.sub:hover { background: var(--bg-soft); }
+.step {
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); padding: 12px 16px; margin: 10px 0;
+}
+.step b { margin-right: 10px; color: var(--brand-deep); }
+.linkline { font-size: 14px; color: var(--muted); margin: 8px 0 16px; }
+.note { font-size: 14px; color: var(--muted); }
+
+/* ---------- アプリ：まんが置き場（画像差し込み用セクション） ---------- */
+.manga-slot { margin: 28px 0; }
+.manga-slot img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.manga-panel { margin: 18px 0 0; }
+.manga-comment {
+  margin: 0; padding: 14px 18px 16px;
+  border-left: 4px solid var(--brand);
+  background: var(--bg-soft); border-radius: 0 0 12px 12px;
+  line-height: 1.85;
+}
+
+/* ---------- まとめ（入口下部／ネイビー＋アンバー・大きい字） ---------- */
+.summary-band {
+  background: var(--navy); color: #f4f6f8;
+  margin: 64px calc(50% - 50vw) 0;
+  padding: 64px calc(50vw - 50%) 72px;
+}
+.summary-band .slabel { color: var(--amber); }
+.summary-band h2.big { color: #f4f6f8; font-size: clamp(28px, 5.5vw, 40px); }
+.summary-band h3.grp {
+  font-size: 19px; color: var(--amber); margin: 36px 0 6px;
+  font-family: var(--font-display);
+}
+.summary-band .lead { font-size: 17px; color: #c3ccd6; max-width: 760px; }
+.summary-band .lead strong { color: #f4f6f8; }
+.prow {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; align-items: center;
+  background: var(--navy-card); border: 1px solid var(--navy-line);
+  border-radius: 14px; padding: 18px 20px; margin: 12px 0;
+}
+.prow h4 { margin: 0; font-size: 19px; }
+.prow h4 small { display: block; font-size: 13px; color: var(--amber); letter-spacing: .06em; margin-bottom: 3px; }
+.prow p { margin: 4px 0 0; color: #c3ccd6; font-size: 15px; }
+.prow .yen {
+  font-weight: 900; font-size: clamp(24px, 4.5vw, 34px); white-space: nowrap; text-align: right; line-height: 1.15;
+}
+.prow .yen small { display: block; font-size: 13px; color: #8b96a5; font-weight: 700; margin-top: 4px; }
+.prow.featured { border-color: var(--amber); box-shadow: inset 4px 0 0 var(--amber); }
+.summary-band .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+@media (max-width: 900px) { .summary-band .flow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .summary-band .flow { grid-template-columns: 1fr; } .prow { grid-template-columns: 1fr; } .prow .yen { text-align: left; } }
+.summary-band .fstep { background: var(--navy-card); border: 1px solid var(--navy-line); border-radius: 14px; padding: 20px; }
+.summary-band .fstep .n { font-size: 13px; font-weight: 900; letter-spacing: .12em; color: var(--amber); }
+.summary-band .fstep h4 { margin: 8px 0 6px; font-size: 18px; }
+.summary-band .fstep p { margin: 0; color: #c3ccd6; font-size: 14.5px; }
+.summary-band .fstep.free-step { border-color: var(--amber); }
+.summary-band .closing {
+  margin-top: 40px; text-align: center; padding: 40px 20px;
+  border-radius: 14px; background: var(--navy-card); border: 1px solid var(--navy-line);
+}
+.summary-band .closing .big {
+  font-family: var(--font-display); font-weight: bold;
+  font-size: clamp(24px, 4.5vw, 38px); line-height: 1.4;
+}
+.summary-band .closing .big span { color: var(--amber); }
+.summary-band .closing p { color: #c3ccd6; margin: 16px auto 0; max-width: 640px; font-size: 16px; }
+.summary-band .closing .sig { margin-top: 24px; font-weight: 900; font-size: 15px; letter-spacing: .06em; }
+.summary-band .closing .sig small { display: block; color: #8b96a5; font-weight: 700; margin-top: 4px; }
+
+/* ---------- 入口の最後の小さな診断リンク（脇道） ---------- */
+.diag-sidepath { font-size: 14px; color: var(--muted); margin: 28px 0 0; text-align: center; }
+
+/* ---------- フッター ---------- */
+.site-footer {
+  border-top: 1px solid var(--line); background: var(--bg-soft); margin-top: 0;
+}
+.site-footer .inner { max-width: 880px; margin: 0 auto; padding: 22px 20px 30px; }
+.site-footer nav { line-height: 2.1; font-size: 14px; }
+.site-footer nav a { color: var(--brand-deep); margin-right: 14px; text-decoration: none; font-weight: bold; }
+.site-footer .fname { font-family: var(--font-display); font-weight: bold; margin-bottom: 6px; }

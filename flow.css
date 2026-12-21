@@ -210,5 +210,5 @@ table.price.p3 th:first-child { width: 24%; }
 table.price.p3 td.yen { font-weight: bold; white-space: nowrap; }
 @media (max-width: 520px) { table.price.p3 td.yen { white-space: normal; } }
 .qa { border-bottom: 1px solid var(--line); padding: 4px 0 10px; margin: 14px 0; }
-.qa h3 { font-size: 17px; margin: 8px 0 4px; color: var(--brand-deep); }
+.qa h3 { font-size: 17px; margin: 8px 0 4px; color: var(--ink); }
 .qa p { margin: 4px 0; }

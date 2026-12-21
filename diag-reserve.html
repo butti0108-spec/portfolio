@@ -80,6 +80,9 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 
 <div class="diag">
 
+  <div class="progress-row"><span id="prog-text"><b>質問 0</b> / 5</span></div>
+  <div class="steps-dots" id="prog-steps"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+
   <!-- START -->
   <section id="screen-start">
     <p class="lead">お店の予約受付を仕組み化したい方へ。今の予約の受け方を教えてください。工房の仕組みで対応できるかどうか、その場で分かります。</p>
@@ -90,8 +93,6 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 
   <!-- QUIZ -->
   <section id="screen-quiz" class="hidden">
-    <div class="progress-row"><span id="prog-text"><b>質問 1</b> / 5</span></div>
-    <div class="steps-dots" id="prog-steps"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
     <p class="q-label" id="q-label">質問 1</p>
     <h2 class="q" id="q-title"></h2>
     <p class="q-sub" id="q-sub"></p>
@@ -200,12 +201,16 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
   function show(name){ Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k!==name); }); window.scrollTo(0,0); }
   function optOf(qi){ var q = QUESTIONS[qi]; return q.options.filter(function(o){ return o.v===state.answers[q.key]; })[0]; }
 
+  function setProgress(n){
+    $("prog-text").innerHTML = "<b>質問 " + n + "</b> / 5";
+    var dots = $("prog-steps").children;
+    for(var i=0;i<dots.length;i++){ dots[i].className = n>=5 ? "done" : (i < n-1 ? "done" : (i===n-1 ? "cur" : "")); }
+  }
+
   function renderQ(){
     var q = QUESTIONS[state.step];
     var n = state.step+1;
-    $("prog-text").innerHTML = "<b>質問 " + n + "</b> / 5";
-    var dots = $("prog-steps").children;
-    for(var i=0;i<dots.length;i++){ dots[i].className = i < state.step ? "done" : (i===state.step ? "cur" : ""); }
+    setProgress(n);
     $("q-label").textContent = "質問 " + n + " / 5";
     $("q-title").textContent = q.title;
     $("q-sub").textContent = q.sub || "";
@@ -280,6 +285,7 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
     $("actions-over").classList.toggle("hidden", verdict !== "over");
     $("copied-msg").classList.remove("show");
     $("btn-copy").textContent = "結果をコピーする";
+    setProgress(5);
     show("result");
   }
 
@@ -307,11 +313,12 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 
   $("btn-start").addEventListener("click", function(){ state.step = 0; show("quiz"); renderQ(); });
   $("btn-back").addEventListener("click", function(){
-    if(state.step > 0){ state.step--; renderQ(); } else { show("start"); }
+    if(state.step > 0){ state.step--; renderQ(); } else { setProgress(0); show("start"); }
   });
   $("btn-restart").addEventListener("click", function(e){
     e.preventDefault();
     state = { step:0, answers:{} };
+    setProgress(0);
     show("start");
   });
   $("btn-copy").addEventListener("click", function(){

@@ -55,11 +55,15 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 .price-note b{display:block;font-size:14.5px;color:var(--brand-deep);margin-bottom:2px}
 .price-note .est-total{font-weight:900;color:var(--ink)}
 .actions{display:grid;gap:10px;margin-top:20px}
+#btn-copy{background:var(--surface);color:var(--brand-deep);border:2px solid var(--brand-deep)}
+#btn-copy:hover{background:var(--bg-soft)}
 .copied{display:none;text-align:center;font-weight:800;color:var(--brand-deep);font-size:15px;margin:2px 0 0}
 .copied.show{display:block}
-.alt-label{font-size:15px;font-weight:800;color:var(--brand-deep);margin:8px 0 0;text-align:center}
-.consult-line{text-align:center;font-size:15.5px;margin:10px 0 0}
-.restart{display:block;text-align:center;margin:22px auto 0;color:var(--brand-deep);font-weight:700;font-size:16px;padding:12px;min-height:48px}
+.alt-label{font-size:15px;font-weight:800;color:var(--brand-deep);margin:22px 0 0;text-align:center}
+.alt-label+.btn{margin-top:0}
+.consult-line{text-align:center;font-size:15.5px;margin:10px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.consult-line a{font-weight:800}
+.restart{display:block;text-align:center;margin:22px auto 0;color:var(--ink);font-weight:800;font-size:16px;padding:12px;min-height:48px}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>

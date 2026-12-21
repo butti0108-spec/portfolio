@@ -4,11 +4,15 @@
 :root {
   --bg: #fcfdfb;
   --bg-soft: #f3f8ef;
+  --bg-mid: #dcead1;
+  --bg-deep: #b7d4a4;
+  --bg-end: #8fbf78;
   --surface: #ffffff;
   --ink: #111111;
   --muted: #3d4a3a;
   --brand: #399d26;
   --brand-deep: #2d7a1e;
+  --brand-bright: #45be2e;
   --line: rgba(57, 157, 38, 0.28);
   --navy: #0d1117;
   --navy-card: #171f2b;
@@ -23,7 +27,16 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: var(--bg);
+  font-size: 1rem;
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    var(--bg-soft) 22%,
+    var(--bg-mid) 52%,
+    var(--bg-deep) 78%,
+    var(--bg-end) 100%
+  );
   color: var(--ink);
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
@@ -47,7 +60,7 @@ a { color: var(--brand-deep); }
 .brand span { color: var(--brand); }
 .site-header nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
 .site-header nav a {
-  text-decoration: none; font-size: 14px; font-weight: bold; color: var(--muted);
+  text-decoration: none; font-size: 15px; font-weight: bold; color: var(--muted);
   padding: 6px 10px; border-radius: 999px;
 }
 .site-header nav a:hover { background: var(--bg-soft); color: var(--brand-deep); }
@@ -56,12 +69,16 @@ a { color: var(--brand-deep); }
 .wrap { max-width: 880px; margin: 0 auto; padding: 8px 20px 56px; }
 .sec { margin: 56px 0; }
 .slabel {
-  font-size: 12px; letter-spacing: .18em; color: var(--brand-deep);
-  font-weight: bold; text-transform: uppercase; margin: 0 0 8px;
+  font-size: 14.5px; letter-spacing: .14em; color: var(--brand-deep);
+  font-weight: bold; text-transform: uppercase; margin: 0 0 10px;
 }
 h1, h2 { font-family: var(--font-display); line-height: 1.45; }
-h1 { font-size: 28px; margin: 22px 0 12px; }
-h2 { font-size: 23px; margin: 34px 0 10px; }
+h1 { font-size: clamp(1.75rem, 4.5vw, 2.3rem); margin: 22px 0 12px; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 38px 0 12px; }
+h2:not(.big):not(.q)::after {
+  content: ""; display: block; width: 2.5rem; height: 3px;
+  margin-top: 0.55rem; background: var(--brand-deep);
+}
 h1.big, h2.big { line-height: 1.45; margin: 0 0 16px; }
 h1.big { font-size: clamp(28px, 6vw, 38px); }
 h2.big { font-size: clamp(24px, 5vw, 31px); }
@@ -79,7 +96,7 @@ ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
 /* ---------- 入口：サービスカード ---------- */
 .card {
   border: 1px solid var(--line); border-radius: 14px;
-  background: var(--surface); padding: 22px; margin: 16px 0;
+  background: var(--surface); padding: 24px; margin: 18px 0;
   box-shadow: 0 2px 10px rgba(45, 122, 30, 0.06);
 }
 .card .num { font-size: 24px; font-weight: bold; color: var(--brand); font-family: var(--font-display); }
@@ -90,7 +107,7 @@ ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
 /* ---------- 共通部品 ---------- */
 .box {
   border: 1px solid var(--line); border-radius: 12px;
-  background: var(--surface); padding: 16px 18px; margin: 12px 0;
+  background: var(--surface); padding: 18px 20px; margin: 14px 0;
 }
 .box p { margin: 6px 0; }
 .free {
@@ -99,23 +116,23 @@ ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
 }
 table.price { width: 100%; border-collapse: collapse; background: var(--surface); margin: 12px 0; }
 table.price th, table.price td {
-  border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top;
+  border: 1px solid var(--line); padding: 12px 14px; text-align: left; vertical-align: top;
 }
 table.price th { background: var(--bg-soft); width: 42%; }
 .btn {
   display: block; background: var(--brand-deep); color: #fff; border-radius: 999px;
-  padding: 14px 20px; text-align: center; text-decoration: none; font-weight: bold; margin: 12px 0;
+  padding: 15px 22px; text-align: center; text-decoration: none; font-weight: bold; font-size: 1rem; margin: 12px 0;
 }
 .btn:hover { background: var(--brand); }
 .btn.sub { background: #fff; color: var(--brand-deep); border: 2px solid var(--brand-deep); }
 .btn.sub:hover { background: var(--bg-soft); }
 .step {
   border: 1px solid var(--line); border-radius: 10px;
-  background: var(--surface); padding: 12px 16px; margin: 10px 0;
+  background: var(--surface); padding: 14px 18px; margin: 12px 0;
 }
 .step b { margin-right: 10px; color: var(--brand-deep); }
-.linkline { font-size: 14px; color: var(--muted); margin: 8px 0 16px; }
-.note { font-size: 14px; color: var(--muted); }
+.linkline { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
+.note { font-size: 14.5px; color: var(--muted); }
 
 /* ---------- アプリ：まんが置き場（画像差し込み用セクション） ---------- */
 .manga-slot { margin: 28px 0; }
@@ -148,20 +165,20 @@ table.price th { background: var(--bg-soft); width: 42%; }
   border-radius: 14px; padding: 18px 20px; margin: 12px 0;
 }
 .prow h4 { margin: 0; font-size: 19px; }
-.prow h4 small { display: block; font-size: 13px; color: var(--amber); letter-spacing: .06em; margin-bottom: 3px; }
-.prow p { margin: 4px 0 0; color: #c3ccd6; font-size: 15px; }
+.prow h4 small { display: block; font-size: 14.5px; color: var(--amber); letter-spacing: .06em; margin-bottom: 3px; }
+.prow p { margin: 4px 0 0; color: #c3ccd6; font-size: 16px; }
 .prow .yen {
   font-weight: 900; font-size: clamp(24px, 4.5vw, 34px); white-space: nowrap; text-align: right; line-height: 1.15;
 }
-.prow .yen small { display: block; font-size: 13px; color: #8b96a5; font-weight: 700; margin-top: 4px; }
+.prow .yen small { display: block; font-size: 14.5px; color: #8b96a5; font-weight: 700; margin-top: 4px; }
 .prow.featured { border-color: var(--amber); box-shadow: inset 4px 0 0 var(--amber); }
 .summary-band .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
 @media (max-width: 900px) { .summary-band .flow { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .summary-band .flow { grid-template-columns: 1fr; } .prow { grid-template-columns: 1fr; } .prow .yen { text-align: left; } }
 .summary-band .fstep { background: var(--navy-card); border: 1px solid var(--navy-line); border-radius: 14px; padding: 20px; }
-.summary-band .fstep .n { font-size: 13px; font-weight: 900; letter-spacing: .12em; color: var(--amber); }
+.summary-band .fstep .n { font-size: 14.5px; font-weight: 900; letter-spacing: .12em; color: var(--amber); }
 .summary-band .fstep h4 { margin: 8px 0 6px; font-size: 18px; }
-.summary-band .fstep p { margin: 0; color: #c3ccd6; font-size: 14.5px; }
+.summary-band .fstep p { margin: 0; color: #c3ccd6; font-size: 15.5px; }
 .summary-band .fstep.free-step { border-color: var(--amber); }
 .summary-band .closing {
   margin-top: 40px; text-align: center; padding: 40px 20px;
@@ -173,18 +190,18 @@ table.price th { background: var(--bg-soft); width: 42%; }
 }
 .summary-band .closing .big span { color: var(--amber); }
 .summary-band .closing p { color: #c3ccd6; margin: 16px auto 0; max-width: 640px; font-size: 16px; }
-.summary-band .closing .sig { margin-top: 24px; font-weight: 900; font-size: 15px; letter-spacing: .06em; }
-.summary-band .closing .sig small { display: block; color: #8b96a5; font-weight: 700; margin-top: 4px; }
+.summary-band .closing .sig { margin-top: 24px; font-weight: 900; font-size: 16px; letter-spacing: .06em; }
+.summary-band .closing .sig small { display: block; color: #8b96a5; font-weight: 700; font-size: 14.5px; margin-top: 4px; }
 
 /* ---------- 入口の最後の小さな診断リンク（脇道） ---------- */
-.diag-sidepath { font-size: 14px; color: var(--muted); margin: 28px 0 0; text-align: center; }
+.diag-sidepath { font-size: 15px; color: var(--muted); margin: 28px 0 0; text-align: center; }
 
 /* ---------- フッター ---------- */
 .site-footer {
   border-top: 1px solid var(--line); background: var(--bg-soft); margin-top: 0;
 }
 .site-footer .inner { max-width: 880px; margin: 0 auto; padding: 22px 20px 30px; }
-.site-footer nav { line-height: 2.1; font-size: 14px; }
+.site-footer nav { line-height: 2.1; font-size: 15px; }
 .site-footer nav a { color: var(--brand-deep); margin-right: 14px; text-decoration: none; font-weight: bold; }
 .site-footer .fname { font-family: var(--font-display); font-weight: bold; margin-bottom: 6px; }
 

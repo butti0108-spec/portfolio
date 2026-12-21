@@ -665,6 +665,10 @@ a {
   padding-bottom: 1.25rem;
 }
 
+.doors {
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
 .works {
   padding-top: 1.25rem;
 }

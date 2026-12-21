@@ -161,11 +161,11 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
   ];
 
   var PLANS = {
-    A:{ name:"Aプラン", price:50000, feature:"記録＋CSV入出力", anchor:"plan-a",
+    A:{ name:"Aプラン", price:50000, feature:"記録＋CSV入出力", anchor:"app-a.html",
         desc:"スマホで記録して残すための基本プランです。記録の入出力はCSV（表計算ソフトで開ける形式）に対応します。" },
-    B:{ name:"Bプラン", price:80000, feature:"集計・グラフ・帳票PDFつき", anchor:"plan-b",
+    B:{ name:"Bプラン", price:80000, feature:"集計・グラフ・帳票PDFつき", anchor:"app-b.html",
         desc:"記録に加えて、集計やグラフで見たり、帳票やPDFにして出したりできるプランです。" },
-    C:{ name:"Cプラン", price:100000, feature:"今の状況が分かり、次にやることが出てくる", anchor:"plan-c",
+    C:{ name:"Cプラン", price:100000, feature:"今の状況が分かり、次にやることが出てくる", anchor:"app-c.html",
         desc:"記録・集計に加えて、今の状況を確認したり、次にやることをお知らせしたりできるプランです。入力した項目どうしもつながるので、入力の手間が減ります。" }
   };
   var LINKAGE = { name:"連携オプション", price:50000, feature:"スマホとパソコンで同じ内容を見たり直したりできる" };
@@ -254,7 +254,7 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
     });
     $("r-estimate").innerHTML = lines.join("<br>") + '<br><span class="est-total">合計（税込）： ' + yen(r.total) + "</span><br>" + ESTIMATE_NOTE;
     var lp = $("link-plan");
-    lp.href = "app.html#" + r.plan.anchor;
+    lp.href = r.plan.anchor;
     lp.textContent = r.plan.name + "の詳細はこちら";
     $("copied-msg").classList.remove("show");
     $("btn-copy").textContent = "結果をコピーする";

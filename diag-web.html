@@ -192,21 +192,21 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
     if(ans(3) === "self"){
       plan = "ご自身で更新できる仕組みプラン"; lineLabel = "ご自身で更新できる仕組みプラン";
       desc = "公開後もご自身で文章や写真を直せる仕組みで作ります。基本プランとの合算ではなく、このプランの総額です。";
-      anchor = "plan-50000";
+      anchor = "web-50000.html";
       var base = 50000;
     } else if(ans(2) === "self"){
       plan = "ご自身で作るプラン"; lineLabel = "ご自身で作るプラン（公開のみ）";
       desc = "文章や画像の入れ替えをご自身で行うプランです。公開後の修正は、その都度工房へご依頼いただけます。";
-      anchor = "plan-5000";
+      anchor = "web-5000.html";
       base = 5000;
     } else {
       plan = "お任せプラン"; lineLabel = "お任せプラン";
       desc = "文章や画像の入れ替えを工房が代行するプランです。公開後の修正は、その都度工房へご依頼いただけます。";
-      anchor = "plan-20000";
+      anchor = "web-20000.html";
       base = 20000;
     }
     var support = (ans(4) === "yes");
-    if(support){ desc += " サポート付きです。"; if(anchor === "plan-5000") anchor = "plan-10000"; if(anchor === "plan-50000") anchor = "plan-55000"; }
+    if(support){ desc += " サポート付きです。"; if(anchor === "web-5000.html") anchor = "web-10000.html"; if(anchor === "web-50000.html") anchor = "web-55000.html"; }
     var lines = [{ label:lineLabel, price:base }];
     if(support) lines.push({ label:SUPPORT_LABEL, price:5000 });
     if(state.q6.pages) lines.push({ label:"ページの追加（" + state.pageCount + "ページ × 10,000円）", price:10000 * state.pageCount });
@@ -286,7 +286,8 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
     var lines = r.lines.map(function(l){ return "・" + l.label + "： " + yen(l.price); });
     $("r-estimate").innerHTML = lines.join("<br>") + '<br><span class="est-total">合計（税込）： ' + yen(r.total) + "</span><br>" + ESTIMATE_NOTE;
     var lp = $("link-plan");
-    lp.href = "web.html#" + r.anchor;
+    lp.href = r.anchor;
+    lp.textContent = r.plan + "の詳細はこちら";
     $("copied-msg").classList.remove("show");
     $("btn-copy").textContent = "結果をコピーする";
     setProgress(6);

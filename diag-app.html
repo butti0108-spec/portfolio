@@ -8,6 +8,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="flow.css">
+<style>
+/* ---------- アプリ診断（予約システム診断の確定形に統一した部品） ---------- */
+.diag{max-width:640px;margin:0 auto}
+.diag button{font-family:inherit}
+.diag .lead{color:var(--muted);font-size:15px;margin:0 0 18px}
+.num-badge{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:4px 0 18px}
+.num-badge b{font-size:30px;color:var(--brand-deep);line-height:1;font-family:var(--font-display)}
+.num-badge span{font-size:14px;font-weight:700;line-height:1.4}
+.diag .btn{border:0;cursor:pointer;font-size:16px;width:100%}
+.free-note{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);margin:6px 0 8px}
+.progress-row b{color:var(--brand-deep);font-size:14px}
+.steps-dots{display:flex;gap:8px;margin:2px 0 20px}
+.steps-dots span{flex:0 0 28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps-dots span.done{background:var(--brand);border-color:var(--brand);color:#fff}
+.steps-dots span.cur{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.q-label{font-size:13px;font-weight:800;color:var(--brand-deep);letter-spacing:.04em;margin:0 0 4px}
+h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
+.q-sub{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:16px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.5;min-height:48px}
+.opt small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+.opt:active{border-color:var(--brand-deep)}
+.opt.sel{border-color:var(--brand-deep);background:var(--bg-soft)}
+.opt .box{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid #b9c4ae;margin-top:2px;display:flex;align-items:center;justify-content:center;background:#fff;padding:0}
+.opt.sel .box{border-color:var(--brand-deep);background:var(--brand-deep);color:#fff}
+.opt.sel .box::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+.nav-row{display:flex;gap:10px;margin-top:22px}
+.back-btn{flex:0 0 auto;background:none;border:0;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;padding:12px 8px;min-height:48px}
+.result-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 18px;margin-top:6px;box-shadow:0 2px 10px rgba(45,122,30,.06)}
+.r-kicker{font-size:13px;font-weight:800;color:var(--brand-deep);margin:0}
+.r-verdict{font-size:25px;line-height:1.4;margin:6px 0 10px;font-family:var(--font-display)}
+.r-reason{font-size:15px;margin:0 0 6px}
+.answers{margin:18px 0 0;background:var(--bg-soft);border-radius:12px;padding:12px 14px}
+.answers h3{font-size:13px;margin:0 0 6px;color:var(--brand-deep)}
+.answers ul{margin:0;padding-left:18px;font-size:13.5px;color:#3d4a40;line-height:1.7}
+.answers li{margin:3px 0}
+.answers li b{color:var(--muted);font-weight:600}
+.price-note{font-size:14.5px;background:var(--bg-soft);border-radius:12px;padding:12px 14px;margin:18px 0 0;line-height:1.7}
+.price-note b{display:block;font-size:13px;color:var(--brand-deep);margin-bottom:2px}
+.price-note .est-total{font-weight:900;color:var(--ink)}
+.actions{display:grid;gap:10px;margin-top:20px}
+.copied{display:none;text-align:center;font-weight:800;color:var(--brand-deep);font-size:14px;margin:2px 0 0}
+.copied.show{display:block}
+.alt-label{font-size:14px;font-weight:800;color:var(--brand-deep);margin:8px 0 0;text-align:center}
+.consult-line{text-align:center;font-size:14.5px;margin:10px 0 0}
+.restart{display:block;text-align:center;margin:22px auto 0;color:var(--brand-deep);font-weight:700;font-size:15px;padding:12px;min-height:48px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -27,22 +77,53 @@
 <h1>アプリ診断</h1>
 <p>質問に答えると、おすすめのプランと金額の目安が出ます。登録は不要で、結果はその場で全部見られます。</p>
 
-<div class="box">
-<p>例：「いま記録に使っているのは？ ― 紙の用紙／Excel／紙とデータの両方」<br>
-例：「記録した内容は、後から集計したいですか？ ― 探せれば十分／月ごとにまとめたい」</p>
-</div>
-<div class="box">
-<p>例：「おすすめは、プランB（80,000円）です。記録に加えて、集計とレポート出力までできる形です。」結果はボタン一つでコピーして、そのまま送れます。</p>
-</div>
+<div class="diag">
 
-<h2>結果の先のご相談</h2>
-<p>この診断結果を使って、そのままご相談いただけます。</p>
-<a class="btn sub" href="https://line.me/R/ti/p/@799qinao">公式LINEで相談する</a>
-<p class="linkline">診断結果を送って、気になることだけ質問できます。</p>
-<a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949">Zoom相談を予約する</a>
-<p class="linkline">診断結果を見ながら、ご希望や必要な機能、費用について一緒に確認します。</p>
-<p>ご購入は、試作品を実際に使ってからお決めいただけます。</p>
-<a class="btn sub" href="app.html">アプリ工房ページを見る</a>
+  <div class="progress-row"><span id="prog-text"><b>質問 0</b> / 5</span></div>
+  <div class="steps-dots" id="prog-steps"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+
+  <!-- START -->
+  <section id="screen-start">
+    <p class="lead">紙やデータの記録を、スマホの専用アプリにしたい方へ。いまのやり方と、アプリでやりたいことを選ぶだけで、あなたにおすすめのプランと目安金額が分かります。</p>
+    <div class="num-badge"><b>5</b><span>つの質問に<br>答えるだけです</span></div>
+    <button class="btn" id="btn-start" type="button">診断をはじめる →</button>
+    <p class="free-note">登録やログインは不要です。費用もかかりません。</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="screen-quiz" class="hidden">
+    <p class="q-label" id="q-label">質問 1</p>
+    <h2 class="q" id="q-title"></h2>
+    <p class="q-sub" id="q-sub"></p>
+    <div class="opts" id="q-opts"></div>
+    <div class="nav-row">
+      <button class="back-btn" id="btn-back" type="button">← もどる</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="hidden">
+    <div class="result-card">
+      <p class="r-kicker">診断結果 ｜ あなたにおすすめのプラン</p>
+      <h2 class="r-verdict" id="r-verdict"></h2>
+      <p class="r-reason" id="r-reason"></p>
+      <p class="r-reason hidden" id="r-upgrade"></p>
+      <p class="r-reason">まずは無料で試作品をお作りします。触ってみてから、購入するかどうか決められます。</p>
+      <div class="answers"><h3>あなたの回答</h3><ul id="r-answers"></ul></div>
+      <div class="price-note"><b>お見積もりはこちら</b><span id="r-estimate"></span></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-copy" type="button">結果をコピーする</button>
+      <p class="copied" id="copied-msg" role="status">✓ コピーしました。チャットやメールに貼り付けできます。</p>
+      <a class="btn" id="link-plan" href="app.html">プランの詳細はこちら</a>
+      <p class="alt-label">他も見たい方は</p>
+      <a class="btn sub" href="app.html">アプリ工房ページを見る</a>
+      <p class="consult-line">まずは<a href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoom</a>または<a href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">LINE</a>からご相談ください。</p>
+    </div>
+    <a href="#" class="restart" id="btn-restart">もう一度診断する</a>
+  </section>
+
+</div>
 </div>
 
 <footer class="site-footer">
@@ -58,5 +139,194 @@
 </nav>
 </div>
 </footer>
+
+<script>
+(function(){
+  /* 試作スペース「アプリ プラン診断・料金シミュレーション試作」からの移植。
+     判定に使うのは Q2・Q3・Q4 のみ（Q1・Q5 は回答の記録用）。
+     連携オプションは Cプランが前提のため、連携希望の場合は C へ引き上げる。 */
+  var QUESTIONS = [
+    { key:"q1", short:"今の記録・管理", title:"今、記録や管理はどうしていますか", sub:"いまのやり方に一番近いものを選んでください。",
+      options:[
+        {v:"paper", label:"紙のノートや台帳", small:"手書きで記録・管理している"},
+        {v:"sheet", label:"表計算ソフト（エクセルなど）", small:"パソコンで入力・管理している"},
+        {v:"none", label:"特に決まった形がない", small:"その都度メモしたり、頭の中で覚えたりしている"}
+      ]},
+    { key:"q2", short:"一番したいこと", title:"アプリで一番したいことは何ですか", sub:"一番の目的に近いものを選んでください。",
+      options:[
+        {v:"record", label:"記録して残すこと", small:"スマホで入力して、そのまま残しておきたい"},
+        {v:"graph", label:"集計やグラフで見ること", small:"数字をまとめて、ひと目で分かる形で見たい"},
+        {v:"pdf", label:"帳票やPDFにして出すこと", small:"書類の形にして、印刷したり渡したりしたい"}
+      ]},
+    { key:"q3", short:"状況確認・お知らせ", title:"今の状況を確認したり、次にやることをお知らせしたりしたいですか", sub:"たとえば「予約済み」「対応中」「完了」のように進み具合が分かって、次にやることが出てくる形です。",
+      options:[
+        {v:"need", label:"したい", small:"進み具合が分かって、次にやることが出てくる形にしたい"},
+        {v:"no", label:"記録できれば十分", small:"状況の確認やお知らせは要らない"}
+      ]},
+    { key:"q4", short:"パソコンとの連携", title:"スマホで入力した内容を、パソコンでも見たり直したりしたいですか", sub:"Googleスプレッドシートなどともつなげられます。スマホとパソコンで、同じ内容を見たり直したりできます。",
+      options:[
+        {v:"want", label:"したい", small:"スマホとパソコンで、同じ内容を見たり直したりしたい"},
+        {v:"no", label:"今は要らない", small:"アプリの中だけで完結すればよい"}
+      ]},
+    { key:"q5", short:"使う人", title:"アプリを使う人は誰ですか", sub:"使う人数のイメージに近いものを選んでください。",
+      options:[
+        {v:"self", label:"自分だけ", small:"自分一人で記録・管理する"},
+        {v:"staff", label:"スタッフと一緒に使う", small:"複数人で同じ内容を見たり入力したりする"}
+      ]}
+  ];
+
+  var PLANS = {
+    A:{ name:"Aプラン", price:50000, feature:"記録＋CSV入出力", anchor:"plan-a",
+        desc:"スマホで記録して残すための基本プランです。記録の入出力はCSV（表計算ソフトで開ける形式）に対応します。" },
+    B:{ name:"Bプラン", price:80000, feature:"集計・グラフ・帳票PDFつき", anchor:"plan-b",
+        desc:"記録に加えて、集計やグラフで見たり、帳票やPDFにして出したりできるプランです。" },
+    C:{ name:"Cプラン", price:100000, feature:"今の状況が分かり、次にやることが出てくる", anchor:"plan-c",
+        desc:"記録・集計に加えて、今の状況を確認したり、次にやることをお知らせしたりできるプランです。入力した項目どうしもつながるので、入力の手間が減ります。" }
+  };
+  var LINKAGE = { name:"連携オプション", price:50000, feature:"スマホとパソコンで同じ内容を見たり直したりできる" };
+  var UPGRADE_NOTE = "連携オプション（スマホとパソコンで同じ内容を見たり直したりできる仕組み）はCプランが前提のため、おすすめはCプラン＋連携オプションで組み立てています。";
+  var ESTIMATE_NOTE = "これは目安の金額です。正式なお見積もりは、ご相談で内容を確認してから確定します。";
+
+  var state = { step:0, answers:{} };
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { start:$("screen-start"), quiz:$("screen-quiz"), result:$("screen-result") };
+  function show(name){ Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k!==name); }); window.scrollTo(0,0); }
+  function ans(qi){ return state.answers[QUESTIONS[qi].key]; }
+
+  function calcResult(){
+    var tier = "A";
+    var wantAnalysis = (ans(1)==="graph" || ans(1)==="pdf");
+    if(wantAnalysis) tier = "B";
+    var needState = (ans(2)==="need");
+    if(needState) tier = "C";
+    var wantLink = (ans(3)==="want");
+    var upgradedForLink = false;
+    if(wantLink && tier !== "C"){ tier = "C"; upgradedForLink = true; }
+    var plan = PLANS[tier];
+    var total = plan.price + (wantLink ? LINKAGE.price : 0);
+    return { tier:tier, plan:plan, wantLink:wantLink, upgradedForLink:upgradedForLink, total:total,
+             display: wantLink ? (plan.name + "＋連携オプション") : plan.name };
+  }
+  function yen(n){ return n.toLocaleString("ja-JP") + "円"; }
+  function estimateLines(r){
+    var lines = [{ name:r.plan.name, feature:r.plan.feature, price:r.plan.price }];
+    if(r.wantLink) lines.push({ name:LINKAGE.name, feature:LINKAGE.feature, price:LINKAGE.price });
+    return lines;
+  }
+
+  function setProgress(n){
+    $("prog-text").innerHTML = "<b>質問 " + n + "</b> / 5";
+    var dots = $("prog-steps").children;
+    for(var i=0;i<dots.length;i++){ dots[i].className = n>=5 ? "done" : (i < n-1 ? "done" : (i===n-1 ? "cur" : "")); }
+  }
+
+  function renderQ(){
+    var q = QUESTIONS[state.step];
+    var n = state.step+1;
+    setProgress(n);
+    $("q-label").textContent = "質問 " + n + " / 5";
+    $("q-title").textContent = q.title;
+    $("q-sub").textContent = q.sub || "";
+    $("btn-back").style.visibility = state.step===0 ? "hidden" : "visible";
+    var box = $("q-opts"); box.innerHTML = "";
+    q.options.forEach(function(opt){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (state.answers[q.key]===opt.v ? " sel" : "");
+      b.innerHTML = '<span class="box"></span><span>' + opt.label + (opt.small ? '<small>' + opt.small + '</small>' : '') + '</span>';
+      b.addEventListener("click", function(){
+        state.answers[q.key] = opt.v;
+        box.querySelectorAll(".opt").forEach(function(el){ el.classList.remove("sel"); });
+        b.classList.add("sel");
+        advance();
+      });
+      box.appendChild(b);
+    });
+  }
+  function advance(){
+    if(state.step < QUESTIONS.length-1){ state.step++; renderQ(); }
+    else { showResult(); }
+  }
+
+  function answerSummary(){
+    return QUESTIONS.map(function(q){
+      var opt = q.options.filter(function(o){ return o.v===state.answers[q.key]; })[0];
+      return { q:q.short, title:q.title, a:opt ? opt.label : "" };
+    });
+  }
+
+  function showResult(){
+    var r = calcResult();
+    $("r-verdict").textContent = r.display;
+    $("r-reason").textContent = r.plan.desc + (r.wantLink ? " スマホとパソコンで、同じ内容を見たり直したりできる連携オプションも含みます。" : "");
+    var up = $("r-upgrade");
+    up.textContent = r.upgradedForLink ? UPGRADE_NOTE : "";
+    up.classList.toggle("hidden", !r.upgradedForLink);
+    $("r-answers").innerHTML = answerSummary().map(function(s){
+      return "<li><b>" + s.q + "：</b>" + s.a + "</li>";
+    }).join("");
+    var lines = estimateLines(r).map(function(l){
+      return "・" + l.name + "（" + l.feature + "）： " + yen(l.price);
+    });
+    $("r-estimate").innerHTML = lines.join("<br>") + '<br><span class="est-total">合計（税込）： ' + yen(r.total) + "</span><br>" + ESTIMATE_NOTE;
+    var lp = $("link-plan");
+    lp.href = "app.html#" + r.plan.anchor;
+    lp.textContent = r.plan.name + "の詳細はこちら";
+    $("copied-msg").classList.remove("show");
+    $("btn-copy").textContent = "結果をコピーする";
+    setProgress(5);
+    show("result");
+  }
+
+  function buildCopyText(){
+    var r = calcResult();
+    var L = [];
+    L.push("診断結果");
+    L.push("アーチデザイン工房｜アプリ工房");
+    L.push("────────────────");
+    L.push("■ 選んだ内容");
+    answerSummary().forEach(function(s){ L.push("・" + s.title + "：" + s.a); });
+    L.push("");
+    L.push("■ おすすめプラン");
+    L.push(r.display);
+    L.push("");
+    L.push("■ 金額の内訳（税込）");
+    estimateLines(r).forEach(function(l){ L.push("・" + l.name + "（" + l.feature + "）： " + yen(l.price)); });
+    if(r.upgradedForLink) L.push("※" + UPGRADE_NOTE);
+    L.push("合計（税込）： " + yen(r.total));
+    L.push(ESTIMATE_NOTE);
+    L.push("まずは無料で試作品をお作りします。触ってみてから、購入するかどうか決められます。");
+    L.push("");
+    L.push("アプリ診断： https://butti0108-spec.github.io/portfolio/diag-app.html");
+    L.push("詳しくはZoomでご相談ください https://timerex.net/s/atsushi.masubuchi.work_5023/98060949");
+    return L.join("\n");
+  }
+
+  $("btn-start").addEventListener("click", function(){ state.step = 0; show("quiz"); renderQ(); });
+  $("btn-back").addEventListener("click", function(){
+    if(state.step > 0){ state.step--; renderQ(); } else { setProgress(0); show("start"); }
+  });
+  $("btn-restart").addEventListener("click", function(e){
+    e.preventDefault();
+    state = { step:0, answers:{} };
+    setProgress(0);
+    show("start");
+  });
+  $("btn-copy").addEventListener("click", function(){
+    var text = buildCopyText();
+    function done(){ $("copied-msg").classList.add("show"); $("btn-copy").textContent = "✓ コピーしました"; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ var msg = $("copied-msg"); msg.textContent = "コピーできませんでした。画面の内容をご確認ください。"; msg.classList.add("show"); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
 </body>
 </html>

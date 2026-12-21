@@ -55,6 +55,7 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 .copied{display:none;text-align:center;font-weight:800;color:var(--brand-deep);font-size:14px;margin:2px 0 0}
 .copied.show{display:block}
 .alt-label{font-size:14px;font-weight:800;color:var(--brand-deep);margin:8px 0 0;text-align:center}
+.consult-line{text-align:center;font-size:14.5px;margin:10px 0 0}
 .restart{display:block;text-align:center;margin:22px auto 0;color:var(--brand-deep);font-weight:700;font-size:15px;padding:12px;min-height:48px}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -76,7 +77,7 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 
 <div class="wrap">
 <h1>予約システム診断</h1>
-<p>質問に答えると、お店に合う予約の仕組みの形が出ます。金額の目安はご相談でご案内します。</p>
+<p>質問に答えると、お店に合う予約の仕組みの形と、金額の目安が出ます。</p>
 
 <div class="diag">
 
@@ -109,36 +110,21 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
       <h2 class="r-verdict" id="r-verdict"></h2>
       <p class="r-reason" id="r-reason"></p>
       <div class="answers"><h3>あなたの回答</h3><ul id="r-answers"></ul></div>
-      <p class="price-note"><b>金額について</b>予約システムの金額は、内容によって変わります。目安はご相談でお伝えします。</p>
+      <p class="price-note" id="r-estimate-box"><b>お見積もりはこちら</b>予約システム一式（全部入り）：500,000円（税込）です。内容によって変わる場合は、ご相談で一緒に確認します。</p>
     </div>
     <div class="actions">
       <button class="btn" id="btn-copy" type="button">結果をコピーする</button>
       <p class="copied" id="copied-msg" role="status">✓ コピーしました。チャットやメールに貼り付けできます。</p>
-      <div id="actions-ok">
-        <div style="display:grid;gap:10px">
-          <a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoomで相談する（無料）</a>
-          <a class="btn sub" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEで相談する</a>
-        </div>
-      </div>
-      <div id="actions-over" class="hidden">
-        <p class="alt-label">ホームページ制作・アプリ制作のご相談はこちら</p>
-        <div style="display:grid;gap:10px;margin-top:10px">
-          <a class="btn sub" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEで相談する</a>
-        </div>
-      </div>
+      <a class="btn" href="index.html#service-reserve">予約システムの詳細はこちら</a>
+      <p class="alt-label">他も見たい方は</p>
+      <a class="btn sub" href="index.html">入口ページを見る</a>
+      <p class="consult-line">まずは<a href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoom</a>または<a href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">LINE</a>からご相談ください。</p>
     </div>
     <a href="#" class="restart" id="btn-restart">もう一度診断する</a>
   </section>
 
 </div>
 
-<h2>結果の先のご相談</h2>
-<p>この診断結果を使って、そのままご相談いただけます。</p>
-<a class="btn sub" href="https://line.me/R/ti/p/@799qinao">公式LINEで相談する</a>
-<p class="linkline">診断結果を送って、気になることだけ質問できます。</p>
-<a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949">Zoom相談を予約する</a>
-<p class="linkline">診断結果を見ながら、ご希望や必要な機能、費用について一緒に確認します。</p>
-<a class="btn sub" href="index.html">入口ページに戻る</a>
 </div>
 
 <footer class="site-footer">
@@ -281,8 +267,7 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
     $("r-answers").innerHTML = answerSummary().map(function(s){
       return "<li><b>" + s.q + "：</b>" + s.a + "</li>";
     }).join("");
-    $("actions-ok").classList.toggle("hidden", verdict === "over");
-    $("actions-over").classList.toggle("hidden", verdict !== "over");
+    $("r-estimate-box").classList.toggle("hidden", verdict === "over");
     $("copied-msg").classList.remove("show");
     $("btn-copy").textContent = "結果をコピーする";
     setProgress(5);
@@ -300,9 +285,11 @@ h2.q{font-size:21px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
     L.push("■ 判定");
     L.push(VERDICTS[verdict].text);
     L.push(reasonText(verdict));
-    L.push("");
-    L.push("■ 金額について");
-    L.push("予約システムの金額は、内容によって変わります。目安はご相談でお伝えします。");
+    if(verdict !== "over"){
+      L.push("");
+      L.push("■ お見積もりはこちら");
+      L.push("予約システム一式（全部入り）：500,000円（税込）");
+    }
     L.push("");
     L.push("アーチデザイン工房 予約システム診断 https://butti0108-spec.github.io/portfolio/diag-reserve.html");
     if(verdict !== "over"){

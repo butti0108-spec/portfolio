@@ -187,3 +187,11 @@ table.price th { background: var(--bg-soft); width: 42%; }
 .site-footer nav { line-height: 2.1; font-size: 14px; }
 .site-footer nav a { color: var(--brand-deep); margin-right: 14px; text-decoration: none; font-weight: bold; }
 .site-footer .fname { font-family: var(--font-display); font-weight: bold; margin-bottom: 6px; }
+
+/* ---------- 料金表（3列）・FAQ（AIO取り込み 2026-12-21） ---------- */
+table.price.p3 th:first-child { width: 24%; }
+table.price.p3 td.yen { font-weight: bold; white-space: nowrap; }
+@media (max-width: 520px) { table.price.p3 td.yen { white-space: normal; } }
+.qa { border-bottom: 1px solid var(--line); padding: 4px 0 10px; margin: 14px 0; }
+.qa h3 { font-size: 17px; margin: 8px 0 4px; color: var(--brand-deep); }
+.qa p { margin: 4px 0; }

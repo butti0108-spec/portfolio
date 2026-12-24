@@ -212,3 +212,107 @@ table.price.p3 td.yen { font-weight: bold; white-space: nowrap; }
 .qa { border-bottom: 1px solid var(--line); padding: 4px 0 10px; margin: 14px 0; }
 .qa h3 { font-size: 17px; margin: 8px 0 4px; color: var(--ink); }
 .qa p { margin: 4px 0; }
+
+/* ---------- サイドパネル左右切替（スペース試作「サイドパネル左右切替 試作」から移植 2026-12-24） ----------
+   初期は右配置。常時表示・sticky相当（fixed）・折りたたまない。
+   パネル一式は画面端から少し浮かせて置き、「動かせる物」と分かる形にする（本人の決め事）。
+   幅は試作どおり 232px／196px（≤1023px）／116px（≤599px）の3段階。 */
+:root {
+  --kpanel-w: 232px;
+  --kpanel-gap: 10px; /* 画面端からの浮き */
+  --kpanel-bg: #eef3ef;
+  --kpanel-line: #d3ddd5;
+  --kink: #1c2420;
+  --kink-sub: #5c6a62;
+  --kaccent: #1e6b45;
+  --kaccent-ink: #ffffff;
+  --kaccent-soft: #e3efe7;
+  --kaccent-soft-ink: #14532f;
+  --kfocus: #b7791f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kpanel-bg: #182019;
+    --kpanel-line: #2c3a30;
+    --kink: #e8ede9;
+    --kink-sub: #a3b0a7;
+    --kaccent: #3fae74;
+    --kaccent-ink: #0d1a12;
+    --kaccent-soft: #22382b;
+    --kaccent-soft-ink: #a9dcc0;
+    --kfocus: #e0a83c;
+  }
+}
+/* 本文はパネル分だけ内側へ寄せる（初期＝右配置が既定） */
+body { padding-right: calc(var(--kpanel-w) + var(--kpanel-gap) + 10px); }
+body[data-side="left"] { padding-right: 0; padding-left: calc(var(--kpanel-w) + var(--kpanel-gap) + 10px); }
+.side-panel {
+  position: fixed; top: var(--kpanel-gap); bottom: var(--kpanel-gap); right: var(--kpanel-gap);
+  width: var(--kpanel-w); z-index: 60;
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 20px 16px 24px; overflow-y: auto;
+  background: var(--kpanel-bg); color: var(--kink);
+  border: 1px solid var(--kpanel-line); border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(28, 36, 32, 0.13);
+}
+body[data-side="left"] .side-panel { right: auto; left: var(--kpanel-gap); }
+.side-panel .panel-title {
+  margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--kink-sub);
+}
+.panel-toggle {
+  width: 100%; min-height: 48px; padding: 10px 12px;
+  border: none; border-radius: 10px; cursor: pointer;
+  background: var(--kaccent); color: var(--kaccent-ink);
+  font-family: inherit; font-size: 15px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.panel-toggle:active { transform: translateY(1px); }
+.panel-toggle .btn-br { display: none; }
+.panel-status { margin: -8px 0 0; font-size: 13px; color: var(--kink-sub); text-align: center; }
+.panel-status strong { font-size: 14px; color: var(--kink); }
+.panel-nav ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.panel-nav a {
+  display: flex; align-items: center; min-height: 44px;
+  padding: 10px 12px; border-radius: 8px;
+  font-size: 15px; font-weight: 600; color: var(--kink); text-decoration: none;
+}
+.panel-nav a:hover { background: var(--kaccent-soft); }
+.panel-nav a.is-active { background: var(--kaccent-soft); color: var(--kaccent-soft-ink); box-shadow: inset -3px 0 0 var(--kaccent); }
+body[data-side="left"] .panel-nav a.is-active { box-shadow: inset 3px 0 0 var(--kaccent); }
+.panel-toggle:focus-visible, .panel-nav a:focus-visible {
+  outline: 3px solid var(--kfocus); outline-offset: 2px;
+}
+@keyframes kobo-settle { from { opacity: .35; } to { opacity: 1; } }
+body.switching .side-panel,
+body.switching .site-header,
+body.switching .wrap,
+body.switching .site-footer { animation: kobo-settle .22s ease-out; }
+@media (max-width: 1023px) {
+  :root { --kpanel-w: 196px; }
+  .side-panel { padding: 18px 14px 22px; }
+  .panel-toggle { font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 599px) {
+  :root { --kpanel-w: 116px; }
+  .side-panel { padding: 14px 8px 18px; gap: 12px; }
+  .side-panel .panel-title { font-size: 11px; text-align: center; }
+  .panel-toggle { flex-direction: column; gap: 4px; min-height: 56px; padding: 8px 4px; font-size: 12.5px; }
+  .panel-toggle .btn-br { display: inline; }
+  .panel-status { font-size: 11px; }
+  .panel-status strong { font-size: 12px; }
+  .panel-nav a { font-size: 13px; padding: 8px 6px; justify-content: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.switching .side-panel,
+  body.switching .site-header,
+  body.switching .wrap,
+  body.switching .site-footer { animation: none; }
+}
+/* パネルで本文幅が狭くなる細幅では、料金表を枠内に収める（レイアウトのみの調整・中身は不変） */
+@media (max-width: 599px) {
+  table.price { table-layout: fixed; width: 100%; }
+  table.price th, table.price td { overflow-wrap: anywhere; }
+}

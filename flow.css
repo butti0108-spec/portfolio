@@ -208,6 +208,9 @@ table.price th { background: var(--bg-soft); width: 42%; }
 /* ---------- 料金表（3列）・FAQ（AIO取り込み 2026-12-21） ---------- */
 table.price.p3 th:first-child { width: 24%; }
 table.price.p3 td.yen { font-weight: bold; white-space: nowrap; }
+/* 相場比較表（転置形：比較対象を横に並べ、項目を縦に置く。4列） */
+table.price.cmp th, table.price.cmp td { width: 26.67%; padding: 10px 6px; }
+table.price.cmp th:first-child { width: 20%; }
 @media (max-width: 520px) { table.price.p3 td.yen { white-space: normal; } }
 .qa { border-bottom: 1px solid var(--line); padding: 4px 0 10px; margin: 14px 0; }
 .qa h3 { font-size: 18px; margin: 8px 0 4px; color: var(--ink); }

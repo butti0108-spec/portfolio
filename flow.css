@@ -3,7 +3,7 @@
    まとめ節だけ、画面共有用1枚ページの濃いネイビー＋アンバーを例外として維持。 */
 :root {
   --bg: #fcfdfb;
-  --bg-soft: #f5f5f4;
+  --bg-soft: #f3f8ef;
   --bg-mid: #dcead1;
   --bg-deep: #b7d4a4;
   --bg-end: #8fbf78;
@@ -29,7 +29,12 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   min-height: 100vh;
-  background: var(--bg);
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    var(--bg-soft) 30%,
+    var(--bg-mid) 100%
+  );
   color: var(--ink);
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;

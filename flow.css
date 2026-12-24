@@ -3,7 +3,7 @@
    まとめ節だけ、画面共有用1枚ページの濃いネイビー＋アンバーを例外として維持。 */
 :root {
   --bg: #fcfdfb;
-  --bg-soft: #f3f8ef;
+  --bg-soft: #f5f5f4;
   --bg-mid: #dcead1;
   --bg-deep: #b7d4a4;
   --bg-end: #8fbf78;
@@ -29,12 +29,7 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   min-height: 100vh;
-  background: linear-gradient(
-    180deg,
-    var(--bg) 0%,
-    var(--bg-soft) 30%,
-    var(--bg-mid) 100%
-  );
+  background: var(--bg);
   color: var(--ink);
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
@@ -79,8 +74,8 @@ h2:not(.big):not(.q)::after {
 }
 h1.big, h2.big { line-height: 1.45; margin: 0 0 16px; }
 h1.big { font-size: clamp(28px, 6vw, 38px); }
-h2.big { font-size: clamp(24px, 5vw, 31px); }
-h3.subh { font-size: 16px; margin: 24px 0 6px; color: var(--brand-deep); }
+h2.big { font-size: clamp(24px, 5vw, 34px); }
+h3.subh { font-size: 18px; margin: 24px 0 6px; color: var(--brand-deep); }
 h3.subh.subh-lg { font-size: 20px; font-weight: 700; }
 p { margin: 8px 0; }
 .catch { font-size: 21px; font-weight: bold; margin: 10px 0; line-height: 1.6; }
@@ -99,7 +94,7 @@ ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
   box-shadow: 0 2px 10px rgba(45, 122, 30, 0.06);
 }
 .card .num { font-size: 24px; font-weight: bold; color: var(--brand); font-family: var(--font-display); }
-.card h3 { font-size: 19px; margin: 6px 0 8px; }
+.card h3 { font-size: 20px; margin: 6px 0 8px; }
 .card p { margin: 6px 0; }
 .card .price-line { font-weight: bold; }
 
@@ -182,7 +177,7 @@ table.price th { background: var(--bg-soft); width: 42%; }
 .summary-band .fstep { background: var(--navy-card); border: 1px solid var(--navy-line); border-radius: 14px; padding: 20px; }
 .summary-band .fstep .n { font-size: 14.5px; font-weight: 900; letter-spacing: .12em; color: var(--amber); }
 .summary-band .fstep h4 { margin: 8px 0 6px; font-size: 18px; }
-.summary-band .fstep p { margin: 0; color: #c3ccd6; font-size: 15.5px; }
+.summary-band .fstep p { margin: 0; color: #c3ccd6; font-size: 16px; }
 .summary-band .fstep.free-step { border-color: var(--amber); }
 .summary-band .closing {
   margin-top: 40px; text-align: center; padding: 40px 20px;
@@ -215,7 +210,7 @@ table.price.p3 th:first-child { width: 24%; }
 table.price.p3 td.yen { font-weight: bold; white-space: nowrap; }
 @media (max-width: 520px) { table.price.p3 td.yen { white-space: normal; } }
 .qa { border-bottom: 1px solid var(--line); padding: 4px 0 10px; margin: 14px 0; }
-.qa h3 { font-size: 17px; margin: 8px 0 4px; color: var(--ink); }
+.qa h3 { font-size: 18px; margin: 8px 0 4px; color: var(--ink); }
 .qa p { margin: 4px 0; }
 
 /* ---------- 画像（公開側と揃えた写真・サムネイル） ---------- */
@@ -224,6 +219,11 @@ table.price.p3 td.yen { font-weight: bold; white-space: nowrap; }
 .card .fig-photo { border-radius: 10px; margin-bottom: 12px; }
 .web-photos { display: grid; gap: 12px; margin: 16px 0 6px; }
 .web-photos img { width: 100%; height: auto; display: block; border-radius: 14px; }
+
+/* ---------- 仕事を離れた時間（見出しタップで開閉） ---------- */
+details.hobby { margin: 24px 0 6px; }
+details.hobby summary { cursor: pointer; }
+details.hobby summary h3 { display: inline; margin: 0; }
 
 /* パネルで本文幅が狭くなる細幅では、料金表を枠内に収める（レイアウトのみの調整・中身は不変） */
 @media (max-width: 599px) {

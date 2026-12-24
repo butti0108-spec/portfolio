@@ -219,6 +219,13 @@ table.price.p3 td.yen { font-weight: bold; white-space: nowrap; }
 .qa h3 { font-size: 17px; margin: 8px 0 4px; color: var(--ink); }
 .qa p { margin: 4px 0; }
 
+/* ---------- 画像（公開側と揃えた写真・サムネイル） ---------- */
+.fig-photo { width: 100%; height: auto; display: block; border-radius: 14px; }
+.fig-mt { margin-top: 16px; }
+.card .fig-photo { border-radius: 10px; margin-bottom: 12px; }
+.web-photos { display: grid; gap: 12px; margin: 16px 0 6px; }
+.web-photos img { width: 100%; height: auto; display: block; border-radius: 14px; }
+
 /* パネルで本文幅が狭くなる細幅では、料金表を枠内に収める（レイアウトのみの調整・中身は不変） */
 @media (max-width: 599px) {
   table.price { table-layout: fixed; width: 100%; }

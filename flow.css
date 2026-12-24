@@ -13,7 +13,7 @@
   --brand: #399d26;
   --brand-deep: #256b17;
   --brand-bright: #45be2e;
-  --line: #5d8a4a;
+  --line: #406c34;
   --navy: #0d1117;
   --navy-card: #171f2b;
   --navy-line: #2a3442;
@@ -113,7 +113,7 @@ ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
   border: 2px solid var(--brand); border-radius: 12px;
   background: var(--bg-soft); padding: 16px 18px; margin: 14px 0; font-weight: bold;
 }
-table.price { width: 100%; border-collapse: collapse; background: var(--surface); margin: 12px 0; }
+table.price { width: 100%; border-collapse: collapse; background: var(--surface); margin: 12px 0; border: 2px solid var(--line); }
 table.price th, table.price td {
   border: 1px solid var(--line); padding: 12px 14px; text-align: left; vertical-align: top;
 }

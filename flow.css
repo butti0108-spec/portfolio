@@ -11,8 +11,7 @@
   --ink: #111111;
   --muted: #3d4a3a;
   --brand: #399d26;
-  --brand-deep: #256b17;
-  --link: #1e5a10;
+  --brand-deep: #1e5a10;
   --brand-bright: #45be2e;
   --line: #406c34;
   --navy: #0d1117;
@@ -40,7 +39,7 @@ body {
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--link); }
+a { color: var(--brand-deep); }
 
 /* ---------- ヘッダー ---------- */
 .site-header {
@@ -204,7 +203,7 @@ h2 + .linkline a { font-weight: bold; }
 }
 .site-footer .inner { max-width: 880px; margin: 0 auto; padding: 22px 20px 30px; }
 .site-footer nav { line-height: 2.1; font-size: 15px; }
-.site-footer nav a { color: var(--link); margin-right: 14px; text-decoration: none; font-weight: bold; }
+.site-footer nav a { color: var(--brand-deep); margin-right: 14px; text-decoration: none; font-weight: bold; }
 .site-footer .fname { font-family: var(--font-display); font-weight: bold; margin-bottom: 6px; }
 .site-footer .fname a { color: inherit; text-decoration: none; }
 

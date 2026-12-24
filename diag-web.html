@@ -63,6 +63,12 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 .price-note{font-size:15.5px;background:var(--bg-soft);border-radius:12px;padding:12px 14px;margin:18px 0 0;line-height:1.7}
 .price-note b{display:block;font-size:14.5px;color:var(--brand-deep);margin-bottom:2px}
 .price-note .est-total{font-weight:900;color:var(--ink)}
+.est-lines{margin:4px 0 0}
+.est-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.est-row .est-price{font-weight:800;white-space:nowrap;color:var(--ink)}
+.est-total-row{margin:14px 0 0;text-align:right}
+.est-total-row .est-total{font-size:32px;line-height:1.25}
+.est-note{display:block;font-size:13.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
 .actions{display:grid;gap:10px;margin-top:20px}
 #btn-copy{background:var(--surface);color:var(--brand-deep);border:2px solid var(--brand-deep)}
 #btn-copy:hover{background:var(--bg-soft)}
@@ -81,7 +87,7 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 
 <header class="site-header">
 <div class="inner">
-<span class="brand">アーチデザイン<span>工房</span></span>
+<a class="brand" href="index.html">アーチデザイン<span>工房</span></a>
 </div>
 </header>
 
@@ -143,7 +149,7 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 
 <footer class="site-footer">
 <div class="inner">
-<p class="fname">アーチデザイン工房</p>
+<p class="fname"><a href="index.html">アーチデザイン工房</a></p>
 </div>
 </footer>
 
@@ -318,8 +324,8 @@ h2.q{font-size:24px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
   }
   function renderEstimate(){
     var r = calc();
-    var lines = r.lines.map(function(l){ return "・" + l.label + "： " + yen(l.price); });
-    $("r-estimate").innerHTML = lines.join("<br>") + '<br><span class="est-total">合計（税込）： ' + yen(r.total) + "</span><br>" + ESTIMATE_NOTE;
+    var rows = r.lines.map(function(l){ return '<div class="est-row"><span class="est-label">' + l.label + '</span><span class="est-price">' + yen(l.price) + "</span></div>"; });
+    $("r-estimate").innerHTML = '<div class="est-lines">' + rows.join("") + "</div>" + '<div class="est-total-row"><span class="est-total">合計（税込）： ' + yen(r.total) + '</span></div><span class="est-note">' + ESTIMATE_NOTE + "</span>";
     var lp = $("link-plan");
     lp.href = r.anchor;
     lp.textContent = r.plan + "の詳細はこちら";

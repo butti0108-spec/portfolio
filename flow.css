@@ -11,7 +11,7 @@
   --ink: #111111;
   --muted: #3d4a3a;
   --brand: #399d26;
-  --brand-deep: #2d7a1e;
+  --brand-deep: #256b17;
   --brand-bright: #45be2e;
   --line: rgba(57, 157, 38, 0.28);
   --navy: #0d1117;
@@ -32,10 +32,8 @@ body {
   background: linear-gradient(
     180deg,
     var(--bg) 0%,
-    var(--bg-soft) 22%,
-    var(--bg-mid) 52%,
-    var(--bg-deep) 78%,
-    var(--bg-end) 100%
+    var(--bg-soft) 30%,
+    var(--bg-mid) 100%
   );
   color: var(--ink);
   line-height: 1.8;
@@ -83,6 +81,7 @@ h1.big, h2.big { line-height: 1.45; margin: 0 0 16px; }
 h1.big { font-size: clamp(28px, 6vw, 38px); }
 h2.big { font-size: clamp(24px, 5vw, 31px); }
 h3.subh { font-size: 16px; margin: 24px 0 6px; color: var(--brand-deep); }
+h3.subh.subh-lg { font-size: 20px; font-weight: 700; }
 p { margin: 8px 0; }
 .catch { font-size: 21px; font-weight: bold; margin: 10px 0; line-height: 1.6; }
 

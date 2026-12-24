@@ -41,6 +41,8 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .r-kicker{font-size:14.5px;font-weight:800;color:var(--brand-deep);margin:0}
 .r-verdict{font-size:25px;line-height:1.4;margin:6px 0 10px;font-family:var(--font-display)}
 .r-reason{font-size:16px;margin:0 0 6px}
+.reserve-note{font-size:16px;margin:14px 0 0}
+.reserve-note a{font-weight:800}
 .answers{margin:18px 0 0;background:var(--bg-soft);border-radius:12px;padding:12px 14px}
 .answers h3{font-size:18px;margin:0 0 6px;color:var(--brand-deep)}
 .answers ul{margin:0;padding-left:18px;font-size:16px;color:#3d4a40;line-height:1.7}
@@ -126,6 +128,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       <h2 class="r-verdict" id="r-verdict"></h2>
       <p class="r-reason" id="r-reason"></p>
       <div class="answers"><h3>あなたの回答</h3><ul id="r-answers"></ul></div>
+      <p class="reserve-note hidden" id="r-reserve-note">予約を受ける仕組みについては、<a href="reserve.html">予約システムのページ</a>もご覧ください。</p>
       <div class="opts-add">
         <h3>オプション</h3>
         <p class="opts-add-note">付けたいものがあれば「つける」を選んでください。合計金額がその分変わります。</p>
@@ -176,8 +179,8 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       ]},
     { key:"q3", short:"入れ替え", title:"文章と画像の入れ替えは、どうしたいですか？", sub:"ページを作る時の作業の進め方です。",
       options:[
-        {v:"self", label:"自分でやりたい", small:"文章や画像を自分で入れ替えて作る（5,000円のプラン）"},
-        {v:"entrust", label:"工房にお任せしたい", small:"材料を渡して、入れ替えは工房に任せる（20,000円のプラン）"}
+        {v:"self", label:"自分でやりたい", small:"文章や画像を自分で入れ替えて作る"},
+        {v:"entrust", label:"工房にお任せしたい", small:"材料を渡して、入れ替えは工房に任せる"}
       ]},
     { key:"q4", short:"公開したあと", title:"公開したあとは、どうしたいですか？", sub:"文章の直しや写真の差し替えが出てきた時の話です。",
       options:[
@@ -339,6 +342,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     $("r-answers").innerHTML = answerSummary().map(function(s){
       return "<li><b>" + s.q + "：</b>" + s.a + "</li>";
     }).join("");
+    $("r-reserve-note").classList.toggle("hidden", ans(0) !== "reserve");
     renderOptions();
     renderEstimate();
     $("copied-msg").classList.remove("show");

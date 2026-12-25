@@ -279,3 +279,14 @@ details.hobby summary h3 { display: inline; margin: 0; }
   table.price { table-layout: fixed; width: 100%; }
   table.price th, table.price td { overflow-wrap: anywhere; }
 }
+
+/* 短い表示は中央（2026-12-25 全体統一） */
+.card .num { display: block; text-align: center; }
+.card .price-line { text-align: center; }
+.step { text-align: center; }
+.linkline { text-align: center; }
+.slabel { text-align: center; }
+.tax-note { text-align: center; }
+table.price:not(.p3):not(.cmp) th { text-align: center; }
+table.price.info td { text-align: center; }
+table.price.info td.tleft { text-align: left; }

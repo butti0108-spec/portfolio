@@ -150,8 +150,9 @@ ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
 }
 table.price { width: 100%; border-collapse: collapse; background: var(--surface); margin: 12px 0; border: 2px solid var(--line); }
 table.price th, table.price td {
-  border: 1px solid var(--line); padding: 12px 14px; text-align: left; vertical-align: top;
+  border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: middle;
 }
+table.price tr:first-child th { text-align: center; }
 table.price th { background: var(--bg-soft); width: 42%; }
 table.price th a { font-weight: bold; }
 .btn {
@@ -244,6 +245,7 @@ h2 + .linkline a { font-weight: bold; }
 
 /* ---------- 料金表（3列）・FAQ（AIO取り込み 2026-12-21） ---------- */
 table.price.p3 th:first-child { width: 24%; }
+table.price.p3 th:nth-child(2) { width: 18%; }
 table.price.p3 td.yen { font-weight: bold; white-space: nowrap; }
 /* 相場比較表（転置形：比較対象を横に並べ、項目を縦に置く。4列） */
 table.price.cmp th, table.price.cmp td { width: 26.67%; padding: 10px 6px; }

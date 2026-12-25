@@ -120,9 +120,15 @@ ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
 .card h3 { font-size: 20px; margin: 6px 0 8px; }
 .card p { margin: 6px 0; }
 .card .price-line { font-weight: bold; }
-.price-rows .pr { display: flex; justify-content: flex-start; align-items: baseline; gap: 14px; }
-.price-rows .pr + .pr { margin-top: 2px; }
-.price-rows .pr-amt { white-space: nowrap; }
+.tax-note { color: #46603f; font-size: 14.5px; margin: 2px 0 14px; }
+.price-rows { display: grid; grid-template-columns: max-content max-content max-content; column-gap: 14px; row-gap: 2px; justify-content: start; }
+.price-rows.pr-center { width: fit-content; margin-left: auto; margin-right: auto; grid-template-columns: max-content max-content; }
+.price-rows .pr { display: contents; }
+.price-rows .pr > span:first-child { grid-column: 1; justify-self: end; }
+.price-rows .pr > span.pr-head { grid-column: 1 / -1; justify-self: end; }
+.price-rows .pr-amt { grid-column: 2; white-space: nowrap; text-align: right; }
+.price-rows .pr-suf { grid-column: 3; margin-left: -11px; }
+
 
 /* ---------- 入口：ご案内グリッド（2×2） ---------- */
 .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }

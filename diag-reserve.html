@@ -13,11 +13,7 @@
 .diag{max-width:640px;margin:0 auto}
 .diag button{font-family:inherit}
 .diag .lead{color:var(--muted);font-size:16px;margin:0 0 18px}
-.num-badge{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:4px 0 18px}
-.num-badge b{font-size:30px;color:var(--brand-deep);line-height:1;font-family:var(--font-display)}
-.num-badge span{font-size:15px;font-weight:700;line-height:1.4}
 .diag .btn{border:0;cursor:pointer;font-size:16px;width:100%}
-.free-note{text-align:center;font-size:14.5px;color:var(--muted);margin:12px 0 0}
 .progress-row{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;color:var(--muted);margin:6px 0 8px}
 .progress-row b{color:var(--brand-deep);font-size:15px}
 .steps-dots{display:flex;gap:8px;margin:2px 0 20px}
@@ -79,11 +75,13 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .copied.show{display:block}
 .alt-label{font-size:15px;font-weight:800;color:var(--brand-deep);margin:22px 0 0;text-align:center}
 .alt-label+.btn{margin-top:0}
-.consult-line{text-align:center;font-size:16px;margin:10px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.consult-line a{font-weight:800}
 .restart{display:block;text-align:center;margin:22px auto 0;color:var(--ink);font-weight:800;font-size:16px;padding:12px;min-height:48px}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.plan-link{text-align:center;margin:14px 0 0;font-size:15px}
+.plan-link a{font-weight:700}
+.opt-name a{color:var(--brand-deep)}
+.opts-add h3 a{color:var(--brand-deep)}
 </style>
 </head>
 <body>
@@ -96,23 +94,14 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 
 <div class="wrap">
 <h1>予約システム診断</h1>
-<p>質問に答えると、お店に合う予約の仕組みの形と、金額の目安が出ます。</p>
 
 <div class="diag">
 
   <div class="progress-row"><span id="prog-text"><b>質問 0</b> / 5</span></div>
   <div class="steps-dots" id="prog-steps"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
 
-  <!-- START -->
-  <section id="screen-start">
-    <p class="lead">お店の予約受付を仕組み化したい方へ。今の予約の受け方を教えてください。工房の仕組みで対応できるかどうか、その場で分かります。</p>
-    <div class="num-badge"><b>5</b><span>つの質問に<br>答えるだけです</span></div>
-    <button class="btn" id="btn-start" type="button">診断をはじめる →</button>
-    <p class="free-note">登録やログインは不要です。費用もかかりません。</p>
-  </section>
-
   <!-- QUIZ -->
-  <section id="screen-quiz" class="hidden">
+  <section id="screen-quiz">
     <p class="q-label" id="q-label">質問 1</p>
     <h2 class="q" id="q-title"></h2>
     <p class="q-sub" id="q-sub"></p>
@@ -130,19 +119,21 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       <p class="r-reason" id="r-reason"></p>
       <div class="answers"><h3>あなたの回答</h3><ul id="r-answers"></ul></div>
       <div class="opts-add" id="r-opts-box">
-        <h3>オプション</h3>
+        <h3><a href="reserve.html?from=diag-reserve#options">オプション</a></h3>
         <p class="opts-add-note">付けたいものがあれば「つける」を選んでください。合計金額がその分変わります。</p>
         <div id="opt-list"></div>
       </div>
       <div class="price-note" id="r-estimate-box"><b>お見積もりはこちら</b><span id="r-estimate"></span></div>
+      <p class="plan-link"><a href="reserve.html?from=diag-reserve#parts">部品の内訳はこちら</a></p>
     </div>
     <div class="actions">
+      <a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoomで相談を予約する</a>
+      <a class="btn sub" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEで相談する</a>
       <button class="btn" id="btn-copy" type="button">結果をコピーする</button>
       <p class="copied" id="copied-msg" role="status">✓ コピーしました。チャットやメールに貼り付けできます。</p>
-      <a class="btn" href="reserve.html">予約システムの詳細はこちら</a>
+      <p class="plan-link"><a href="reserve.html?from=diag-reserve">予約システムの詳細はこちら</a></p>
       <p class="alt-label">他も見たい方は</p>
       <a class="btn sub" href="reserve-jisseki.html">実績紹介を見る</a>
-      <p class="consult-line">まずは<a href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoom</a>または<a href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">LINE</a>からご相談ください。</p>
     </div>
     <a href="#" class="restart" id="btn-restart">もう一度診断する</a>
   </section>
@@ -212,7 +203,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 
   var state = { step:0, answers:{}, opts:{ payment:false, line:false, mypage:false, units:false, sales:false }, unitCount:1 };
   var $ = function(id){ return document.getElementById(id); };
-  var screens = { start:$("screen-start"), quiz:$("screen-quiz"), result:$("screen-result") };
+  var screens = { quiz:$("screen-quiz"), result:$("screen-result") };
   function show(name){ Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k!==name); }); window.scrollTo(0,0); }
   function optOf(qi){ var q = QUESTIONS[qi]; return q.options.filter(function(o){ return o.v===state.answers[q.key]; })[0]; }
   function yen(n){ return n.toLocaleString("ja-JP") + "円"; }
@@ -246,7 +237,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     });
   }
   function advance(){
-    if(state.step < QUESTIONS.length-1){ state.step++; renderQ(); }
+    if(state.step < QUESTIONS.length-1){ state.step++; renderQ(); history.pushState({ diagStep: state.step }, ""); }
     else { showResult(); }
   }
 
@@ -367,6 +358,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     $("btn-copy").textContent = "結果をコピーする";
     setProgress(5);
     show("result");
+    if(!history.state || history.state.diagStep !== "result"){ history.pushState({ diagStep: "result" }, ""); }
   }
 
   function buildCopyText(){
@@ -395,16 +387,26 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     return L.join("\n");
   }
 
-  $("btn-start").addEventListener("click", function(){ state.step = 0; show("quiz"); renderQ(); });
-  $("btn-back").addEventListener("click", function(){
-    if(state.step > 0){ state.step--; renderQ(); } else { setProgress(0); show("start"); }
-  });
+  $("btn-back").addEventListener("click", function(){ history.back(); });
   $("btn-restart").addEventListener("click", function(e){
     e.preventDefault();
     state = { step:0, answers:{}, opts:{ payment:false, line:false, mypage:false, units:false, sales:false }, unitCount:1 };
-    setProgress(0);
-    show("start");
+    history.replaceState({ diagStep: 0 }, "");
+    show("quiz");
+    renderQ();
   });
+  window.addEventListener("popstate", function(e){
+    var st = e.state && e.state.diagStep;
+    if(st === "result"){ showResult(); }
+    else {
+      state.step = typeof st === "number" ? st : 0;
+      show("quiz");
+      renderQ();
+    }
+  });
+  history.replaceState({ diagStep: 0 }, "");
+  show("quiz");
+  renderQ();
   $("btn-copy").addEventListener("click", function(){
     var text = buildCopyText();
     function done(){ $("copied-msg").classList.add("show"); $("btn-copy").textContent = "✓ コピーしました"; }

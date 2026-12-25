@@ -79,6 +79,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .restart{display:block;text-align:center;margin:22px auto 0;color:var(--ink);font-weight:800;font-size:16px;padding:12px;min-height:48px}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.opt-name a{color:var(--brand-deep)}
 </style>
 </head>
 <body>
@@ -274,7 +275,8 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     OPTIONS.forEach(function(o){
       var row = document.createElement("div"); row.className = "opt-row";
       var priceText = o.qty ? ("1" + o.unit + " " + yen(o.price)) : ("+" + yen(o.price));
-      var html = '<span class="opt-name">' + o.label + '</span> <span class="opt-price">' + priceText + '</span>';
+      var labelHtml = o.key === "support" ? '<a href="web.html?from=diag-web#price">' + o.label + '</a>' : o.label;
+      var html = '<span class="opt-name">' + labelHtml + '</span> <span class="opt-price">' + priceText + '</span>';
       if(o.small) html += '<small>' + o.small + '</small>';
       html += '<div class="opt-toggle">'
         + '<button type="button" data-k="' + o.key + '" data-on="1">つける</button>'

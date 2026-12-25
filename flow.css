@@ -98,7 +98,7 @@ p { margin: 8px 0; }
   border: 1px solid #002050; border-radius: 12px;
   background: var(--surface); padding: 20px;
 }
-.value-card h4 { font-size: 17px; margin: -20px -20px 12px; padding: 10px 20px; background: #002050; color: #fff; border-radius: 11px 11px 0 0; }
+.value-card h4 { font-size: 17px; margin: -20px -20px 12px; padding: 10px 20px; background: #002050; color: #fff; border-radius: 11px 11px 0 0; text-align: center; }
 .value-card p { margin: 0; }
 @media (max-width: 599px) { .value-grid { grid-template-columns: 1fr; } }
 

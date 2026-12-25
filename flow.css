@@ -120,7 +120,7 @@ ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
 .card h3 { font-size: 20px; margin: 6px 0 8px; }
 .card p { margin: 6px 0; }
 .card .price-line { font-weight: bold; }
-.price-rows .pr { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.price-rows .pr { display: flex; justify-content: flex-start; align-items: baseline; gap: 14px; }
 .price-rows .pr + .pr { margin-top: 2px; }
 .price-rows .pr-amt { white-space: nowrap; }
 

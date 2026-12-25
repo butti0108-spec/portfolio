@@ -80,6 +80,14 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 .opt-name a{color:var(--brand-deep)}
+.exp-toggle{background:none;border:none;color:var(--brand-deep);font-weight:700;font-size:14.5px;padding:8px 0 0;cursor:pointer;text-decoration:underline}
+.exp-body{display:none;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 4px;font-size:14.5px;line-height:1.7;text-align:left}
+.exp-body.open{display:block}
+.exp-body table{width:100%;border-collapse:collapse;font-size:14px}
+.exp-body td{padding:3px 0;vertical-align:top}
+.exp-body td.p{text-align:right;white-space:nowrap;padding-left:10px}
+.exp-body h5{margin:12px 0 4px;font-size:14.5px}
+.exp-body h5:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -280,6 +288,10 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       html += '<div class="opt-toggle">'
         + '<button type="button" data-k="' + o.key + '" data-on="1">つける</button>'
         + '<button type="button" data-k="' + o.key + '" data-on="0">つけない</button></div>';
+      if(o.key === "support"){
+        html += '<div><button type="button" class="exp-toggle" data-exp="exp-support">サポートとは？ ▾</button>'
+          + '<div class="exp-body" id="exp-support">サポート（+5,000円）は、どのプランにも付けられます。中身は「公開までの修正2回分」と「ビデオ通話1時間」で、文章・画像づくりは含みません。</div></div>';
+      }
       if(o.qty){
         html += '<div class="opt-stepper" id="stepper-' + o.key + '"><span>追加ページ数</span>'
           + '<button type="button" id="pg-minus" aria-label="ページ数を減らす">−</button>'
@@ -293,6 +305,13 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       btn.addEventListener("click", function(){
         state.opts[btn.getAttribute("data-k")] = btn.getAttribute("data-on") === "1";
         refreshResult();
+      });
+    });
+    list.querySelectorAll(".exp-toggle").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var b = document.getElementById(btn.getAttribute("data-exp"));
+        var open = b.classList.toggle("open");
+        btn.textContent = open ? "サポートとは？ ▴" : "サポートとは？ ▾";
       });
     });
     var minus = $("pg-minus"), plus = $("pg-plus");

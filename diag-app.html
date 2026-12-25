@@ -74,6 +74,14 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .plan-link{text-align:center;margin:14px 0 0;font-size:15px}
 .plan-link a{font-weight:700}
 .opt-name a{color:var(--brand-deep)}
+.exp-toggle{background:none;border:none;color:var(--brand-deep);font-weight:700;font-size:14.5px;padding:8px 0 0;cursor:pointer;text-decoration:underline}
+.exp-body{display:none;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 4px;font-size:14.5px;line-height:1.7;text-align:left}
+.exp-body.open{display:block}
+.exp-body table{width:100%;border-collapse:collapse;font-size:14px}
+.exp-body td{padding:3px 0;vertical-align:top}
+.exp-body td.p{text-align:right;white-space:nowrap;padding-left:10px}
+.exp-body h5{margin:12px 0 4px;font-size:14.5px}
+.exp-body h5:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -260,12 +268,21 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       + '<small>' + LINKAGE.feature + '。Googleスプレッドシートなどともつなげられます（Cプランが前提です）</small>'
       + '<div class="opt-toggle">'
       + '<button type="button" data-k="link" data-on="1">つける</button>'
-      + '<button type="button" data-k="link" data-on="0">つけない</button></div>';
+      + '<button type="button" data-k="link" data-on="0">つけない</button></div>'
+      + '<div><button type="button" class="exp-toggle" data-exp="exp-link">連携とは？ ▾</button>'
+      + '<div class="exp-body" id="exp-link">スプレッドシートやパソコンとの双方向の連携です。スマホで入れた内容がシートに反映され、シートで直した内容もアプリに反映されます。どの端末からでも、同じ内容を見たり直したりできます。</div></div>';
     list.appendChild(row);
     list.querySelectorAll(".opt-toggle button").forEach(function(btn){
       btn.addEventListener("click", function(){
         state.opts.link = btn.getAttribute("data-on") === "1";
         refreshResult();
+      });
+    });
+    list.querySelectorAll(".exp-toggle").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var b = document.getElementById(btn.getAttribute("data-exp"));
+        var open = b.classList.toggle("open");
+        btn.textContent = open ? "連携とは？ ▴" : "連携とは？ ▾";
       });
     });
     syncOptionUI();

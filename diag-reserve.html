@@ -82,6 +82,14 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .plan-link a{font-weight:700}
 .opt-name a{color:var(--brand-deep)}
 .opts-add h3 a{color:var(--brand-deep)}
+.exp-toggle{background:none;border:none;color:var(--brand-deep);font-weight:700;font-size:14.5px;padding:8px 0 0;cursor:pointer;text-decoration:underline}
+.exp-body{display:none;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 4px;font-size:14.5px;line-height:1.7;text-align:left}
+.exp-body.open{display:block}
+.exp-body table{width:100%;border-collapse:collapse;font-size:14px}
+.exp-body td{padding:3px 0;vertical-align:top}
+.exp-body td.p{text-align:right;white-space:nowrap;padding-left:10px}
+.exp-body h5{margin:12px 0 4px;font-size:14.5px}
+.exp-body h5:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -121,9 +129,13 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       <div class="opts-add" id="r-opts-box">
         <h3>オプション</h3>
         <p class="opts-add-note">付けたいものがあれば「つける」を選んでください。合計金額がその分変わります。</p>
+        <div><button type="button" class="exp-toggle" data-exp="exp-options">オプションとは？ ▾</button>
+        <div class="exp-body" id="exp-options">オプションは、全部入りパック（50万円）には含まれません。事前決済やLINE通知など、必要なものだけを足して、合計金額に加算されます。</div></div>
         <div id="opt-list"></div>
       </div>
       <div class="price-note" id="r-estimate-box"><b>お見積もりはこちら</b><span id="r-estimate"></span></div>
+      <div><button type="button" class="exp-toggle" data-exp="exp-parts">部品の内訳を見る ▾</button>
+      <div class="exp-body" id="exp-parts"><h5>ホームページ制作（合計 40,000円）</h5><table><tr><td>トップページ一式</td><td class="p">25,000円</td></tr><tr><td>口コミ表示</td><td class="p">5,000円</td></tr><tr><td>お問い合わせ導線</td><td class="p">2,000円</td></tr><tr><td>移行案内ページ</td><td class="p">5,000円</td></tr><tr><td>独自ドメイン公開設定</td><td class="p">3,000円</td></tr></table><h5>記録アプリの基盤（台帳と管理画面）（合計 180,000円）</h5><table><tr><td>予約台帳本体</td><td class="p">45,000円</td></tr><tr><td>顧客リスト</td><td class="p">25,000円</td></tr><tr><td>カルテ（記録）</td><td class="p">25,000円</td></tr><tr><td>顧客の自動照合・来店履歴の積み上げ</td><td class="p">20,000円</td></tr><tr><td>設定</td><td class="p">18,000円</td></tr><tr><td>予約の詳細確認と状態変更</td><td class="p">15,000円</td></tr><tr><td>今日の予約一覧</td><td class="p">10,000円</td></tr><tr><td>合言葉ログイン</td><td class="p">10,000円</td></tr><tr><td>操作マニュアル</td><td class="p">8,000円</td></tr><tr><td>管理メモ</td><td class="p">4,000円</td></tr></table><h5>シート連携の基盤（合計 50,000円）</h5><table><tr><td>ホームページの編集</td><td class="p">30,000円</td></tr><tr><td>ブロック</td><td class="p">20,000円</td></tr></table><h5>予約フォームと受付処理（合計 90,000円）</h5><table><tr><td>空き枠の表示</td><td class="p">20,000円</td></tr><tr><td>コース・オプション選択</td><td class="p">15,000円</td></tr><tr><td>予約の申し込み</td><td class="p">15,000円</td></tr><tr><td>評価のお願い表示</td><td class="p">10,000円</td></tr><tr><td>担当者別の予約枠</td><td class="p">30,000円</td></tr></table><h5>カレンダー連携（合計 40,000円）</h5><table><tr><td>Googleカレンダー自動登録</td><td class="p">25,000円</td></tr><tr><td>予約カレンダー表示</td><td class="p">15,000円</td></tr></table><h5>メールの自動送信（合計 40,000円）</h5><table><tr><td>確認・リマインド・お店への通知メール自動送信</td><td class="p">30,000円</td></tr><tr><td>お客様自身によるキャンセル</td><td class="p">10,000円</td></tr></table><h5>カルテの音声入力（合計 30,000円）</h5><table><tr><td>カルテの音声入力対応</td><td class="p">30,000円</td></tr></table><h5>従前サービスからの移行作業（合計 50,000円）</h5><table><tr><td>データ取り込み・重複統合</td><td class="p">50,000円</td></tr></table><p style="margin:10px 0 0">部品の合計は52万円です。全部入りパックは、この部品一式を50万円にまとめたものです。</p></div></div>
     </div>
     <div class="actions">
       <a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949" target="_blank" rel="noopener">Zoomで相談を予約する</a>
@@ -406,6 +418,14 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
   history.replaceState({ diagStep: 0 }, "");
   show("quiz");
   renderQ();
+  document.querySelectorAll(".exp-toggle").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var b = document.getElementById(btn.getAttribute("data-exp"));
+      var open = b.classList.toggle("open");
+      var label = btn.textContent.replace(/ [▾▴]$/, "");
+      btn.textContent = label + (open ? " ▴" : " ▾");
+    });
+  });
   $("btn-copy").addEventListener("click", function(){
     var text = buildCopyText();
     function done(){ $("copied-msg").classList.add("show"); $("btn-copy").textContent = "✓ コピーしました"; }

@@ -88,17 +88,17 @@ p { margin: 8px 0; }
 .catch-frame {
   border: 1px solid var(--line); border-top: none;
   border-radius: 0 0 14px 14px; background: var(--surface);
-  padding: 14px 20px 16px; text-align: center; margin: -16px 0 10px;
+  padding: 14px 20px 16px; text-align: center; margin: 0 0 10px;
 }
 .catch-frame p { font-size: 17.5px; line-height: 1.85; margin: 0; }
 
 /* ---------- 入口：大切にしていること ---------- */
 .value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0 6px; }
 .value-card {
-  border: 1px solid var(--bg-deep); border-radius: 12px;
-  background: var(--bg-soft); padding: 20px;
+  border: 1px solid #002050; border-radius: 12px;
+  background: var(--surface); padding: 20px;
 }
-.value-card h4 { font-size: 17px; margin: 0 0 8px; }
+.value-card h4 { font-size: 17px; margin: -20px -20px 12px; padding: 10px 20px; background: #002050; color: #fff; border-radius: 11px 11px 0 0; }
 .value-card p { margin: 0; }
 @media (max-width: 599px) { .value-grid { grid-template-columns: 1fr; } }
 
@@ -247,6 +247,7 @@ table.price.cmp td.kobo { background: #eef6e9; }
 
 /* ---------- 画像（公開側と揃えた写真・サムネイル） ---------- */
 .fig-photo { width: 100%; height: auto; display: block; border-radius: 14px; }
+.fig-join { border-radius: 14px 14px 0 0; }
 .fig-mt { margin-top: 16px; }
 .card .fig-photo { border-radius: 10px; margin-bottom: 12px; }
 .web-photos { display: grid; gap: 12px; margin: 16px 0 6px; }

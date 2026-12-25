@@ -80,6 +80,8 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 .plan-link{text-align:center;margin:14px 0 0;font-size:15px}
 .plan-link a{font-weight:700}
+.r-thumb-link{display:block;text-align:center}
+.r-thumb{width:min(230px,72%);height:auto;border:1px solid var(--line);border-radius:14px}
 .opt-name a{color:var(--brand-deep)}
 .opts-add h3 a{color:var(--brand-deep)}
 .exp-toggle{background:none;border:none;color:var(--brand-deep);font-weight:700;font-size:14.5px;padding:8px 0 0;cursor:pointer;text-decoration:underline}
@@ -124,6 +126,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     <div class="result-card">
       <p class="r-kicker">診断結果</p>
       <h2 class="r-verdict" id="r-verdict"></h2>
+      <a class="r-thumb-link" id="link-thumb" href="reserve-jisseki.html"><img class="r-thumb" src="assets/case-booking-course.png" alt="予約ページの実物の画面（コース選択）"></a>
       <p class="r-reason" id="r-reason"></p>
       <div class="answers"><h3>あなたの回答</h3><ul id="r-answers"></ul></div>
       <div class="opts-add" id="r-opts-box">
@@ -362,6 +365,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       return "<li><b>" + s.q + "：</b>" + s.a + "</li>";
     }).join("");
     var showPrice = verdict !== "over";
+    $("link-thumb").classList.toggle("hidden", !showPrice);
     $("r-opts-box").classList.toggle("hidden", !showPrice);
     $("r-estimate-box").classList.toggle("hidden", !showPrice);
     if(showPrice){ renderOptions(); renderEstimate(); }

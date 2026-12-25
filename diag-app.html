@@ -73,6 +73,8 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 .plan-link{text-align:center;margin:14px 0 0;font-size:15px}
 .plan-link a{font-weight:700}
+.r-thumb-link{display:block;text-align:center}
+.r-thumb{width:min(230px,72%);height:auto;border:1px solid var(--line);border-radius:14px}
 .opt-name a{color:var(--brand-deep)}
 .exp-toggle{background:none;border:none;color:var(--brand-deep);font-weight:700;font-size:14.5px;padding:8px 0 0;cursor:pointer;text-decoration:underline}
 .exp-body{display:none;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 4px;font-size:14.5px;line-height:1.7;text-align:left}
@@ -116,6 +118,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     <div class="result-card">
       <p class="r-kicker">診断結果 ｜ あなたにおすすめのプラン</p>
       <h2 class="r-verdict" id="r-verdict"></h2>
+      <a class="r-thumb-link" id="link-thumb" href="app-a.html"><img class="r-thumb" id="r-thumb" src="thumbs/karte.jpg" alt="おすすめプランの作例アプリの画面"></a>
       <p class="r-reason" id="r-reason"></p>
       <p class="r-reason hidden" id="r-upgrade"></p>
       <p class="r-reason">まずは無料で試作品をお作りします。触ってみてから、購入するかどうか決められます。</p>
@@ -306,6 +309,9 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     var lp = $("link-plan");
     lp.href = r.plan.anchor;
     lp.textContent = r.plan.name + "の詳細はこちら";
+    var THUMBS = { A:"thumbs/karte.jpg", B:"thumbs/report.jpg", C:"thumbs/stock.jpg" };
+    $("link-thumb").href = r.plan.anchor;
+    $("r-thumb").src = THUMBS[r.tier];
   }
   function refreshResult(){ syncOptionUI(); renderEstimate(); }
 

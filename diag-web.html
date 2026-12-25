@@ -76,6 +76,8 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .alt-label+.btn{margin-top:0}
 .plan-link{text-align:center;margin:14px 0 0;font-size:15px}
 .plan-link a{font-weight:700}
+.r-thumb-link{display:block;text-align:center}
+.r-thumb{width:min(230px,72%);height:auto;border:1px solid var(--line);border-radius:14px}
 .restart{display:block;text-align:center;margin:22px auto 0;color:var(--ink);font-weight:800;font-size:16px;padding:12px;min-height:48px}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -122,6 +124,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     <div class="result-card">
       <p class="r-kicker">診断結果</p>
       <h2 class="r-verdict" id="r-verdict"></h2>
+      <a class="r-thumb-link" id="link-thumb" href="web-5000.html"><img class="r-thumb" id="r-thumb" src="thumbs/sample-lueur.jpg" alt="おすすめプランで作るページの見本画面"></a>
       <p class="r-reason" id="r-reason"></p>
       <div class="answers"><h3>あなたの回答</h3><ul id="r-answers"></ul></div>
       <p class="reserve-note hidden" id="r-reserve-note">予約を受ける仕組みについては、<a href="reserve.html">予約システムのページ</a>もご覧ください。</p>
@@ -340,6 +343,9 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     var lp = $("link-plan");
     lp.href = r.anchor;
     lp.textContent = r.plan + "の詳細はこちら";
+    var THUMBS = { "web-5000.html":"thumbs/sample-lueur.jpg", "web-10000.html":"thumbs/sample-lueur.jpg", "web-20000.html":"thumbs/sample-cafe.jpg", "web-50000.html":"thumbs/sample-dental.jpg", "web-55000.html":"thumbs/sample-dental.jpg" };
+    $("link-thumb").href = r.anchor;
+    $("r-thumb").src = THUMBS[r.anchor] || "thumbs/sample-lueur.jpg";
   }
   function refreshResult(){ syncOptionUI(); renderEstimate(); }
 

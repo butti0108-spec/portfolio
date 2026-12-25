@@ -356,3 +356,40 @@ table.price.info td.tleft { text-align: left; }
 /* カードが1枚だけの時は中央に置く */
 .demo-cards:has(.demo-card:only-child) { display: flex; justify-content: center; }
 .demo-cards:has(.demo-card:only-child) .demo-card { width: 220px; flex: none; }
+
+/* ---------- 演出見直し（2026-12-25）：実物を見せる部品 ---------- */
+/* 進め方：番号付き横並びステップ（矢印つき） */
+.flow-steps { display: flex; align-items: stretch; gap: 6px; margin: 16px 0; }
+.flow-steps .fs {
+  flex: 1; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 10px; padding: 12px 6px; text-align: center;
+}
+.flow-steps .fs .n {
+  display: block; font-family: var(--font-display); font-weight: bold;
+  font-size: 21px; color: var(--brand); line-height: 1.35;
+}
+.flow-steps .fs .t { font-weight: bold; font-size: 15px; }
+.flow-steps .fa { align-self: center; color: var(--brand-deep); font-weight: bold; font-size: 17px; }
+
+/* 予約システム：実画面の並び */
+.case-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+.case-shots figure { margin: 0; }
+.case-shots img {
+  width: 100%; height: 340px; object-fit: cover; object-position: top center;
+  display: block; border: 1px solid var(--line); border-radius: 12px;
+}
+.case-shots figcaption { text-align: center; font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+@media (max-width: 599px) {
+  .case-shots { grid-template-columns: 1fr; }
+  .case-shots img { height: 300px; }
+}
+
+/* 部品表：見出し横の画面サムネイル */
+h3.subh.has-thumb { display: flex; align-items: center; gap: 12px; }
+h3.subh .hthumb {
+  width: 84px; height: 64px; object-fit: cover; object-position: top center;
+  border: 1px solid var(--line); border-radius: 8px; flex: none;
+}
+
+/* 入口「強み」内の作例カードは小さく中央に */
+.strength .demo-cards { max-width: 230px; margin: 12px auto 4px; }

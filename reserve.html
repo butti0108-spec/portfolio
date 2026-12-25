@@ -44,7 +44,7 @@
 <tr><th>この区分の合計</th><td></td><td class="yen">40,000円</td></tr>
 </table>
 
-<h3 class="subh">記録アプリの基盤（台帳と管理画面）</h3>
+<h3 class="subh has-thumb"><img class="hthumb" src="thumbs/admin-customers.jpg" alt="管理画面の顧客リスト" loading="lazy">記録アプリの基盤（台帳と管理画面）</h3>
 <table class="price p3">
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
 <tr><th>予約台帳本体</th><td>予約・顧客・カルテ・コース・オプション・設定・コンテンツの7シートで構成する台帳と基盤プログラム</td><td class="yen">45,000円</td></tr>
@@ -87,13 +87,17 @@
 <tr><th>この区分の合計</th><td></td><td class="yen">40,000円</td></tr>
 </table>
 
-<h3 class="subh">メールの自動送信</h3>
+<h3 class="subh has-thumb"><img class="hthumb" src="thumbs/mail-sample.jpg" alt="予約確認メールの見本" loading="lazy">メールの自動送信</h3>
 <table class="price p3">
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
 <tr><th>確認・リマインド・お店への通知メール自動送信</th><td>予約確認メールと前日リマインドメールの自動送信に、お店への新規予約・キャンセルの通知メールを加えた3種の自動送信</td><td class="yen">30,000円</td></tr>
 <tr><th>お客様自身によるキャンセル</th><td>確認メール・リマインドメール内のリンクから、お客様自身でキャンセルできる仕組み</td><td class="yen">10,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">40,000円</td></tr>
 </table>
+<figure class="mail-fig">
+<img src="thumbs/mail-sample.jpg" alt="予約確認メールの見本。件名、コース、日時、料金が書かれている" width="720" height="759" loading="lazy">
+<figcaption>実際に届く確認メールの見本です（文面の見本です。お名前・日時はサンプルです）</figcaption>
+</figure>
 
 <h3 class="subh">カルテの音声入力</h3>
 <table class="price p3">
@@ -108,6 +112,18 @@
 <tr><th>データ取り込み・重複統合</th><td>従前の予約サービスの顧客・予約データを取り込み、重複を統合します</td><td class="yen">50,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">50,000円</td></tr>
 </table>
+<div class="mig">
+<p class="mig-title">移行前（レゼルバの書き出し項目）→ 移行後（台帳の項目）</p>
+<table>
+<tr><th>移行前</th><th></th><th>移行後</th></tr>
+<tr><td>姓・名／姓（カナ）・名（カナ）</td><td class="mig-arrow">→</td><td>お名前・カナ</td></tr>
+<tr><td>電話番号・メールアドレス</td><td class="mig-arrow">→</td><td>連絡先</td></tr>
+<tr><td>予約日時・コース名・料金</td><td class="mig-arrow">→</td><td>予約台帳（コース・料金に対応付け）</td></tr>
+<tr><td>管理メモ</td><td class="mig-arrow">→</td><td>管理メモ（お店側だけの備考として引き継ぎ）</td></tr>
+<tr><td>コース・オプション18件</td><td class="mig-arrow">→</td><td>そのまま転記</td></tr>
+</table>
+<p class="mig-note">引き継いだもの：お客様の情報／過去の予約／管理メモ／コースとオプション18件</p>
+</div>
 
 <h2 id="pack">合計とパック価格</h2>
 <table class="price p3">

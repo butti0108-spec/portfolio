@@ -393,3 +393,34 @@ h3.subh .hthumb {
 
 /* 入口「強み」内の作例カードは小さく中央に */
 .strength .demo-cards { max-width: 230px; margin: 12px auto 4px; }
+
+/* ---------- 演出見直し補完（2026-12-25）：ビフォア・アフター／移行対応図／実物図 ---------- */
+/* 文章づくり等のビフォア・アフター枠 */
+.ba-pair { display: grid; grid-template-columns: 1fr 34px 1fr; align-items: stretch; gap: 0; margin: 16px 0; }
+.ba-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px 16px; }
+.ba-box .ba-label { text-align: center; font-weight: bold; color: var(--brand-deep); margin: 0 0 8px; }
+.ba-box ul { margin: 0; padding-left: 20px; }
+.ba-box p { margin: 0; }
+.ba-arrow { align-self: center; text-align: center; color: var(--brand-deep); font-weight: bold; font-size: 20px; }
+@media (max-width: 599px) {
+  .ba-pair { grid-template-columns: 1fr; }
+  .ba-arrow { transform: rotate(90deg); padding: 4px 0; }
+}
+/* 移行作業：項目の対応図 */
+.mig { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px 16px; margin: 12px 0; }
+.mig .mig-title { text-align: center; font-weight: bold; color: var(--brand-deep); margin: 0 0 10px; }
+.mig table { width: 100%; border-collapse: collapse; }
+.mig th, .mig td { padding: 7px 8px; font-size: 15px; text-align: center; }
+.mig th { color: var(--brand-deep); border-bottom: 2px solid var(--line); }
+.mig td { border-bottom: 1px solid var(--bg-mid); }
+.mig .mig-arrow { color: var(--brand-deep); font-weight: bold; width: 34px; }
+.mig .mig-note { text-align: center; margin: 10px 0 0; }
+/* 実物の画面を中央に置く図（枠つき） */
+.fig-shot { margin: 16px auto; text-align: center; }
+.fig-shot img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.fig-shot.narrow { max-width: 320px; }
+.fig-shot figcaption { text-align: center; font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+/* メールの見本（部品表・実績ページ共通の小さい枠） */
+.mail-fig { max-width: 430px; margin: 14px auto; }
+.mail-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
+.mail-fig figcaption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 8px; }

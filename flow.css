@@ -84,6 +84,29 @@ p { margin: 8px 0; }
 .hero { padding: 40px 0 8px; }
 .hero p { line-height: 1.9; }
 
+/* ---------- 入口：キャッチ枠 ---------- */
+.catch-frame {
+  border: 1px solid var(--line); border-top: none;
+  border-radius: 0 0 14px 14px; background: var(--surface);
+  padding: 14px 20px 16px; text-align: center; margin: -16px 0 10px;
+}
+.catch-frame p { font-size: 17.5px; line-height: 1.85; margin: 0; }
+
+/* ---------- 入口：大切にしていること ---------- */
+.value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0 6px; }
+.value-card {
+  border: 1px solid var(--bg-deep); border-radius: 12px;
+  background: var(--bg-soft); padding: 20px;
+}
+.value-card h4 { font-size: 17px; margin: 0 0 8px; }
+.value-card p { margin: 0; }
+@media (max-width: 599px) { .value-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 入口：強み ---------- */
+.strength h4 { font-size: 17.5px; margin: 20px 0 4px; }
+.strength h4:first-child { margin-top: 10px; }
+.strength p { margin: 4px 0; }
+
 /* ---------- 入口：悩み ---------- */
 ul.worry { margin: 8px 0 8px 1.2em; padding: 0; line-height: 1.9; }
 

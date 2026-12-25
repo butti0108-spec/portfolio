@@ -13,11 +13,7 @@
 .diag{max-width:640px;margin:0 auto}
 .diag button{font-family:inherit}
 .diag .lead{color:var(--muted);font-size:16px;margin:0 0 18px}
-.num-badge{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:4px 0 18px}
-.num-badge b{font-size:30px;color:var(--brand-deep);line-height:1;font-family:var(--font-display)}
-.num-badge span{font-size:15px;font-weight:700;line-height:1.4}
 .diag .btn{border:0;cursor:pointer;font-size:16px;width:100%}
-.free-note{text-align:center;font-size:14.5px;color:var(--muted);margin:12px 0 0}
 .progress-row{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;color:var(--muted);margin:6px 0 8px}
 .progress-row b{color:var(--brand-deep);font-size:15px}
 .steps-dots{display:flex;gap:8px;margin:2px 0 20px}
@@ -95,23 +91,14 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 
 <div class="wrap">
 <h1>ウェブ診断</h1>
-<p>質問に答えると、おすすめのプランと金額の目安が出ます。登録は不要で、結果はその場で全部見られます。</p>
 
 <div class="diag">
 
   <div class="progress-row"><span id="prog-text"><b>質問 0</b> / 4</span></div>
   <div class="steps-dots" id="prog-steps"><span>1</span><span>2</span><span>3</span><span>4</span></div>
 
-  <!-- START -->
-  <section id="screen-start">
-    <p class="lead">作りたいページのことを教えてください。答えに合わせて、おすすめのプランと目安の金額（内訳つき）をお出しします。</p>
-    <div class="num-badge"><b>4</b><span>つの質問に<br>答えるだけです</span></div>
-    <button class="btn" id="btn-start" type="button">診断をはじめる →</button>
-    <p class="free-note">登録やログインは不要です。費用もかかりません。</p>
-  </section>
-
   <!-- QUIZ -->
-  <section id="screen-quiz" class="hidden">
+  <section id="screen-quiz">
     <p class="q-label" id="q-label">質問 1</p>
     <h2 class="q" id="q-title"></h2>
     <p class="q-sub" id="q-sub"></p>
@@ -199,7 +186,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 
   var state = { step:0, answers:{}, opts:{ support:false, pages:false, domain:false }, pageCount:1 };
   var $ = function(id){ return document.getElementById(id); };
-  var screens = { start:$("screen-start"), quiz:$("screen-quiz"), result:$("screen-result") };
+  var screens = { quiz:$("screen-quiz"), result:$("screen-result") };
   function show(name){ Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k!==name); }); window.scrollTo(0,0); }
   function ans(qi){ return state.answers[QUESTIONS[qi].key]; }
 
@@ -270,7 +257,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     });
   }
   function advance(){
-    if(state.step < QUESTIONS.length-1){ state.step++; renderQ(); }
+    if(state.step < QUESTIONS.length-1){ state.step++; renderQ(); history.pushState({ diagStep: state.step }, ""); }
     else { showResult(); }
   }
 
@@ -349,6 +336,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     $("btn-copy").textContent = "結果をコピーする";
     setProgress(QUESTIONS.length);
     show("result");
+    if(!history.state || history.state.diagStep !== "result"){ history.pushState({ diagStep: "result" }, ""); }
   }
 
   function buildCopyText(){
@@ -372,16 +360,26 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     return L.join("\n");
   }
 
-  $("btn-start").addEventListener("click", function(){ state.step = 0; show("quiz"); renderQ(); });
-  $("btn-back").addEventListener("click", function(){
-    if(state.step > 0){ state.step--; renderQ(); } else { setProgress(0); show("start"); }
-  });
+  $("btn-back").addEventListener("click", function(){ history.back(); });
   $("btn-restart").addEventListener("click", function(e){
     e.preventDefault();
     state = { step:0, answers:{}, opts:{ support:false, pages:false, domain:false }, pageCount:1 };
-    setProgress(0);
-    show("start");
+    history.replaceState({ diagStep: 0 }, "");
+    show("quiz");
+    renderQ();
   });
+  window.addEventListener("popstate", function(e){
+    var st = e.state && e.state.diagStep;
+    if(st === "result"){ showResult(); }
+    else {
+      state.step = typeof st === "number" ? st : 0;
+      show("quiz");
+      renderQ();
+    }
+  });
+  history.replaceState({ diagStep: 0 }, "");
+  show("quiz");
+  renderQ();
   $("btn-copy").addEventListener("click", function(){
     var text = buildCopyText();
     function done(){ $("copied-msg").classList.add("show"); $("btn-copy").textContent = "✓ コピーしました"; }

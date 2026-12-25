@@ -162,7 +162,6 @@ table.price th a { font-weight: bold; }
 .btn:hover { background: var(--brand); }
 .btn.sub { background: #fff; color: var(--brand-deep); border: 2px solid var(--brand-deep); }
 .btn.sub:hover { background: var(--bg-soft); }
-.diag-back { text-align: center; margin: 20px 0 4px; }
 .step {
   border: 1px solid var(--line); border-radius: 10px;
   background: var(--surface); padding: 14px 18px; margin: 12px 0;

@@ -128,7 +128,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       <p class="r-reason" id="r-reason"></p>
       <p class="r-reason hidden" id="r-material-note">素材の準備に不安がある場合は、下のオプションでサポート（+5,000円）を付けることもできます。ただし、サポートの中身は「公開までの修正2回分」と「ビデオ通話1時間の相談」で、文章や画像を作る作業は含まれません。文章や画像から作ってほしい場合は、材料づくりから工房が代行するお任せプラン（20,000円）が向いています。</p>
       <div class="answers"><h3>あなたの回答</h3><ul id="r-answers"></ul></div>
-      <p class="reserve-note hidden" id="r-reserve-note">予約の受け付けは、電話や公式LINEへのリンクを置く簡易な形なら、このプランでも対応できます。空き枠の管理や確認メールの自動送信まで行う場合は、別料金の予約システムになります。詳しくは<a href="reserve.html">予約システムのページ</a>をご覧ください。</p>
+      <p class="reserve-note hidden" id="r-reserve-note">予約の受け付けは、電話や公式LINEへのリンクを置く簡易な形なら、このプランでも対応できます。フォームの形での受付は、このプランには含まれません。空き枠の管理や確認メールの自動送信まで行う場合は、別料金の予約システムになります。詳しくは<a href="reserve.html">予約システムのページ</a>をご覧ください。</p>
       <p class="reserve-note hidden" id="r-shop-note">商品の購入や決済まで行うネットショップ（カート・決済の仕組み）は、このプランには含まれません。商品紹介のページに、申し込みやお問い合わせへのご案内を付ける形になります。決済まで行いたい場合は、ご相談で一緒に確認します。</p>
       <div class="opts-add">
         <h3>オプション</h3>
@@ -170,7 +170,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     { key:"q1", short:"ページの種類", title:"作りたいのは、どんなページですか？", sub:"いちばん近いものを1つ選んでください。",
       options:[
         {v:"intro", label:"お店・会社の紹介ページ", small:"お店の雰囲気やメニュー、会社案内などを伝えるページ"},
-        {v:"reserve", label:"予約やお問い合わせを受けるページ", small:"予約フォームや問い合わせフォームで受け付けるページ"},
+        {v:"reserve", label:"予約やお問い合わせを受けるページ", small:"予約や問い合わせを、電話や公式LINEで受け付けるページ"},
         {v:"shop", label:"商品やサービスを売るページ", small:"商品紹介から申し込み・購入につなげるページ"}
       ]},
     { key:"q2", short:"材料の状態", title:"文章や写真などの材料は、どうですか？", sub:"今の状態にいちばん近いものを1つ選んでください。",
@@ -197,6 +197,9 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     { key:"domain", label:"独自ドメインの取得・設定", small:"○○.com のような独自のアドレス", price:5000 }
   ];
   var SUPPORT_LABEL = "サポート（公開までの修正2回分＋ビデオ通話1時間の相談）";
+  var MATERIAL_NOTE_SELF = "素材の準備に不安がある場合は、下のオプションでサポート（+5,000円）を付けることもできます。ただし、サポートの中身は「公開までの修正2回分」と「ビデオ通話1時間の相談」で、文章や画像を作る作業は含まれません。文章や画像から作ってほしい場合は、材料づくりから工房が代行するお任せプラン（20,000円）が向いています。";
+  var MATERIAL_NOTE_ENTRUST = "お選びのお任せプランでは、文章や画像の作成もこちらで進めます。材料は箇条書きのメモで大丈夫です。";
+  var MATERIAL_NOTE_EDITABLE = "このプランの最初の制作では、文章はヒアリングをもとに工房で作成できます。写真や画像はご用意いただくのが基本ですが、画像の生成も料金の中で対応します。";
   var ESTIMATE_NOTE = "これは目安の金額です。正式なお見積もりは、ご相談で内容を確認してから確定します。";
 
   var state = { step:0, answers:{}, opts:{ support:false, pages:false, domain:false }, pageCount:1 };
@@ -376,7 +379,12 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     }).join("");
     $("r-reserve-note").classList.toggle("hidden", ans(0) !== "reserve");
     $("r-shop-note").classList.toggle("hidden", ans(0) !== "shop");
-    $("r-material-note").classList.toggle("hidden", ans(1) !== "none");
+    var mn = $("r-material-note");
+    if(ans(1) === "none"){
+      var bp = basePlan();
+      mn.textContent = bp.base === 20000 ? MATERIAL_NOTE_ENTRUST : (bp.base === 50000 ? MATERIAL_NOTE_EDITABLE : MATERIAL_NOTE_SELF);
+    }
+    mn.classList.toggle("hidden", ans(1) !== "none");
     renderOptions();
     renderEstimate();
     resetCopyState();

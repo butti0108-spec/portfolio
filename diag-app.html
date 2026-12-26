@@ -313,7 +313,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     up.textContent = note;
     up.classList.toggle("hidden", !note);
     var rows = estimateLines(r).map(function(l){
-      return '<div class="est-row"><span class="est-label">' + l.name + "（" + l.feature + ')</span><span class="est-price">' + yen(l.price) + "</span></div>";
+      return '<div class="est-row"><span class="est-label">' + l.name + "（" + l.feature + '）</span><span class="est-price">' + yen(l.price) + "</span></div>";
     });
     $("r-estimate").innerHTML = '<div class="est-lines">' + rows.join("") + "</div>" + '<div class="est-total-row"><span class="est-total">合計（税込）： ' + yen(r.total) + '</span></div><span class="est-note">' + ESTIMATE_NOTE + "</span>";
     var lp = $("link-plan");

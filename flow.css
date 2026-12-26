@@ -170,8 +170,13 @@ table.price th a { font-weight: bold; }
 .step {
   border: 1px solid var(--line); border-radius: 10px;
   background: var(--surface); padding: 14px 18px; margin: 12px 0;
+  /* ラベル＋本文の行は左端を揃える（中央寄せだと行ごとにラベル位置がずれるため、2026-12-26） */
+  text-align: left;
 }
 .step b { margin-right: 10px; color: var(--brand-deep); }
+/* 短いラベル（STEP n）＋本文の行：ラベルを固定幅の列に置き、本文をその右に置く */
+.step.srow { display: flex; align-items: baseline; }
+.step.srow b { flex: 0 0 4.2em; margin-right: 0; }
 .linkline { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
 h2 + .linkline a { font-weight: bold; }
 .note { font-size: 14.5px; color: var(--muted); }
@@ -288,7 +293,6 @@ details.hobby summary h3 { display: inline; margin: 0; }
 /* 短い表示は中央（2026-12-25 全体統一） */
 .card .num { display: block; text-align: center; }
 .card .price-line { text-align: center; }
-.step { text-align: center; }
 .linkline { text-align: center; }
 .slabel { text-align: center; }
 .tax-note { text-align: center; }

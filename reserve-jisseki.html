@@ -51,9 +51,6 @@
 .case figure.shot .frame{display:block;border:1px solid var(--c-line);border-radius:var(--c-radius);overflow:hidden;background:var(--c-wash);box-shadow:0 10px 28px rgba(29,44,77,.08)}
 .case figure.shot img{width:100%;height:auto}
 .case figcaption{margin-top:10px;font-size:14px;color:var(--c-sub);text-align:center;line-height:1.7}
-.case button.zoom{display:block;width:100%;padding:0;margin:0;background:none;border:none;cursor:pointer;font:inherit;color:inherit;text-align:inherit}
-.case button.zoom:focus-visible{outline:3px solid var(--c-teal);outline-offset:3px;border-radius:var(--c-radius)}
-.case .zoom-hint{display:block;text-align:center;margin-top:6px;font-size:14px;color:#3D4A3A}
 .case .top-shots{display:grid;grid-template-columns:minmax(0,1fr) 218px;gap:22px;align-items:start}
 .case .features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .case .features li{display:flex;gap:14px;align-items:flex-start;background:var(--c-wash);border:1px solid var(--c-line-soft);border-radius:var(--c-radius);padding:18px 18px 16px}
@@ -82,12 +79,6 @@
 .case .price-card ul{list-style:none;margin:20px auto 0;padding:18px 0 0;border-top:1px solid var(--c-line-soft);text-align:left;max-width:420px;font-size:14px;color:var(--c-sub);line-height:2}
 .case .price-band .foot-note{margin:20px auto 0;max-width:620px;font-size:14px;color:var(--c-sub)}
 .case .price-band .sub-note{margin:18px auto 0;max-width:620px;font-size:14.5px;color:var(--c-sub)}
-.case .lightbox{position:fixed;inset:0;z-index:200;background:rgba(18,26,43,.88);display:none;align-items:center;justify-content:center;padding:18px}
-.case .lightbox.open{display:flex}
-.case .lightbox figure{margin:0;max-width:min(680px,100%);max-height:100%;display:flex;flex-direction:column}
-.case .lightbox img{max-width:100%;max-height:calc(100dvh - 130px);width:auto;height:auto;margin:0 auto;border-radius:10px;background:#fff;object-fit:contain}
-.case .lightbox figcaption{color:#D5DDEB;margin-top:12px}
-.case .lightbox .close-btn{position:absolute;top:14px;right:14px;min-width:48px;min-height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 @media (max-width:760px){
 .case .top-shots{grid-template-columns:1fr}
 .case .top-shots .sp-shot{max-width:300px;margin:0 auto;width:100%}
@@ -110,9 +101,7 @@
     <!-- ヒーロー：トップ画面（スマートフォン幅） -->
     <div class="phone-single" style="margin-top:26px;">
       <figure class="shot">
-        <button class="zoom" type="button" data-caption="ホームページのトップ（スマートフォン幅）">
-          <span class="frame tall"><img src="assets/case-top-sp.png" alt="制作したサロンのホームページのトップ画面（スマートフォン幅）。ロゴ、施術中の写真、キャッチコピーが縦に並んでいる" width="390" height="844" /></span>
-        </button>
+        <span class="frame tall"><img src="assets/case-top-sp.png" alt="制作したサロンのホームページのトップ画面（スマートフォン幅）。ロゴ、施術中の写真、キャッチコピーが縦に並んでいる" width="390" height="844" /></span>
         <figcaption>スマートフォンで見たトップ画面</figcaption>
       </figure>
     </div>
@@ -134,13 +123,10 @@
         </div>
         <div class="top-shots" style="grid-template-columns:1fr;">
           <figure class="shot">
-            <button class="zoom" type="button" data-caption="ホームページのトップ（パソコン幅）">
-              <span class="frame"><img src="assets/case-top-pc.png" alt="制作したサロンのホームページのトップ画面（パソコン幅）。紺色の背景に店名ロゴと施術中の写真が大きく表示されている" width="1280" height="900" /></span>
-            </button>
+            <span class="frame"><img src="assets/case-top-pc.png" alt="制作したサロンのホームページのトップ画面（パソコン幅）。紺色の背景に店名ロゴと施術中の写真が大きく表示されている" width="1280" height="900" /></span>
             <figcaption>パソコンで見たトップ画面</figcaption>
           </figure>
         </div>
-        <span class="zoom-hint">画像をタップすると大きく表示されます</span>
       </section>
 
       <!-- 4. できること一覧 -->
@@ -197,13 +183,10 @@
         </div>
         <div class="phone-single">
           <figure class="shot">
-            <button class="zoom" type="button" data-caption="予約ページ ― コース選択（おすすめのコース）">
-              <span class="frame"><img src="assets/case-booking-course.png" alt="予約ページのコース選択画面。おすすめのコースとして体験コースと症状別コースが写真・料金・所要時間つきで並んでいる" width="390" height="844" loading="lazy" /></span>
-            </button>
+            <span class="frame"><img src="assets/case-booking-course.png" alt="予約ページのコース選択画面。おすすめのコースとして体験コースと症状別コースが写真・料金・所要時間つきで並んでいる" width="390" height="844" loading="lazy" /></span>
             <figcaption>コースの選択（おすすめのコース）</figcaption>
           </figure>
         </div>
-        <span class="zoom-hint">画像をタップすると大きく表示されます</span>
       </section>
 
       <!-- 6. 管理画面 -->
@@ -213,20 +196,15 @@
           <p><span class="keep">予約が入ったあとの管理は、</span><span class="keep">専用の管理画面で</span><span class="keep">行います。</span><span class="keep">カレンダー、</span><span class="keep">今日の予約、</span><span class="keep">顧客リスト、</span><span class="keep">ブロック、</span><span class="keep">設定、</span><span class="keep">ホームページ編集が</span><span class="keep">タブで並び、</span><span class="keep">スマートフォンからでも</span><span class="keep">そのまま使えます。</span></p>
         </div>
         <figure class="shot admin-cal">
-          <button class="zoom" type="button" data-caption="管理画面 ― 予約カレンダー（週表示）">
-            <span class="frame"><img src="assets/case-admin-calendar.png" alt="管理画面の予約カレンダー（週表示）。月・週・日の切り替えボタンがあり、一週間の予定表に予約が時間帯ごとに表示されている" width="1280" height="750" loading="lazy" /></span>
-          </button>
+          <span class="frame"><img src="assets/case-admin-calendar.png" alt="管理画面の予約カレンダー（週表示）。月・週・日の切り替えボタンがあり、一週間の予定表に予約が時間帯ごとに表示されている" width="1280" height="750" loading="lazy" /></span>
           <figcaption><span class="keep">予約カレンダー（週表示）。</span><span class="keep">月・週・日を</span><span class="keep">切り替えて見られます</span></figcaption>
         </figure>
         <p style="margin:22px 0 0; color:var(--ink-sub); max-width:780px;"><span class="keep">顧客管理については、</span><strong style="color:var(--ink);"><span class="keep">お客様の検索、</span><span class="keep">基本情報の編集、</span><span class="keep">来店履歴・</span><span class="keep">キャンセル履歴まで</span><span class="keep">一つの画面で</span><span class="keep">管理できます</span></strong>。<span class="keep">名前・カナ・</span><span class="keep">電話番号・</span><span class="keep">メールアドレスで</span><span class="keep">探せるので、</span><span class="keep">「あのお客様の前回は</span><span class="keep">いつだったか」が</span><span class="keep">すぐに分かります。</span></p>
         <figure class="shot admin-cal" style="max-width:430px;">
-          <button class="zoom" type="button" data-caption="管理画面 ― 顧客リスト">
-            <span class="frame"><img src="assets/admin-customers.png" alt="管理画面の顧客リスト。名前・カナ・電話番号・メールアドレスの検索欄と、お客様の一覧が表示されている" width="390" height="844" loading="lazy" /></span>
-          </button>
+          <span class="frame"><img src="assets/admin-customers.png" alt="管理画面の顧客リスト。名前・カナ・電話番号・メールアドレスの検索欄と、お客様の一覧が表示されている" width="390" height="844" loading="lazy" /></span>
           <figcaption><span class="keep">顧客リスト。</span><span class="keep">お客様を検索して、</span><span class="keep">来店履歴・キャンセル履歴まで</span><span class="keep">確認できます</span></figcaption>
         </figure>
         <p class="note-small"><span class="keep">※ 管理画面の画像に</span><span class="keep">表示されている</span><span class="keep">お客様の名前は、</span><span class="keep">すべてサンプルデータです。</span><span class="keep">実在のお客様の</span><span class="keep">情報ではありません。</span></p>
-        <span class="zoom-hint">画像をタップすると大きく表示されます</span>
       </section>
 
       <!-- 7. HP編集 -->
@@ -237,15 +215,11 @@
         </div>
         <div class="hp-grid">
           <figure class="shot">
-            <button class="zoom" type="button" data-caption="HP編集画面 ― 編集とプレビューの並列表示（パソコン幅）">
-              <span class="frame"><img src="assets/case-admin-hp-pc.png" alt="ホームページ編集画面（パソコン幅）。左側に色の変更などの編集欄、右側にホームページのプレビューが並んで表示されている" width="1280" height="756" loading="lazy" /></span>
-            </button>
+            <span class="frame"><img src="assets/case-admin-hp-pc.png" alt="ホームページ編集画面（パソコン幅）。左側に色の変更などの編集欄、右側にホームページのプレビューが並んで表示されている" width="1280" height="756" loading="lazy" /></span>
             <figcaption><span class="keep">編集画面とプレビューを</span><span class="keep">並べて確認できます</span><span class="keep">（パソコン幅）</span></figcaption>
           </figure>
           <figure class="shot sp-shot">
-            <button class="zoom" type="button" data-caption="HP編集画面 ― 文章の編集欄（スマートフォン幅）">
-              <span class="frame"><img src="assets/case-admin-hp-sp.png" alt="ホームページ編集画面の下部（スマートフォン幅）。セクションの追加、表示の切り替えと並び替え、見出し文章の編集欄が並んでいる" width="390" height="844" loading="lazy" /></span>
-            </button>
+            <span class="frame"><img src="assets/case-admin-hp-sp.png" alt="ホームページ編集画面の下部（スマートフォン幅）。セクションの追加、表示の切り替えと並び替え、見出し文章の編集欄が並んでいる" width="390" height="844" loading="lazy" /></span>
             <figcaption><span class="keep">文章の編集や、</span><span class="keep">セクションの</span><span class="keep">並び替え・表示切り替え</span><span class="keep">（スマートフォン幅）</span></figcaption>
           </figure>
         </div>
@@ -259,7 +233,6 @@
           <p><span class="keep">この編集の仕組みは、</span><span class="keep">料金表の</span><span class="keep">「自分で直せる仕組み」と</span><span class="keep">同じものです。</span><span class="keep">ここでご覧いただいている画面が、</span><span class="keep">その実物です。</span></p>
           <p class="price-line"><span class="keep">「自分で直せる仕組み」</span><b>50,000円</b><span class="keep">（税込・ホームページ制作込みの総額）</span></p>
         </div>
-        <span class="zoom-hint">画像をタップすると大きく表示されます</span>
       </section>
 
     
@@ -276,65 +249,6 @@
       <p class="sub-note"><span class="keep">要らない部分を外せば、</span><span class="keep">その分お安く</span><span class="keep">作成することも可能です。</span></p>
       <p class="foot-note"><span class="keep">内容によって</span><span class="keep">必要なものは変わります。</span><span class="keep">まずは今のやり方を</span><span class="keep">お聞かせいただき、</span><span class="keep">必要な範囲で</span><span class="keep">ご案内します。</span></p>
     </div>
-
-    
-
-    <!-- 拡大表示 -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画像の拡大表示" hidden>
-      <button class="close-btn" type="button" id="lightbox-close" aria-label="閉じる">×</button>
-      <figure>
-        <span id="lightbox-slot"></span>
-        <figcaption id="lightbox-caption"></figcaption>
-      </figure>
-    </div>
-
-    <script>
-      (function () {
-        var lightbox = document.getElementById('lightbox');
-        var lbSlot = document.getElementById('lightbox-slot');
-        var lbCap = document.getElementById('lightbox-caption');
-        var closeBtn = document.getElementById('lightbox-close');
-        var lastFocus = null;
-
-        function openLb(img, caption) {
-          lastFocus = document.activeElement;
-          var big = document.createElement('img');
-          big.src = img.currentSrc || img.src;
-          big.alt = img.alt;
-          lbSlot.textContent = '';
-          lbSlot.appendChild(big);
-          lbCap.textContent = caption || img.alt;
-          lightbox.hidden = false;
-          lightbox.classList.add('open');
-          document.body.style.overflow = 'hidden';
-          closeBtn.focus();
-        }
-        function closeLb() {
-          lightbox.classList.remove('open');
-          lightbox.hidden = true;
-          lbSlot.textContent = '';
-          document.body.style.overflow = '';
-          if (lastFocus && lastFocus.focus) lastFocus.focus();
-        }
-
-        var buttons = document.querySelectorAll('.case button.zoom');
-        for (var i = 0; i < buttons.length; i++) {
-          (function (btn) {
-            btn.addEventListener('click', function () {
-              var img = btn.querySelector('img');
-              if (img) openLb(img, btn.getAttribute('data-caption'));
-            });
-          })(buttons[i]);
-        }
-        closeBtn.addEventListener('click', closeLb);
-        lightbox.addEventListener('click', function (e) {
-          if (e.target === lightbox) closeLb();
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLb();
-        });
-      })();
-    </script>
 </div>
 </section>
 

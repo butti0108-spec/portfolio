@@ -217,7 +217,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
   var OPTIONS = [
     { key:"payment", label:"事前決済（予約と同時の決済）", small:"予約と同時にStripeで決済し、入金確認で予約を確定します", price:50000 },
     { key:"line", label:"LINE通知", small:"予約確認・前日リマインドをLINEでも送ります（店舗側のLINEプラン月額が別途かかります）", price:30000 },
-    { key:"mypage", label:"簡易マイページ", small:"メールアドレス宛のリンクで、お客様が自分の予約の確認・キャンセルをできます", price:30000 },
+    { key:"mypage", label:"簡易マイページ", small:"予約の確認メールに記載するリンクで、お客様が自分の予約の確認・キャンセルをできます。メールを送らない形では使えません", price:30000 },
     { key:"units", label:"店舗・スタッフの追加", small:"2店舗目以降、または枠を持つスタッフの追加（1単位あたり）", price:50000, qty:true, unit:"単位" },
     { key:"sales", label:"売上の外部連携", small:"会計・POSのうちAPIが公開されているものへ、売上データを一方通行で渡します", price:50000 }
   ];

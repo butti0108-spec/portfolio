@@ -139,7 +139,9 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       <div class="price-note" id="r-estimate-box"><b>お見積もりはこちら</b><span id="r-estimate"></span></div>
       <div id="r-base-note">
         <p class="opts-add-note" style="margin-top:10px">この金額は、全部入りパック（基本料金500,000円）を基準にした概算です。ご相談の中で要らない部品を外せば、その分、金額は下がります。どこまで外すかは、ご相談で一緒に決められます。</p>
-        <p class="opts-add-note">基本料金には、1店舗分と担当者別の予約枠が含まれます。2店舗目以降や、枠を持つスタッフの追加はオプション（1単位50,000円）です。メニューが多い場合の扱いは、ご相談で一緒に確認します。</p>
+        <p class="opts-add-note">基本料金には、1店舗分と、予約枠を持つスタッフ1人分が含まれます。2店舗目以降の追加や、枠を持つスタッフを増やす場合はオプション（1単位50,000円）です。メニューが多い場合の扱いは、ご相談で一緒に確認します。</p>
+        <p class="opts-add-note">対応できるかどうかの判定は、1日の予約件数の区分を代表値（10件まで＝8件、11〜25件＝18件、26件以上＝30件）に置き換えて計算した概算です。実際の件数によっては、結果が変わる場合があります。</p>
+        <p class="opts-add-note">この診断は、主に対応できるかどうかを判定するものです。スタッフやメニューの規模などの回答は、ご相談の時に参考にさせていただきます。</p>
       </div>
       <div><button type="button" class="exp-toggle" data-exp="exp-parts">部品の内訳を見る ▾</button>
       <div class="exp-body" id="exp-parts"><h5>ホームページ制作（合計 40,000円）</h5><table><tr><td>トップページ一式</td><td class="p">25,000円</td></tr><tr><td>口コミ表示</td><td class="p">5,000円</td></tr><tr><td>お問い合わせ導線</td><td class="p">2,000円</td></tr><tr><td>移行案内ページ</td><td class="p">5,000円</td></tr><tr><td>独自ドメイン公開設定</td><td class="p">3,000円</td></tr></table><h5>記録アプリの基盤（台帳と管理画面）（合計 180,000円）</h5><table><tr><td>予約台帳本体</td><td class="p">45,000円</td></tr><tr><td>顧客リスト</td><td class="p">25,000円</td></tr><tr><td>カルテ（記録）</td><td class="p">25,000円</td></tr><tr><td>顧客の自動照合・来店履歴の積み上げ</td><td class="p">20,000円</td></tr><tr><td>設定</td><td class="p">18,000円</td></tr><tr><td>予約の詳細確認と状態変更</td><td class="p">15,000円</td></tr><tr><td>今日の予約一覧</td><td class="p">10,000円</td></tr><tr><td>合言葉ログイン</td><td class="p">10,000円</td></tr><tr><td>操作マニュアル</td><td class="p">8,000円</td></tr><tr><td>管理メモ</td><td class="p">4,000円</td></tr></table><h5>シート連携の基盤（合計 50,000円）</h5><table><tr><td>ホームページの編集</td><td class="p">30,000円</td></tr><tr><td>ブロック</td><td class="p">20,000円</td></tr></table><h5>予約フォームと受付処理（合計 90,000円）</h5><table><tr><td>空き枠の表示</td><td class="p">20,000円</td></tr><tr><td>コース・オプション選択</td><td class="p">15,000円</td></tr><tr><td>予約の申し込み</td><td class="p">15,000円</td></tr><tr><td>評価のお願い表示</td><td class="p">10,000円</td></tr><tr><td>担当者別の予約枠</td><td class="p">30,000円</td></tr></table><h5>カレンダー連携（合計 40,000円）</h5><table><tr><td>Googleカレンダー自動登録</td><td class="p">25,000円</td></tr><tr><td>予約カレンダー表示</td><td class="p">15,000円</td></tr></table><h5>メールの自動送信（合計 40,000円）</h5><table><tr><td>確認・リマインド・お店への通知メール自動送信</td><td class="p">30,000円</td></tr><tr><td>お客様自身によるキャンセル</td><td class="p">10,000円</td></tr></table><h5>カルテの音声入力（合計 30,000円）</h5><table><tr><td>カルテの音声入力対応</td><td class="p">30,000円</td></tr></table><h5>従前サービスからの移行作業（合計 50,000円）</h5><table><tr><td>データ取り込み・重複統合</td><td class="p">50,000円</td></tr></table><p style="margin:10px 0 0">部品の合計は52万円です。全部入りパックは、この部品一式を50万円にまとめたものです。</p></div></div>
@@ -277,7 +279,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       return t.label + "で、1日の予約が「" + b.label + "」、" + m.phrase + "なら、工房の仕組みで対応できる規模です。スタッフやメニューの規模（" + s.disp + "）でも、予約の受け付けを仕組み化できます。" + currentLine;
     }
     if(verdict === "cond"){
-      return "1日の予約が「" + b.label + "」と多めで、" + m.phrase + "だと、工房の仕組みの目安を超えてしまいます。お客様へのメールを送らない形にすれば目安に収まり、工房の仕組みで対応できます。メールの送り方は、ご相談で一緒に確認しましょう。";
+      return "1日の予約が「" + b.label + "」と多めで、" + m.phrase + "だと、工房の仕組みの目安を超えてしまいます。お客様へのメールを送らない形にすれば目安に収まり、工房の仕組みで対応できます。メールを送らない形では、予約の確認メールや前日のリマインドは自動では届かず、予約の確認はお店の管理画面で行う形になります。メールの送り方は、ご相談で一緒に確認しましょう。";
     }
     return "1日の予約が「" + b.label + "」と多く、今の規模では工房の仕組みの目安を超えてしまいます。規模の大きいお店には、専用の予約サービスの方が合っています。無理におすすめはしませんので、規模に合った形でお進めください。";
   }
@@ -406,6 +408,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       L.push("■ 金額の内訳（税込）");
       r.lines.forEach(function(l){ L.push("・" + l.label + "：" + yen(l.price)); });
       L.push("合計（税込）：" + yen(r.total));
+      L.push("※この金額は診断時点の概算で、確定したお見積もりではありません。" + ESTIMATE_NOTE);
     }
     L.push("");
     L.push("アーチデザイン工房 予約システム診断 https://butti0108-spec.github.io/portfolio/diag-reserve.html");

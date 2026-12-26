@@ -52,6 +52,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .opt-toggle{display:flex;gap:8px;margin-top:10px}
 .opt-toggle button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-size:15px;font-weight:800;color:var(--muted);cursor:pointer;min-height:44px}
 .opt-toggle button.on{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.opt-toggle button:disabled{opacity:.4;cursor:default}
 .price-note{font-size:15.5px;background:var(--bg-soft);border-radius:12px;padding:12px 14px;margin:18px 0 0;line-height:1.7}
 .price-note b{display:block;font-size:14.5px;color:var(--brand-deep);margin-bottom:2px}
 .price-note .est-total{font-weight:900;color:var(--ink)}
@@ -274,6 +275,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       + '<div class="opt-toggle">'
       + '<button type="button" data-k="link" data-on="1">つける</button>'
       + '<button type="button" data-k="link" data-on="0">つけない</button></div>'
+      + '<small id="link-req-note" class="hidden">「スタッフと一緒に使う」を選んだ場合、連携オプションは必須です。外すことはできません。</small>'
       + '<div><button type="button" class="exp-toggle" data-exp="exp-link">連携とは？ ▾</button>'
       + '<div class="exp-body" id="exp-link">スプレッドシートやパソコンとの双方向の連携です。スマホで入れた内容がシートに反映され、シートで直した内容もアプリに反映されます。どの端末からでも、同じ内容を見たり直したりできます。</div></div>';
     list.appendChild(row);
@@ -293,10 +295,14 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     syncOptionUI();
   }
   function syncOptionUI(){
-    var effLink = !!state.opts.link || ans(3) === "staff";
+    var required = ans(3) === "staff";
+    var effLink = !!state.opts.link || required;
     $("opt-list").querySelectorAll(".opt-toggle button").forEach(function(btn){
       btn.classList.toggle("on", (btn.getAttribute("data-on") === "1") === effLink);
+      if(btn.getAttribute("data-on") === "0") btn.disabled = required;
     });
+    var rn = $("link-req-note");
+    if(rn) rn.classList.toggle("hidden", !required);
   }
   function renderEstimate(){
     var r = calcResult();

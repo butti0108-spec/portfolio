@@ -126,9 +126,10 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       <h2 class="r-verdict" id="r-verdict"></h2>
       <a class="r-thumb-link" id="link-thumb" href="web-5000.html"><img class="r-thumb" id="r-thumb" src="thumbs/sample-lueur.jpg" alt="おすすめプランで作るページの見本画面"></a>
       <p class="r-reason" id="r-reason"></p>
-      <p class="r-reason hidden" id="r-material-note">素材の準備に不安がある場合は、5,000円のサポートを追加することもできます。下のオプションで「サポート」を付けられます。</p>
+      <p class="r-reason hidden" id="r-material-note">素材の準備に不安がある場合は、下のオプションでサポート（+5,000円）を付けることもできます。ただし、サポートの中身は「公開までの修正2回分」と「ビデオ通話1時間の相談」で、文章や画像を作る作業は含まれません。文章や画像から作ってほしい場合は、材料づくりから工房が代行するお任せプラン（20,000円）が向いています。</p>
       <div class="answers"><h3>あなたの回答</h3><ul id="r-answers"></ul></div>
-      <p class="reserve-note hidden" id="r-reserve-note">予約を受ける仕組みについては、<a href="reserve.html">予約システムのページ</a>もご覧ください。</p>
+      <p class="reserve-note hidden" id="r-reserve-note">予約の受け付けは、電話や公式LINEへのリンクを置く簡易な形なら、このプランでも対応できます。空き枠の管理や確認メールの自動送信まで行う場合は、別料金の予約システムになります。詳しくは<a href="reserve.html">予約システムのページ</a>をご覧ください。</p>
+      <p class="reserve-note hidden" id="r-shop-note">商品の購入や決済まで行うネットショップ（カート・決済の仕組み）は、このプランには含まれません。商品紹介のページに、申し込みやお問い合わせへのご案内を付ける形になります。決済まで行いたい場合は、ご相談で一緒に確認します。</p>
       <div class="opts-add">
         <h3>オプション</h3>
         <p class="opts-add-note">付けたいものがあれば「つける」を選んでください。合計金額がその分変わります。</p>
@@ -347,6 +348,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
   function renderEstimate(){
     var r = calc();
     $("r-verdict").textContent = r.display;
+    $("r-reason").textContent = r.desc;
     var rows = r.lines.map(function(l){ return '<div class="est-row"><span class="est-label">' + l.label + '</span><span class="est-price">' + yen(l.price) + "</span></div>"; });
     $("r-estimate").innerHTML = '<div class="est-lines">' + rows.join("") + "</div>" + '<div class="est-total-row"><span class="est-total">合計（税込）： ' + yen(r.total) + '</span></div><span class="est-note">' + ESTIMATE_NOTE + "</span>";
     var lp = $("link-plan");
@@ -373,6 +375,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       return "<li><b>" + s.q + "：</b>" + s.a + "</li>";
     }).join("");
     $("r-reserve-note").classList.toggle("hidden", ans(0) !== "reserve");
+    $("r-shop-note").classList.toggle("hidden", ans(0) !== "shop");
     $("r-material-note").classList.toggle("hidden", ans(1) !== "none");
     renderOptions();
     renderEstimate();

@@ -47,7 +47,7 @@ a { color: var(--brand-deep); }
   background: var(--surface);
 }
 .site-header .inner {
-  max-width: 880px; margin: 0 auto; padding: 12px 20px;
+  max-width: 1120px; margin: 0 auto; padding: 12px 20px;
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
 }
 .brand {
@@ -63,7 +63,7 @@ a { color: var(--brand-deep); }
 .site-header nav a:hover { background: var(--bg-soft); color: var(--brand-deep); }
 
 /* ---------- レイアウト ---------- */
-.wrap { max-width: 880px; margin: 0 auto; padding: 8px 20px 56px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 8px 20px 56px; }
 .sec { margin: 56px 0; }
 .slabel {
   font-size: 14.5px; letter-spacing: .14em; color: var(--brand-deep);
@@ -247,7 +247,7 @@ h2 + .linkline a { font-weight: bold; }
 .site-footer {
   border-top: 1px solid var(--line); background: var(--bg-soft); margin-top: 0;
 }
-.site-footer .inner { max-width: 880px; margin: 0 auto; padding: 22px 20px 30px; }
+.site-footer .inner { max-width: 1120px; margin: 0 auto; padding: 22px 20px 30px; }
 .site-footer nav { line-height: 2.1; font-size: 15px; }
 .site-footer nav a { color: var(--brand-deep); margin-right: 14px; text-decoration: none; font-weight: bold; }
 .site-footer .fname { font-family: var(--font-display); font-weight: bold; margin-bottom: 6px; }

@@ -58,6 +58,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 .opt-stepper{display:none;align-items:center;gap:14px;margin-top:10px;background:var(--bg-soft);border-radius:12px;padding:8px 12px}
 .opt-stepper.show{display:flex}
 .opt-stepper button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-size:20px;font-weight:800;color:var(--brand-deep);cursor:pointer}
+.opt-stepper button:disabled{opacity:.35;cursor:default}
 .opt-stepper span{font-weight:800}
 .price-note{font-size:15.5px;background:var(--bg-soft);border-radius:12px;padding:12px 14px;margin:18px 0 0;line-height:1.7}
 .price-note b{display:block;font-size:14.5px;color:var(--brand-deep);margin-bottom:2px}
@@ -112,7 +113,6 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 
   <!-- QUIZ -->
   <section id="screen-quiz">
-    <p class="q-label" id="q-label">質問 1</p>
     <h2 class="q" id="q-title"></h2>
     <p class="q-sub" id="q-sub"></p>
     <div class="opts" id="q-opts"></div>
@@ -186,15 +186,15 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       ]},
     { key:"q3", short:"お客様へのメール", title:"お客様へのメールは、どうしたいですか？", sub:"予約が入った時の確認メールと、前日のリマインドについてです。",
       options:[
-        {v:"both", label:"予約の確認メールと前日のリマインド、両方送りたい", mails:3},
-        {v:"confirm", label:"確認メールだけ送りたい", mails:2},
-        {v:"none", label:"メールは送らなくてよい", mails:1}
+        {v:"both", label:"予約の確認メールと前日のリマインド、両方送りたい", mails:3, phrase:"メールは、確認メールと前日のリマインドの両方を送る形"},
+        {v:"confirm", label:"確認メールだけ送りたい", mails:2, phrase:"メールは、確認メールだけを送る形"},
+        {v:"none", label:"メールは送らなくてよい", mails:1, phrase:"メールは送らない形"}
       ]},
     { key:"q4", short:"スタッフやメニューの数", title:"スタッフやメニューの数は？", sub:"予約を受ける側の人数と、メニューの多さです。",
       options:[
-        {v:"one", label:"1人（メニューも少ない）"},
-        {v:"few", label:"2〜5人くらい"},
-        {v:"many", label:"6人以上、またはメニューが多い"}
+        {v:"one", label:"1人（メニューも少ない）", disp:"1人・メニュー少なめ"},
+        {v:"few", label:"2〜5人くらい", disp:"2〜5人くらい"},
+        {v:"many", label:"6人以上、またはメニューが多い", disp:"6人以上、またはメニューが多い"}
       ]},
     { key:"q5", short:"今の受付方法", title:"今、予約はどう受けていますか？", sub:"いちばん多い受け方を1つ選んでください。",
       options:[
@@ -232,7 +232,6 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     var q = QUESTIONS[state.step];
     var n = state.step+1;
     setProgress(n);
-    $("q-label").textContent = "質問 " + n + " / 5";
     $("q-title").textContent = q.title;
     $("q-sub").textContent = q.sub || "";
     $("btn-back").style.visibility = state.step===0 ? "hidden" : "visible";
@@ -271,10 +270,10 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       service:"今お使いの予約サービスからの移行も含めて、ご相談で確認できます。"
     }[c.v];
     if(verdict === "ok"){
-      return t.label + "で、1日の予約が「" + b.label + "」、メールは「" + m.label + "」という形なら、工房の仕組みで対応できる規模です。スタッフやメニューが「" + s.label + "」でも、予約の受け付けを仕組み化できます。" + currentLine;
+      return t.label + "で、1日の予約が「" + b.label + "」、" + m.phrase + "なら、工房の仕組みで対応できる規模です。スタッフやメニューの規模（" + s.disp + "）でも、予約の受け付けを仕組み化できます。" + currentLine;
     }
     if(verdict === "cond"){
-      return "1日の予約が「" + b.label + "」と多めで、メールを「" + m.label + "」形のままだと、工房の仕組みの目安を超えてしまいます。メールの送り方を調整すれば、工房の仕組みで対応できます。どこを調整するかは、ご相談で一緒に確認しましょう。";
+      return "1日の予約が「" + b.label + "」と多めで、" + m.phrase + "だと、工房の仕組みの目安を超えてしまいます。お客様へのメールを送らない形にすれば目安に収まり、工房の仕組みで対応できます。メールの送り方は、ご相談で一緒に確認しましょう。";
     }
     return "1日の予約が「" + b.label + "」と多く、今の規模では工房の仕組みの目安を超えてしまいます。規模の大きいお店には、専用の予約サービスの方が合っています。無理におすすめはしませんので、規模に合った形でお進めください。";
   }
@@ -346,13 +345,22 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     if(st) st.classList.toggle("show", !!state.opts.units);
     var uc = $("unit-count");
     if(uc) uc.textContent = state.unitCount + " 単位";
+    var mn = $("unit-minus"), pl = $("unit-plus");
+    if(mn) mn.disabled = state.unitCount <= 1;
+    if(pl) pl.disabled = state.unitCount >= 10;
   }
   function renderEstimate(){
     var r = calc();
     var rows = r.lines.map(function(l){ return '<div class="est-row"><span class="est-label">' + l.label + '</span><span class="est-price">' + yen(l.price) + "</span></div>"; });
     $("r-estimate").innerHTML = '<div class="est-lines">' + rows.join("") + "</div>" + '<div class="est-total-row"><span class="est-total">合計（税込）： ' + yen(r.total) + '</span></div><span class="est-note">' + ESTIMATE_NOTE + "</span>";
   }
-  function refreshResult(){ syncOptionUI(); renderEstimate(); }
+  function resetCopyState(){
+    var msg = $("copied-msg");
+    msg.classList.remove("show");
+    msg.textContent = "✓ コピーしました。チャットやメールに貼り付けできます。";
+    $("btn-copy").textContent = "結果をコピーする";
+  }
+  function refreshResult(){ resetCopyState(); syncOptionUI(); renderEstimate(); }
 
   function showResult(){
     var verdict = judge();
@@ -369,8 +377,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     $("r-opts-box").classList.toggle("hidden", !showPrice);
     $("r-estimate-box").classList.toggle("hidden", !showPrice);
     if(showPrice){ renderOptions(); renderEstimate(); }
-    $("copied-msg").classList.remove("show");
-    $("btn-copy").textContent = "結果をコピーする";
+    resetCopyState();
     setProgress(5);
     show("result");
     if(!history.state || history.state.diagStep !== "result"){ history.pushState({ diagStep: "result" }, ""); }

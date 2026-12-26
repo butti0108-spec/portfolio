@@ -104,7 +104,6 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 
   <!-- QUIZ -->
   <section id="screen-quiz">
-    <p class="q-label" id="q-label">質問 1</p>
     <h2 class="q" id="q-title"></h2>
     <p class="q-sub" id="q-sub"></p>
     <div class="opts" id="q-opts"></div>
@@ -153,10 +152,12 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 
 <script>
 (function(){
-  /* 診断の質問はプラン判定だけ（判定に使うのは Q2・Q3、Q1・Q4 は回答の記録用）。
+  /* 診断の質問はプラン判定だけ（判定に使うのは Q2・Q3・Q4、Q1 は回答の記録用）。
      連携オプションは質問では聞かず、結果の下で「つける／つけない」を選ぶ形
      （2026-12-21 本人決定）。連携オプションは Cプランが前提のため、
-     付けた場合はプランを C へ引き上げて合計を出す。 */
+     付けた場合はプランを C へ引き上げて合計を出す。
+     Q4 で「スタッフと一緒に使う」（別々のスマホから同じデータを使う）を選んだ場合は、
+     共有に連携の仕組みが要るため、連携オプション込みの組み立てにする。 */
   var QUESTIONS = [
     { key:"q1", short:"今の記録・管理", title:"今、記録や管理はどうしていますか", sub:"いまのやり方に一番近いものを選んでください。",
       options:[
@@ -178,7 +179,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     { key:"q4", short:"使う人", title:"アプリを使う人は誰ですか", sub:"使う人数のイメージに近いものを選んでください。",
       options:[
         {v:"self", label:"自分だけ", small:"自分一人で記録・管理する"},
-        {v:"staff", label:"スタッフと一緒に使う", small:"複数人で同じ内容を見たり入力したりする"}
+        {v:"staff", label:"スタッフと一緒に使う", small:"それぞれのスマホから、同じデータを見たり入力したりする"}
       ]}
   ];
 
@@ -192,6 +193,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
   };
   var LINKAGE = { name:"連携オプション", price:50000, feature:"スマホとパソコンで同じ内容を見たり直したりできる" };
   var UPGRADE_NOTE = "連携オプション（スマホとパソコンで同じ内容を見たり直したりできる仕組み）はCプランが前提のため、おすすめはCプラン＋連携オプションで組み立てています。";
+  var SHARE_NOTE = "「スタッフと一緒に使う」を選ばれました。別々のスマホから同じデータを見たり入力したりするには連携の仕組みが必要なため、おすすめはCプラン＋連携オプション（合計150,000円）で組み立てています。";
   var ESTIMATE_NOTE = "これは目安の金額です。正式なお見積もりは、ご相談で内容を確認してから確定します。";
 
   var state = { step:0, answers:{}, opts:{ link:false } };
@@ -208,12 +210,13 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
   }
   function calcResult(){
     var tier = baseTier();
-    var wantLink = !!state.opts.link;
+    var wantShare = ans(3) === "staff";
+    var wantLink = !!state.opts.link || wantShare;
     var upgradedForLink = false;
     if(wantLink && tier !== "C"){ tier = "C"; upgradedForLink = true; }
     var plan = PLANS[tier];
     var total = plan.price + (wantLink ? LINKAGE.price : 0);
-    return { tier:tier, plan:plan, wantLink:wantLink, upgradedForLink:upgradedForLink, total:total,
+    return { tier:tier, plan:plan, wantLink:wantLink, upgradedForLink:upgradedForLink, sharedUse:wantShare, total:total,
              display: wantLink ? (plan.name + "＋連携オプション") : plan.name };
   }
   function yen(n){ return n.toLocaleString("ja-JP") + "円"; }
@@ -234,7 +237,6 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     var q = QUESTIONS[state.step];
     var n = state.step+1;
     setProgress(n);
-    $("q-label").textContent = "質問 " + n + " / " + QUESTIONS.length;
     $("q-title").textContent = q.title;
     $("q-sub").textContent = q.sub || "";
     $("btn-back").style.visibility = state.step===0 ? "hidden" : "visible";
@@ -291,8 +293,9 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     syncOptionUI();
   }
   function syncOptionUI(){
+    var effLink = !!state.opts.link || ans(3) === "staff";
     $("opt-list").querySelectorAll(".opt-toggle button").forEach(function(btn){
-      btn.classList.toggle("on", (btn.getAttribute("data-on") === "1") === !!state.opts.link);
+      btn.classList.toggle("on", (btn.getAttribute("data-on") === "1") === effLink);
     });
   }
   function renderEstimate(){
@@ -300,8 +303,9 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     $("r-verdict").textContent = r.display;
     $("r-reason").textContent = r.plan.desc + (r.wantLink ? " スマホとパソコンで、同じ内容を見たり直したりできる連携オプションも含みます。" : "");
     var up = $("r-upgrade");
-    up.textContent = r.upgradedForLink ? UPGRADE_NOTE : "";
-    up.classList.toggle("hidden", !r.upgradedForLink);
+    var note = r.sharedUse ? SHARE_NOTE : (r.upgradedForLink ? UPGRADE_NOTE : "");
+    up.textContent = note;
+    up.classList.toggle("hidden", !note);
     var rows = estimateLines(r).map(function(l){
       return '<div class="est-row"><span class="est-label">' + l.name + "（" + l.feature + ')</span><span class="est-price">' + yen(l.price) + "</span></div>";
     });
@@ -313,7 +317,13 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     $("link-thumb").href = r.plan.anchor;
     $("r-thumb").src = THUMBS[r.tier];
   }
-  function refreshResult(){ syncOptionUI(); renderEstimate(); }
+  function resetCopyState(){
+    var msg = $("copied-msg");
+    msg.classList.remove("show");
+    msg.textContent = "✓ コピーしました。チャットやメールに貼り付けできます。";
+    $("btn-copy").textContent = "結果をコピーする";
+  }
+  function refreshResult(){ resetCopyState(); syncOptionUI(); renderEstimate(); }
 
   function showResult(){
     $("r-answers").innerHTML = answerSummary().map(function(s){
@@ -321,8 +331,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     }).join("");
     renderOptions();
     renderEstimate();
-    $("copied-msg").classList.remove("show");
-    $("btn-copy").textContent = "結果をコピーする";
+    resetCopyState();
     setProgress(QUESTIONS.length);
     show("result");
     if(!history.state || history.state.diagStep !== "result"){ history.pushState({ diagStep: "result" }, ""); }
@@ -335,14 +344,15 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     L.push("アーチデザイン工房｜アプリ工房");
     L.push("────────────────");
     L.push("■ 選んだ内容");
-    answerSummary().forEach(function(s){ L.push("・" + s.title + "：" + s.a); });
+    answerSummary().forEach(function(s){ L.push("・" + s.q + "：" + s.a); });
     L.push("");
     L.push("■ おすすめプラン");
     L.push(r.display);
     L.push("");
     L.push("■ 金額の内訳（税込）");
     estimateLines(r).forEach(function(l){ L.push("・" + l.name + "（" + l.feature + "）： " + yen(l.price)); });
-    if(r.upgradedForLink) L.push("※" + UPGRADE_NOTE);
+    if(r.sharedUse) L.push("※" + SHARE_NOTE);
+    else if(r.upgradedForLink) L.push("※" + UPGRADE_NOTE);
     L.push("合計（税込）： " + yen(r.total));
     L.push(ESTIMATE_NOTE);
     L.push("まずは無料で試作品をお作りします。触ってみてから、購入するかどうか決められます。");

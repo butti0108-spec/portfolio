@@ -367,6 +367,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
   function refreshResult(){ resetCopyState(); syncOptionUI(); renderEstimate(); }
 
   function showResult(){
+    for(var i=0;i<QUESTIONS.length;i++){ if(state.answers[QUESTIONS[i].key] === undefined){ state.step = i; show("quiz"); renderQ(); return; } }
     var verdict = judge();
     var v = VERDICTS[verdict];
     var el = $("r-verdict");
@@ -424,9 +425,13 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
   });
   window.addEventListener("popstate", function(e){
     var st = e.state && e.state.diagStep;
-    if(st === "result"){ showResult(); }
+    var missing = -1;
+    for(var i=0;i<QUESTIONS.length;i++){ if(state.answers[QUESTIONS[i].key] === undefined){ missing = i; break; } }
+    if(st === "result" && missing === -1){ showResult(); }
     else {
-      state.step = typeof st === "number" ? st : 0;
+      var step = typeof st === "number" ? st : 0;
+      if(missing !== -1 && step > missing) step = missing;
+      state.step = step;
       show("quiz");
       renderQ();
     }

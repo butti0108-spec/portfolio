@@ -192,7 +192,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
 
   var OPTIONS = [
     { key:"support", label:"サポート", small:"公開までの修正2回分＋ビデオ通話1時間の相談が付きます", price:5000 },
-    { key:"pages", label:"ページの追加", small:"ページを増やす場合に付けます", price:10000, qty:true, unit:"ページ" },
+    { key:"pages", label:"ページの追加", small:"ページを増やす場合に付けます。ページの追加に加えて、ページ同士のつながり（リンク）や表示の調整も含みます", price:10000, qty:true, unit:"ページ" },
     { key:"domain", label:"独自ドメインの取得・設定", small:"○○.com のような独自のアドレス", price:5000 }
   ];
   var SUPPORT_LABEL = "サポート（公開までの修正2回分＋ビデオ通話1時間の相談）";
@@ -292,6 +292,10 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       html += '<div class="opt-toggle">'
         + '<button type="button" data-k="' + o.key + '" data-on="1">つける</button>'
         + '<button type="button" data-k="' + o.key + '" data-on="0">つけない</button></div>';
+      if(o.key === "domain"){
+        html += '<div><button type="button" class="exp-toggle" data-exp="exp-domain">独自ドメインとは？ ▾</button>'
+          + '<div class="exp-body" id="exp-domain">独自ドメインの取得・設定（5,000円）は、初回のみの費用です。ドメインには年ごとの更新料が別途かかります。.com の場合、年1,800円弱が目安です（お名前.comの料金で、ドメインの種類や時期によって変わります）。ドメインの名義の扱いは、ご相談の際にご案内します。</div></div>';
+      }
       if(o.key === "support"){
         html += '<div><button type="button" class="exp-toggle" data-exp="exp-support">サポートとは？ ▾</button>'
           + '<div class="exp-body" id="exp-support">サポート（+5,000円）は、どのプランにも付けられます。中身は「公開までの修正2回分」と「ビデオ通話1時間」で、文章・画像づくりは含みません。</div></div>';
@@ -315,7 +319,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       btn.addEventListener("click", function(){
         var b = document.getElementById(btn.getAttribute("data-exp"));
         var open = b.classList.toggle("open");
-        btn.textContent = open ? "サポートとは？ ▴" : "サポートとは？ ▾";
+        var lbl = btn.textContent.replace(/\s*[▾▴]\s*$/, ""); btn.textContent = open ? lbl + " ▴" : lbl + " ▾";
       });
     });
     var minus = $("pg-minus"), plus = $("pg-plus");

@@ -137,6 +137,10 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
         <div id="opt-list"></div>
       </div>
       <div class="price-note" id="r-estimate-box"><b>お見積もりはこちら</b><span id="r-estimate"></span></div>
+      <div id="r-base-note">
+        <p class="opts-add-note" style="margin-top:10px">この金額は、全部入りパック（基本料金500,000円）を基準にした概算です。全部入りは部品一式をまとめたパックのため、使わない機能があっても基本料金は下がりません。</p>
+        <p class="opts-add-note">基本料金には、1店舗分と担当者別の予約枠が含まれます。2店舗目以降や、枠を持つスタッフの追加はオプション（1単位50,000円）です。メニューが多い場合の扱いは、ご相談で一緒に確認します。</p>
+      </div>
       <div><button type="button" class="exp-toggle" data-exp="exp-parts">部品の内訳を見る ▾</button>
       <div class="exp-body" id="exp-parts"><h5>ホームページ制作（合計 40,000円）</h5><table><tr><td>トップページ一式</td><td class="p">25,000円</td></tr><tr><td>口コミ表示</td><td class="p">5,000円</td></tr><tr><td>お問い合わせ導線</td><td class="p">2,000円</td></tr><tr><td>移行案内ページ</td><td class="p">5,000円</td></tr><tr><td>独自ドメイン公開設定</td><td class="p">3,000円</td></tr></table><h5>記録アプリの基盤（台帳と管理画面）（合計 180,000円）</h5><table><tr><td>予約台帳本体</td><td class="p">45,000円</td></tr><tr><td>顧客リスト</td><td class="p">25,000円</td></tr><tr><td>カルテ（記録）</td><td class="p">25,000円</td></tr><tr><td>顧客の自動照合・来店履歴の積み上げ</td><td class="p">20,000円</td></tr><tr><td>設定</td><td class="p">18,000円</td></tr><tr><td>予約の詳細確認と状態変更</td><td class="p">15,000円</td></tr><tr><td>今日の予約一覧</td><td class="p">10,000円</td></tr><tr><td>合言葉ログイン</td><td class="p">10,000円</td></tr><tr><td>操作マニュアル</td><td class="p">8,000円</td></tr><tr><td>管理メモ</td><td class="p">4,000円</td></tr></table><h5>シート連携の基盤（合計 50,000円）</h5><table><tr><td>ホームページの編集</td><td class="p">30,000円</td></tr><tr><td>ブロック</td><td class="p">20,000円</td></tr></table><h5>予約フォームと受付処理（合計 90,000円）</h5><table><tr><td>空き枠の表示</td><td class="p">20,000円</td></tr><tr><td>コース・オプション選択</td><td class="p">15,000円</td></tr><tr><td>予約の申し込み</td><td class="p">15,000円</td></tr><tr><td>評価のお願い表示</td><td class="p">10,000円</td></tr><tr><td>担当者別の予約枠</td><td class="p">30,000円</td></tr></table><h5>カレンダー連携（合計 40,000円）</h5><table><tr><td>Googleカレンダー自動登録</td><td class="p">25,000円</td></tr><tr><td>予約カレンダー表示</td><td class="p">15,000円</td></tr></table><h5>メールの自動送信（合計 40,000円）</h5><table><tr><td>確認・リマインド・お店への通知メール自動送信</td><td class="p">30,000円</td></tr><tr><td>お客様自身によるキャンセル</td><td class="p">10,000円</td></tr></table><h5>カルテの音声入力（合計 30,000円）</h5><table><tr><td>カルテの音声入力対応</td><td class="p">30,000円</td></tr></table><h5>従前サービスからの移行作業（合計 50,000円）</h5><table><tr><td>データ取り込み・重複統合</td><td class="p">50,000円</td></tr></table><p style="margin:10px 0 0">部品の合計は52万円です。全部入りパックは、この部品一式を50万円にまとめたものです。</p></div></div>
     </div>
@@ -178,7 +182,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
         {v:"class", label:"教室・レッスン"},
         {v:"other", label:"その他の店舗・サービス"}
       ]},
-    { key:"q2", short:"1日の予約", title:"1日の予約は、だいたい何件ですか？", sub:"忙しい日ではなく、ふだんの1日でお答えください。",
+    { key:"q2", short:"1日の予約", title:"1日の予約は、だいたい何件ですか？", sub:"ふだんの1日でお答えください。繁忙日に大きく増える場合は、その最大の件数に近い区分でお答えください。",
       options:[
         {v:"low", label:"10件まで", rep:8},
         {v:"mid", label:"11〜25件くらい", rep:18},
@@ -376,6 +380,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     $("link-thumb").classList.toggle("hidden", !showPrice);
     $("r-opts-box").classList.toggle("hidden", !showPrice);
     $("r-estimate-box").classList.toggle("hidden", !showPrice);
+    $("r-base-note").classList.toggle("hidden", !showPrice);
     if(showPrice){ renderOptions(); renderEstimate(); }
     resetCopyState();
     setProgress(5);

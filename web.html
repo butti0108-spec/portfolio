@@ -8,6 +8,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="flow.css">
+<style>
+/* 入口は大きなボタン1つにし、中で「自分で作る／丸投げ」を分ける
+   （2026-12-26 本人決定：小さいボタンをあちこちに置かない） */
+.big-entry{display:block;width:100%;background:var(--brand-deep);color:#fff;border:none;border-radius:999px;
+  padding:20px 22px;text-align:center;font-weight:bold;font-size:1.15rem;margin:16px 0;cursor:pointer}
+.big-entry:hover{background:var(--brand)}
+.choice-panel{border:2px solid var(--brand-deep);border-radius:14px;padding:16px 18px;margin:0 0 16px;background:#fff}
+.choice-panel p{margin:10px 0 4px}
+.choice-panel .btn{margin:8px 0 12px}
+</style>
 </head>
 <body>
 
@@ -40,13 +50,31 @@
 <div class="box">
 <p><b>公開のみ　5,000円</b></p>
 <p>見本と色を選んで作る、1ページのホームページの制作と公開までの作業。文章と写真は、ご自身でご用意・ご入力いただく形です。</p>
-<a class="btn sub" href="web-5000.html">ご希望の方はこちらから</a>
 </div>
 <div class="box">
 <p><b>お任せ　20,000円</b></p>
 <p>文章づくりから工房にお任せいただく形です。公開までは、修正回数無制限・無料でお直しします。</p>
-<a class="btn" href="web-20000.html">ご希望の方はこちらから</a>
 </div>
+<button type="button" class="big-entry" id="createBtn" aria-expanded="false">ページを作成される方はこちら</button>
+<div class="choice-panel" id="createPanel" hidden>
+<p><b>自分で作りたい方</b>（公開のみ　5,000円）</p>
+<a class="btn sub" href="web-5000.html">自分で作る（5,000円）はこちらから</a>
+<p><b>丸投げでお任せしたい方</b>（お任せ　20,000円）</p>
+<a class="btn" href="web-20000.html">丸投げでお任せ（20,000円）はこちらから</a>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('createBtn');
+  var panel = document.getElementById('createPanel');
+  if (!btn || !panel) return;
+  btn.addEventListener('click', function(){
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  });
+})();
+</script>
 <p class="note">サポート（+5,000円）は、どのプランにも付けられます。中身は各プランのページでご確認ください。</p>
 <p class="linkline"><a href="web-10000.html">サポート付き（10,000円）</a>／<a href="web-50000.html">自分で直せる仕組み（総額50,000円）</a>／<a href="web-55000.html">更新＋サポート（総額55,000円）</a></p>
 <p>小規模店舗の予約サイト一式も承ります（目安はご相談で）。</p>

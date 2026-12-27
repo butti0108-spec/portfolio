@@ -18,7 +18,7 @@
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;position:sticky;top:0;z-index:5;background:#f6efe8;padding-top:8px}
 .tab-btn{flex:1;min-width:180px;padding:14px 10px;border:2px solid #a35c0e;border-bottom:none;border-radius:12px 12px 0 0;background:#f6efe8;color:#2b2118;font-weight:900;cursor:pointer;font-size:1rem;font-family:inherit}
 .tab-btn[aria-selected="true"]{background:#a35c0e;color:#fff;box-shadow:inset 0 -4px 0 #7c3f12}.tab-btn[aria-selected="true"]::after{content:"（選択中）";font-size:.85em}
-.tab-panel{border:2px solid #a35c0e;border-radius:0 0 14px 14px;padding:20px 18px;background:#fff}
+.tab-panel{border:2px solid #a35c0e;border-radius:0 0 14px 14px;padding:20px 18px;background:#fff;scroll-margin-top:84px}
 .tab-panel h2{margin-top:0}
 .plan-links a{margin:0 4px}
 .demo-cards{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 8px}
@@ -29,7 +29,7 @@
 .dc-name{display:block;margin-top:10px;font-weight:900;text-align:center;font-size:1.05rem}
 .dc-open{display:block;text-align:center;font-size:.92rem;color:#a35c0e;font-weight:700;margin-top:2px}
 .dc-sub{display:block;text-align:center;font-size:.92rem;color:#5b5348;margin-top:2px}
-.phone{width:280px;max-width:100%;margin:14px auto;border:10px solid #2b2118;border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12)}.phone-screen{padding:12px;font-size:14px}.ph-head{background:#a35c0e;color:#fff;font-weight:900;text-align:center;padding:8px;margin:-12px -12px 10px}.ph-row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0}.ph-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}.ph-done{background:#e6f4ea;color:#1e7d32}.ph-todo{background:#fdeeda;color:#a35c0e}.ph-bars{display:flex;align-items:flex-end;gap:8px;height:70px;margin:8px 0}.ph-bar{flex:1;background:#c67c2e;border-radius:4px 4px 0 0}.ph-btn{display:block;text-align:center;background:#a35c0e;color:#fff;border-radius:999px;padding:8px;margin-top:10px;font-weight:700}.ph-note{font-size:12px;color:#5b5348}.ph-cap{text-align:center;font-size:13px;color:#5b5348}.tab-panel.switched{animation:panelFlash .65s ease}@keyframes panelFlash{from{background:#fdf0e0}to{background:#fff}}@media(max-width:640px){.overview{grid-template-columns:1fr}.demo-card{width:100%}}
+.phone{width:280px;max-width:100%;margin:14px auto;border:10px solid #2b2118;border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12)}.phone-screen{padding:12px;font-size:14px}.ph-head{background:#a35c0e;color:#fff;font-weight:900;text-align:center;padding:8px;margin:-12px -12px 10px}.ph-row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0}.ph-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}.ph-done{background:#e6f4ea;color:#1e7d32}.ph-todo{background:#fdeeda;color:#a35c0e}.ph-bars{display:flex;align-items:flex-end;gap:8px;height:70px;margin:8px 0}.ph-bar{flex:1;background:#c67c2e;border-radius:4px 4px 0 0}.ph-btn{display:block;text-align:center;background:#a35c0e;color:#fff;border-radius:999px;padding:8px;margin-top:10px;font-weight:700}.ph-note{font-size:12px;color:#5b5348}.ph-cap{text-align:center;font-size:13px;color:#5b5348}.tab-panel.switched{animation:panelFlash .65s ease}@keyframes panelFlash{from{background:#fdf0e0}to{background:#fff}}@media(max-width:640px){.overview{grid-template-columns:1fr}.demo-card{width:100%}.tab-panel{scroll-margin-top:132px}}
 </style>
 </head>
 <body>
@@ -60,9 +60,9 @@
 <li>CSV入出力（パソコンの表計算ソフトへ渡せます）</li>
 </ul>
 <h3>触れる作例</h3>
-<p>下の作例は、実際のアプリを触って確かめられるものです。スマホの画面そのままに動きます。※バイタル記録ノートは、プランB相当の作例です。こちらは集計・グラフが入っているため、プランBのイメージとしてもご覧いただけます。</p><div class="phone"><div class="phone-screen"><div class="ph-head">記録ノート</div><div class="ph-row"><span>12/27 血圧</span><b>120/80</b></div><div class="ph-row"><span>12/27 脈拍</span><b>68</b></div><div class="ph-row"><span>12/26 血圧</span><b>118/76</b></div><div class="ph-row"><span>12/26 体重</span><b>60.2kg</b></div><div class="ph-btn">保存する</div></div></div><p class="ph-cap">記録の入力と保存、一覧と検索ができます。</p>
+<p>下の作例は、実際のアプリを触って確かめられるものです。スマホの画面そのままに動きます。</p>
 <div class="demo-cards">
-<a class="demo-card" href="https://butti0108-spec.github.io/vital-record-notebook/index.html?test=1"><span class="dc-frame"><img src="thumbs/vital.jpg" alt="バイタル記録ノートの画面（血圧・脈拍・体重・体温の記録）" loading="lazy"></span><span class="dc-name">バイタル記録ノート</span><span class="dc-sub">プランB相当の作例</span><span class="dc-open">タップで開く</span></a>
+
 <a class="demo-card" href="https://appkobo.ai-shin-ka.com/demo-karte.html"><span class="dc-frame"><img src="thumbs/karte.jpg" alt="サロン・カルテの画面（顧客カルテ＆来店履歴）" loading="lazy"></span><span class="dc-name">サロン・カルテ</span><span class="dc-sub">プランAの作例</span><span class="dc-open">タップで開く</span></a>
 </div>
 <p class="linkline">実際に使っている方の声 → <a href="https://appkobo.ai-shin-ka.com/vital.html#voice">開発者の母が実際に使ってみた感想</a></p>
@@ -78,7 +78,7 @@
 <li>帳票のPDF出力（書類の形にして印刷・共有ができます）</li>
 </ul>
 <h3>触れる作例</h3>
-<p>下の作例は、実際のアプリを触って確かめられるものです。スマホの画面そのままに動きます。</p><div class="phone"><div class="phone-screen"><div class="ph-head">記録ノート</div><div class="ph-row"><span>12/27 血圧</span><b>120/80</b></div><div class="ph-row"><span>12/26 血圧</span><b>118/76</b></div><p class="ph-note">今月の集計</p><div class="ph-bars"><div class="ph-bar" style="height:40%"></div><div class="ph-bar" style="height:65%"></div><div class="ph-bar" style="height:85%"></div><div class="ph-bar" style="height:55%"></div></div><div class="ph-row"><span>今月の記録</span><b>12件</b></div><div class="ph-btn">帳票PDFを出す</div></div></div><p class="ph-cap">集計とグラフ、帳票のPDF出力が加わります。</p><div class="demo-cards"><a class="demo-card" href="https://appkobo.ai-shin-ka.com/demo-report.html"><span class="dc-frame"><img src="thumbs/report.jpg" alt="売上レポートの画面（集計・グラフ・帳票）" loading="lazy"></span><span class="dc-name">売上レポート</span><span class="dc-open">タップで開く</span></a>
+<p>下の作例は、実際のアプリを触って確かめられるものです。スマホの画面そのままに動きます。</p><div class="phone"><div class="phone-screen"><div class="ph-head">記録ノート</div><div class="ph-row"><span>12/27 血圧</span><b>120/80</b></div><div class="ph-row"><span>12/26 血圧</span><b>118/76</b></div><p class="ph-note">今月の集計</p><div class="ph-bars"><div class="ph-bar" style="height:40%"></div><div class="ph-bar" style="height:65%"></div><div class="ph-bar" style="height:85%"></div><div class="ph-bar" style="height:55%"></div></div><div class="ph-row"><span>今月の記録</span><b>12件</b></div><div class="ph-btn">帳票PDFを出す</div></div></div><p class="ph-cap">集計とグラフ、帳票のPDF出力が加わります。</p><div class="phone"><div class="phone-screen"><div class="ph-head">記録ノート</div><div class="ph-row"><span>12/27 血圧</span><b>120/80</b></div><div class="ph-row"><span>12/27 脈拍</span><b>68</b></div><div class="ph-row"><span>12/26 血圧</span><b>118/76</b></div><div class="ph-row"><span>12/26 体重</span><b>60.2kg</b></div><div class="ph-btn">保存する</div></div></div><p class="ph-cap">記録の入力と保存、一覧と検索ができます。</p><div class="demo-cards"><a class="demo-card" href="https://appkobo.ai-shin-ka.com/demo-report.html"><span class="dc-frame"><img src="thumbs/report.jpg" alt="売上レポートの画面（集計・グラフ・帳票）" loading="lazy"></span><span class="dc-name">売上レポート</span><span class="dc-open">タップで開く</span></a><a class="demo-card" href="https://butti0108-spec.github.io/vital-record-notebook/index.html?test=1"><span class="dc-frame"><img src="thumbs/vital.jpg" alt="バイタル記録ノートの画面（血圧・脈拍・体重・体温の記録）" loading="lazy"></span><span class="dc-name">バイタル記録ノート</span><span class="dc-sub">プランB相当の作例</span><span class="dc-open">タップで開く</span></a>
 </div>
 </div>
 <div class="tab-panel" id="plan-c" role="tabpanel" aria-labelledby="tab-c" hidden>

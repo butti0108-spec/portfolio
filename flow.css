@@ -369,7 +369,7 @@ table.price.info td.tleft { text-align: left; }
 
 /* ---------- 演出見直し（2026-12-25）：実物を見せる部品 ---------- */
 /* 進め方：番号付き横並びステップ（矢印つき） */
-.flow-steps { display: flex; align-items: stretch; gap: 6px; margin: 16px 0; }
+.flow-steps { display: flex; align-items: stretch; gap: 6px; margin: 16px 0; list-style: none; padding: 0; }
 .flow-steps .fs {
   flex: 1; border: 1px solid var(--line); background: var(--surface);
   border-radius: 10px; padding: 12px 6px; text-align: center;

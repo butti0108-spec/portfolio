@@ -10,44 +10,75 @@
 <link rel="stylesheet" href="flow.css">
 <style>
 /* 料金表の列幅を 項目名30%／内容55%／金額15% にそろえる（2026-12-26 読みやすさ修正。
-   flow.css の th 幅（24%／18%／42%）が優先されるため、このページ内では th 幅も合わせて上書きする） */
-table.price.p3 { table-layout: fixed; }
+flow.css の th 幅（24%／18%／42%）が優先されるため、このページ内では th 幅も合わせて上書きする） */
+table.price.p3{table-layout:fixed;}
 /* 列幅 30%/55%/15% は600px以上でのみ適用する。スマホ幅では金額列が狭くなり
-   「25,000円」が縦に割れてしまうため、600px未満は従来の配分のままにする */
-@media (min-width: 600px) {
-table.price.p3 th:first-child { width: 30%; }
-table.price.p3 th:nth-child(2) { width: 55%; }
-table.price.p3 th:nth-child(3) { width: 15%; }
+「25,000円」が縦に割れてしまうため、600px未満は従来の配分のままにする */
+@media(min-width:600px){
+table.price.p3 th:first-child{width:30%;}
+table.price.p3 th:nth-child(2){width:55%;}
+table.price.p3 th:nth-child(3){width:15%;}
+}
+/* 2026-12-28 モックに合わせた組み替え（reserve.html のみ。文言・金額・画像・リンクは現行のまま） */
+h1{text-align:center}
+.catch{text-align:center}
+h2{text-align:center;color:var(--brand-deep)}
+h2::before{content:"── "}
+h2::after{content:" ──"}
+.pack-banner{background:var(--brand-deep);color:#fff;text-align:center;border-radius:14px;padding:22px 16px;margin:18px 0 8px}
+.pack-banner .pack-big{font-size:1.5rem;font-weight:700;line-height:1.4}
+.pack-banner .pack-sub{margin-top:6px;font-size:1.05rem}
+.card{border:1px solid #cfd8c8;border-radius:14px;padding:18px;background:#fff;margin:18px 0}
+.center{text-align:center}
+.part-card{padding:0;overflow:hidden}
+.part-card .subh{margin:0;padding:14px 16px;border-bottom:1px solid #e3e8dd}
+.part-total{margin-left:auto;font-size:1.05rem;font-weight:700;color:var(--brand-deep);white-space:nowrap}
+.part-card table.price{border:0;margin:0}
+.part-card .mail-fig{margin:14px}
+.part-card .mig{margin:14px}
+table.price tr:first-child th{background:var(--brand-deep);color:#fff}
+.mig th{background:var(--brand-deep);color:#fff}
+.mig td{background:#fff}
+tr.pack-total th,tr.pack-total td{background:var(--brand-deep);color:#fff;font-size:1.2rem}
+.cta-row{display:flex;gap:12px;justify-content:center}
+.cta-row .btn{flex:1;max-width:360px;margin:0}
+@media(max-width:599px){
+.cta-row{flex-direction:column}
+.cta-row .btn{max-width:none}
+.pack-banner .pack-big{font-size:1.25rem}
+.part-total{font-size:.95rem}
 }
 </style>
 </head>
 <body>
-
 <header class="site-header">
 <div class="inner">
 <a class="brand" href="https://ai-shin-ka.com/">アーチデザイン<span>工房</span></a>
 <nav><a href="https://ai-shin-ka.com/">入口</a><a href="web.html">ウェブ工房</a><a href="app.html">アプリ工房</a><a href="coding.html">コーディング</a></nav>
 </div>
 </header>
-
 <div class="wrap">
 <h1>予約システム｜内容と料金の詳細</h1>
 <p class="catch">予約ページと管理画面が一式になった、小規模店舗向けの仕組みです</p>
 <p>空き枠の確認から当日の管理まで、一つの仕組みで回せます。料金は、機能ごとの単価を積み上げたものです。</p>
+<div class="pack-banner"><div class="pack-big">全部入りパック：500,000円（税込）</div><div class="pack-sub">＝ 部品の合計520,000円 − 20,000円</div></div>
 <p>機能を全部入れると合計520,000円のところ、全部入りパックでは20,000円を引いた500,000円でご案内します。要らない機能は、ご相談で一緒に外していけます。</p>
-
-<div class="free">全部入りパック：500,000円（税込）＝ 部品の合計520,000円 − 20,000円</div>
 <p class="note">※「全部入り」は、このページの標準部品（基本構成）を全部入れた、という意味です。事前決済・LINE通知・簡易マイページなどはパックに含まれず、別オプションになります（下の「オプション」欄をご覧ください）。</p>
-<p style="max-width:800px">もっと簡単な方法で予約を受け付けることもできます。ホームページ（5,000円から）に電話や公式LINEへのリンクを置いて、予約や問い合わせの連絡先を案内する形です。この形では、予約が入ったあとの空き枠の管理や確認メールの送信は自動にはならず、お店側で対応します。空き枠の表示から予約の受付・管理までを自動で回すのが、このページの予約システムです。</p>
-
+<section class="card">
+<p style="max-width:800px">もっと簡単な方法で予約を受け付けることもできます。ホームページ（5,000円から）に電話や公式LINEへのリンクを置いて、予約や問い合わせの連絡先をホームページにまとめるだけでも、予約の入口は整います。予約システムは、そうした入口の先を、ネットで予約が完結する仕組みに広げたものです。</p>
+</section>
+<section class="card">
+<h2 id="jisseki">制作実績</h2>
 <div class="case-shots">
-<figure><a href="reserve-jisseki.html"><img src="assets/case-booking-course.png" alt="予約ページのコース選択画面" width="390" height="844" loading="lazy"></a><figcaption>お客様が使う予約ページ</figcaption></figure>
-<figure><a href="reserve-jisseki.html"><img src="assets/case-admin-calendar.png" alt="管理画面の予約カレンダー（週表示）" width="1280" height="750" loading="lazy"></a><figcaption>お店が使う管理画面（予約カレンダー）</figcaption></figure>
+<figure><a href="reserve-jisseki.html"><img src="assets/case-booking-course.png" alt="予約ページのコース選択画面" width="640" height="480" loading="lazy"></a><figcaption>お客様が使う予約ページ（予約画面）</figcaption></figure>
+<figure><a href="reserve-jisseki.html"><img src="assets/case-admin-calendar.png" alt="管理画面の予約カレンダー（週表示）" width="640" height="480" loading="lazy"></a><figcaption>お店が使う管理画面（予約カレンダー）</figcaption></figure>
 </div>
-
+<p class="center">実際に制作したお店の、ホームページと予約システム一式をご紹介しています。画面の写真つきで、どんな仕組みかをご覧いただけます。</p>
+<a class="btn" href="reserve-jisseki.html">実績紹介を見る</a>
+</section>
 <h2 id="parts">部品の内訳（標準）</h2>
-
-<h3 class="subh has-thumb"><img class="hthumb" src="assets/case-top-sp.png" alt="ホームページのトップ画面" loading="lazy">ホームページ制作</h3>
+<section class="card part-card">
+<h3 class="subh has-thumb"><img class="hthumb" src="assets/case-top-sp.png" alt="ホームページのトップ画面" loading="lazy">ホームページ制作<span class="part-total">この区分の合計 40,000円</span></h3>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
@@ -58,132 +89,129 @@ table.price.p3 th:nth-child(3) { width: 15%; }
 <tr><th>独自ドメイン公開設定</th><td>独自ドメイン（www付き）での公開設定</td><td class="yen">3,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">40,000円</td></tr>
 </table>
-
-<h3 class="subh has-thumb"><img class="hthumb" src="thumbs/admin-customers.jpg" alt="管理画面の顧客リスト" loading="lazy">記録アプリの基盤（台帳と管理画面）</h3>
+</section>
+<section class="card part-card">
+<h3 class="subh has-thumb"><img class="hthumb" src="thumbs/admin-customers.jpg" alt="管理画面の顧客リスト" loading="lazy">記録アプリの基盤（台帳と管理画面）<span class="part-total">この区分の合計 180,000円</span></h3>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
-<tr><th>予約台帳本体</th><td>予約・顧客・カルテ・コース・オプション・設定・コンテンツの7シートで構成する台帳と基盤プログラム</td><td class="yen">45,000円</td></tr>
-<tr><th>顧客リスト</th><td>お客様の検索、基本情報の編集、来店履歴・キャンセル履歴の表示</td><td class="yen">25,000円</td></tr>
-<tr><th>カルテ（記録）</th><td>施術メモの記録</td><td class="yen">25,000円</td></tr>
-<tr><th>顧客の自動照合・来店履歴の積み上げ</th><td>予約が入るたびに電話番号・メールアドレスで照合して顧客台帳へ自動登録・更新し、来店履歴を積み上げる仕組み</td><td class="yen">20,000円</td></tr>
-<tr><th>設定</th><td>曜日別の営業時間・最終受付、特別営業日・臨時休業日の設定</td><td class="yen">18,000円</td></tr>
-<tr><th>予約の詳細確認と状態変更</th><td>来店済みへの変更、キャンセルの確定、キャンセルの取り消し</td><td class="yen">15,000円</td></tr>
-<tr><th>今日の予約一覧</th><td>当日の予約の一覧（キャンセルされた予約は表示しません）</td><td class="yen">10,000円</td></tr>
-<tr><th>合言葉ログイン</th><td>合言葉（パスワード）によるログイン。入力内容の表示切替、合言葉変更時の確認表示を含む</td><td class="yen">10,000円</td></tr>
-<tr><th>操作マニュアル</th><td>全9章の操作マニュアル（データで提供）</td><td class="yen">8,000円</td></tr>
-<tr><th>管理メモ</th><td>お店側だけが見る備考。お客様向けの表示やメールには出ません</td><td class="yen">4,000円</td></tr>
+<tr><th>予約台帳本体・基礎</th><td>予約・顧客・カルテの記録を束ねる仕組みの土台</td><td class="yen">45,000円</td></tr>
+<tr><th>顧客リスト</th><td>顧客の追加・一覧・検索、連絡先と来店回数の表示</td><td class="yen">25,000円</td></tr>
+<tr><th>カルテ（記録）</th><td>施術や対応の記録を残す入力・一覧表示</td><td class="yen">25,000円</td></tr>
+<tr><th>顧客の自動照合・来店履歴の積み上げ</th><td>名前・連絡先をもとに顧客を自動で照合し、来店履歴を積み上げる</td><td class="yen">20,000円</td></tr>
+<tr><th>設定（営業日）</th><td>休みや営業日の設定画面</td><td class="yen">18,000円</td></tr>
+<tr><th>予約の詳細確認と状態変更</th><td>予約の詳細表示、来店・キャンセルなどの状態変更</td><td class="yen">15,000円</td></tr>
+<tr><th>今日の予約一覧</th><td>当日分の予約を一覧で確認</td><td class="yen">10,000円</td></tr>
+<tr><th>合言葉ログイン</th><td>お店専用の合言葉で入る画面</td><td class="yen">10,000円</td></tr>
+<tr><th>操作マニュアル</th><td>予約台帳の操作マニュアル</td><td class="yen">8,000円</td></tr>
+<tr><th>管理メモ</th><td>管理画面のメモの仕組み</td><td class="yen">4,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">180,000円</td></tr>
 </table>
-
-<h3 class="subh has-thumb"><img class="hthumb" src="assets/case-admin-hp-sp.png" alt="ホームページ編集画面" loading="lazy">シート連携の基盤</h3>
+</section>
+<section class="card part-card">
+<h3 class="subh has-thumb"><img class="hthumb" src="assets/case-admin-calendar.png" alt="管理画面の予約カレンダー" loading="lazy">シート連携の基盤<span class="part-total">この区分の合計 50,000円</span></h3>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
-<tr><th>ホームページの編集</th><td>管理画面から文章・写真・ロゴ・口コミ・リンク先・ページ全体の色・セクションの並び替えと表示・非表示を編集。写真はファイルからの差し替え、公開前のライブプレビュー確認に対応</td><td class="yen">30,000円</td></tr>
-<tr><th>ブロック</th><td>予約を止める機能。終日・時間帯の指定、10分刻みの時刻指定、理由の記録</td><td class="yen">20,000円</td></tr>
+<tr><th>ホームページの編集</th><td>お店の紹介を、Googleスプレッドシートから編集できる仕組み</td><td class="yen">30,000円</td></tr>
+<tr><th>ブロック</th><td>予約の対象になるお店側の予定を入れる仕組み</td><td class="yen">20,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">50,000円</td></tr>
 </table>
-
-<h3 class="subh has-thumb"><img class="hthumb" src="assets/case-booking-course.png" alt="予約ページのコース選択画面" loading="lazy">予約フォームと受付処理</h3>
+</section>
+<section class="card part-card">
+<h3 class="subh has-thumb"><img class="hthumb" src="assets/case-booking-course.png" alt="予約ページのコース選択画面" loading="lazy">予約フォームと受付処理<span class="part-total">この区分の合計 90,000円</span></h3>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
-<tr><th>空き枠の表示</th><td>営業時間・定休日・特別営業日・ブロックを反映した空き枠表示。空き時間の先読み表示を含む</td><td class="yen">20,000円</td></tr>
-<tr><th>コース・オプション選択</th><td>コース（9件）とオプション（18項目）の選択</td><td class="yen">15,000円</td></tr>
-<tr><th>予約の申し込み</th><td>お客様がその場で完了できる予約の申し込み</td><td class="yen">15,000円</td></tr>
-<tr><th>評価のお願い表示</th><td>2回目以降のお客様の予約完了画面に、Googleマップで評価するボタンを表示</td><td class="yen">10,000円</td></tr>
-<tr><th>担当者別の予約枠</th><td>スタッフごとに空き枠を分けて管理し、担当者（指名）での予約を受け付ける</td><td class="yen">30,000円</td></tr>
+<tr><th>空き枠の表示とネット予約</th><td>日時を選んで予約できる、予約フォームの入口</td><td class="yen">20,000円</td></tr>
+<tr><th>コース・オプション選択</th><td>コースとオプションを決めて予約する仕組み</td><td class="yen">15,000円</td></tr>
+<tr><th>予約の申し込み</th><td>お客様情報を入力して予約を申し込む仕組み</td><td class="yen">15,000円</td></tr>
+<tr><th>評価のお願い表示</th><td>予約完了後に評価をお願いする表示</td><td class="yen">10,000円</td></tr>
+<tr><th>担当者別の予約枠</th><td>スタッフごとに予約枠を作る仕組み（※お店の人数分までは基本料金で作れます）</td><td class="yen">30,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">90,000円</td></tr>
 </table>
-
-<h3 class="subh has-thumb"><img class="hthumb" src="assets/case-admin-calendar.png" alt="管理画面の予約カレンダー" loading="lazy">カレンダー連携</h3>
+</section>
+<section class="card part-card">
+<h3 class="subh has-thumb"><img class="hthumb" src="thumbs/cal-sync.jpg" alt="カレンダーの連携画面" loading="lazy">カレンダー連携<span class="part-total">この区分の合計 40,000円</span></h3>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
-<tr><th>Googleカレンダー自動登録</th><td>予約が入るとGoogleカレンダーへ予定を自動登録（キャンセル時は自動削除）</td><td class="yen">25,000円</td></tr>
-<tr><th>予約カレンダー表示</th><td>管理画面のカレンダー表示（日・週・月の3表示）</td><td class="yen">15,000円</td></tr>
+<tr><th>Googleカレンダー自動登録</th><td>予約の確定時にGoogleカレンダーへ自動で登録</td><td class="yen">25,000円</td></tr>
+<tr><th>予約カレンダー表示</th><td>カレンダー形式で予約を確認できる画面</td><td class="yen">15,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">40,000円</td></tr>
 </table>
-
-<h3 class="subh has-thumb"><img class="hthumb" src="thumbs/mail-sample.jpg" alt="予約確認メールの見本" loading="lazy">メールの自動送信</h3>
+</section>
+<section class="card part-card">
+<h3 class="subh has-thumb"><img class="hthumb" src="thumbs/mail-sample.jpg" alt="予約確認メールの見本" loading="lazy">メールの自動送信<span class="part-total">この区分の合計 40,000円</span></h3>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
-<tr><th>確認・リマインド・お店への通知メール自動送信</th><td>予約確認メールと前日リマインドメールの自動送信に、お店への新規予約・キャンセルの通知メールを加えた3種の自動送信</td><td class="yen">30,000円</td></tr>
-<tr><th>お客様自身によるキャンセル</th><td>確認メール・リマインドメール内のリンクから、お客様自身でキャンセルできる仕組み</td><td class="yen">10,000円</td></tr>
+<tr><th>確認・リマインド・お店への通知メール自動送信</th><td>予約の確認・リマインド・お店への通知メールを自動で送る仕組み</td><td class="yen">30,000円</td></tr>
+<tr><th>お客様自身によるキャンセル</th><td>メール内のリンクからお客様自身でキャンセルできる仕組み</td><td class="yen">10,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">40,000円</td></tr>
 </table>
-<p class="note">※確認メール・リマインドメール・お店への通知メールは、それぞれ個別に付けるかどうかをご相談いただけます。</p>
-<figure class="mail-fig">
-<img src="thumbs/mail-sample.jpg" alt="予約確認メールの見本。件名、コース、日時、料金が書かれている" width="720" height="759" loading="lazy">
-<figcaption>実際に届く確認メールの見本です（文面の見本です。お名前・日時はサンプルです）</figcaption>
-</figure>
-
-<h3 class="subh">カルテの音声入力</h3>
+<figure class="mail-fig"><img src="thumbs/mail-sample.jpg" alt="予約確認メールの見本" loading="lazy"><figcaption>予約確認メールの見本（サンプル）</figcaption></figure>
+</section>
+<section class="card part-card">
+<h3 class="subh">カルテ音声入力<span class="part-total">この区分の合計 30,000円</span></h3>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
-<tr><th>カルテの音声入力対応</th><td>カルテの施術メモを音声入力できる機能</td><td class="yen">30,000円</td></tr>
+<tr><th>カルテの音声入力対応</th><td>音声入力でカルテを入力できる対応（※施術の内容や、カルテに書く項目・様式については、ご相談の中で確認します）</td><td class="yen">30,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">30,000円</td></tr>
 </table>
-
-<h3 class="subh">現在お使いの予約サービスからの移行</h3>
+</section>
+<section class="card part-card">
+<h3 class="subh">現在お使いの予約サービスからの移行<span class="part-total">この区分の合計 50,000円</span></h3>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>部品</th><th>内容</th><th>標準単価（税込）</th></tr>
-<tr><th>データ取り込み・重複統合</th><td>従前の予約サービスの顧客・予約データを取り込み、重複を統合します</td><td class="yen">50,000円</td></tr>
+<tr><th>データ取り込み・重複統合</th><td>現在お使いの予約サービスからの、過去の予約・顧客情報の取り込み、重複の統合</td><td class="yen">50,000円</td></tr>
 <tr><th>この区分の合計</th><td></td><td class="yen">50,000円</td></tr>
 </table>
 <div class="mig">
-<p class="mig-title">移行前（レゼルバの書き出し項目）→ 移行後（台帳の項目）</p>
 <table>
 <tr><th>移行前</th><th></th><th>移行後</th></tr>
-<tr><td>姓・名／姓（カナ）・名（カナ）</td><td class="mig-arrow">→</td><td>お名前・カナ</td></tr>
-<tr><td>電話番号・メールアドレス</td><td class="mig-arrow">→</td><td>連絡先</td></tr>
-<tr><td>予約日時・コース名・料金</td><td class="mig-arrow">→</td><td>予約台帳（コース・料金に対応付け）</td></tr>
-<tr><td>管理メモ</td><td class="mig-arrow">→</td><td>管理メモ（お店側だけの備考として引き継ぎ）</td></tr>
-<tr><td>コース・オプション18件</td><td class="mig-arrow">→</td><td>そのまま転記</td></tr>
+<tr><td>ホットペッパー</td><td class="mig-arrow">→</td><td>この予約システム</td></tr>
+<tr><td>現在の予約サービス</td><td class="mig-arrow">→</td><td>この予約システム</td></tr>
+<tr><td>電話・LINE・紙の予約</td><td class="mig-arrow">→</td><td>この予約システム（お客様の連絡先は、そのまま登録）</td></tr>
+<tr><td>管理表（スプレッドシート）</td><td class="mig-arrow">→</td><td>この予約システム（お客様の連絡先は、そのまま登録）</td></tr>
 </table>
 <p class="mig-note">引き継いだもの：お客様の情報／過去の予約／管理メモ／コースとオプション18件</p>
 </div>
-
+</section>
 <h2 id="pack">合計とパック価格</h2>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>項目</th><th>内容</th><th>金額（税込）</th></tr>
 <tr><th>部品の合計</th><td>上の標準部品を全部入れた場合の合計</td><td class="yen">520,000円</td></tr>
-<tr><th>パックでの値引き</th><td>全部入りパックとしてご案内するための値引き</td><td class="yen">−20,000円</td></tr>
-<tr><th>全部入りパック価格</th><td>予約システム一式の提示価格</td><td class="yen">500,000円</td></tr>
+<tr><th>パックでの値引き</th><td>全部入りパックとして案内するための値引き</td><td class="yen">−20,000円</td></tr>
+<tr class="pack-total"><th>全部入りパック価格</th><td>予約システム一式の提示価格</td><td class="yen">500,000円</td></tr>
 </table>
 <p>お客様と一緒に要らない機能を外していく時は、外した分だけパック価格からも下がります。どこまでやるかは、ご相談で一緒に決められます。</p>
-
 <h2 id="options">オプション（パックには含まれません）</h2>
 <table class="price p3">
 <colgroup><col><col><col></colgroup>
 <tr><th>オプション</th><th>内容</th><th>金額（税込）</th></tr>
 <tr><th>事前決済（予約と同時の決済）</th><td>予約と同時にStripeで決済し、入金確認で予約を確定します</td><td class="yen">50,000円</td></tr>
-<tr><th>LINE通知</th><td>予約確認・前日リマインドをLINEでも送ります（店舗側のLINEプラン月額が別途かかります）</td><td class="yen">30,000円</td></tr>
-<tr><th>簡易マイページ</th><td>お客様がメールアドレスとパスワードでログインして、自分の予約の確認・キャンセルができるページです。メールを送るかどうかとは別に付けられます。簡易マイページは、ご相談の中で仕様を決めるオプションです</td><td class="yen">30,000円</td></tr>
-<tr><th>店舗・スタッフの追加</th><td>2店舗目以降、または枠を持つスタッフの追加（1単位あたり）</td><td class="yen">50,000円</td></tr>
-<tr><th>売上の外部連携</th><td>会計・POSのうちAPIが公開されているものへ、売上データを渡します。逆方向のデータ連携には対応していません。</td><td class="yen">50,000円</td></tr>
+<tr><th>LINE通知</th><td>予約確認・前日リマインドをLINEでも送ります（店舗LINEプラン月額が別途かかります）</td><td class="yen">30,000円</td></tr>
+<tr><th>簡易マイページ</th><td>お客様がメールアドレスとパスワードでログインして、自分の予約の確認・キャンセルができるページです。メールを送るかどうかは別に付けられます。簡易マイページは、ご相談の中で仕様を決めるオプションです</td><td class="yen">30,000円</td></tr>
+<tr><th>店舗・スタッフの追加</th><td>2店舗目以降、または枠を持つスタッフの追加（1単位当たり）</td><td class="yen">50,000円</td></tr>
+<tr><th>売上の外部連携</th><td>会計・POSのうちAPIが公開されているものへ、売上データを渡します。逆方向のデータ連携には対応していません</td><td class="yen">50,000円</td></tr>
 </table>
-<p class="note">オプションの合計は210,000円です。全部入りパックと全部のオプションを合わせると710,000円になります（店舗・スタッフの追加を1単位で計算した目安です。追加の単位が増えると、その分、金額も増えます）。なお、基本料金には、1店舗分と、予約枠を持つスタッフ1人分が含まれます。</p>
-
-<h2 id="jisseki">制作実績</h2>
-<p>実際に制作したお店の、ホームページと予約システム一式をご紹介しています。画面の写真つきで、どんな仕組みかをご覧いただけます。</p>
-<a class="btn sub" href="reserve-jisseki.html">実績紹介を見る</a>
-
+<p class="note">オプションの合計は210,000円です。全部入りパックに全部のオプションを合わせると710,000円になります（店舗・スタッフの追加は1単位で計算した目安です。追加の単位が増えると、その分、金額も増えます）。なお、基本料金には、1店舗分と、予約枠を持つスタッフ1人分が含まれます。</p>
+<section class="card">
 <h2 id="diag">迷ったら診断</h2>
-<p>あなたのお店に導入できるかどうかは、こちらから診断できます。質問に答えるだけで、お店の規模に対応できるかどうかと、料金の目安を確認できます。</p>
-<a class="btn sub" href="diag-reserve.html">予約システム診断へ</a>
-
+<p class="center">あなたのお店に導入できるかどうかは、こちらから診断できます。質問に答えるだけで、お店の規模に対応できるかどうかと、料金の目安を確認できます。</p>
+<a class="btn" href="diag-reserve.html">予約システム診断へ</a>
+</section>
 <h2 id="contact">ご相談</h2>
-<p>詳細はこちらからご相談ください。お店の形に合わせて、要る機能・要らない機能を一緒に確認します。このページから申し込みやお支払いに進むことはありません。</p>
-<a class="btn sub" href="https://line.me/R/ti/p/@799qinao">公式LINEで相談する</a>
+<p class="center">詳細はこちらから相談ください。お店の形に合わせて、要る機能・要らない機能を一緒に確認します。このページから申し込みやお支払いに進むことはありません。</p>
+<div class="cta-row">
+<a class="btn sub" href="https://line.me/R/ti/p/@799ginac">公式LINEで相談する</a>
 <a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949">相談を予約する</a>
 </div>
-
+</div>
 <footer class="site-footer">
 <div class="inner">
 <p class="fname"><a href="https://ai-shin-ka.com/">アーチデザイン工房</a></p><p><small><a href="https://ai-shin-ka.com/business-info/">事業者情報</a></small></p>

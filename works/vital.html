@@ -11,70 +11,85 @@
   <link rel="stylesheet" href="../style.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="../script.js" defer></script>
+  <!-- works/vital.html only: rearranged to the mock order (2026-12-28). Wording, images and links are the current page's own; only the arrangement was changed, and the header and footer were replaced with the site's standard form. -->
+  <style>
+    .site-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+    .site-header .inner{width:100%;max-width:76rem;margin:0 auto;padding:0 20px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .site-header .brand{font-weight:800;font-size:22px;color:var(--ink);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+    .site-header .brand span{color:var(--brand)}
+    .site-header nav{display:flex;align-items:center;flex-wrap:wrap}
+    .site-header nav a{margin-left:22px;color:#5b6b52;text-decoration:none;font-size:14px;white-space:nowrap}
+    .site-header nav a:hover{color:var(--brand)}
+    .site-footer{background:#fff;border-top:1px solid var(--line);padding:22px 0;color:#8aa08a}
+    .site-footer .inner{width:100%;max-width:76rem;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+    .site-footer .fname{font-size:15px;font-weight:700;color:var(--brand-deep);margin:0}
+    .site-footer .fname a{color:var(--brand-deep);text-decoration:none}
+    .site-footer nav a{margin-left:18px;color:#5b6b52;font-size:13px;text-decoration:none;white-space:nowrap}
+    .site-footer nav a:hover{color:var(--brand)}
+    .site-footer .fsmall{margin:0;font-size:13px}
+    .site-footer .fsmall a{color:#5b6b52}
+    .crumb{text-align:center}
+    .case .section-label{text-align:center}
+    .case h1{text-align:center}
+    .case-lead{text-align:center}
+    .shot-note{text-align:center}
+    .manga-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin:28px 0;box-shadow:0 2px 10px rgba(20,60,20,.05)}
+    .manga-card .manga-body h2{display:flex;align-items:center;gap:14px;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(20px,2.6vw,26px);color:var(--brand-deep);text-align:center;margin:0 0 10px}
+    .manga-card .manga-body h2::before,.manga-card .manga-body h2::after{content:"";flex:1;height:1px;background:var(--brand-deep)}
+    .manga-card .shot-card{margin:0}
+    .manga-card .shot-card figcaption{text-align:center}
+    .manga-card .phone-frame{margin:0 auto}
+    .mini-row>div{padding:14px 0}
+    .mini-row>div+div{border-top:1px solid var(--line)}
+    .mini-row h3{color:var(--brand-deep);font-size:16px;margin:0 0 6px}
+    .mini-row p{margin:0;text-align:left}
+    .check-list{list-style:none;margin:0;padding:0}
+    .check-list li{display:flex;gap:10px;align-items:flex-start;padding:12px 0;text-align:left}
+    .check-list li+li{border-top:1px solid var(--line)}
+    .check-list .tick{color:var(--brand-deep);font-weight:800;flex:none}
+    .work-links-try{margin:20px 0 14px;text-align:center}
+    .work-links-try .btn{width:100%;justify-content:center;font-size:18px;padding:14px 24px}
+    .work-links-sub{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 0 8px}
+    .work-links-sub .btn{flex:1 1 160px;justify-content:center}
+    .info-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 28px;margin:28px 0;box-shadow:0 2px 10px rgba(20,60,20,.05)}
+    .info-table{width:100%;border-collapse:collapse}
+    .info-table th{width:7em;text-align:left;color:var(--brand-deep);font-weight:700;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+    .info-table td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .info-table tr:last-child th,.info-table tr:last-child td{border-bottom:0}
+    .case-cta{text-align:center}
+    .case-nav{text-align:center}
+    @media (max-width:720px){
+      .manga-card{grid-template-columns:1fr;gap:20px;padding:20px}
+      .info-card{padding:4px 20px}
+      .site-header .inner{flex-wrap:wrap;min-height:0;padding:12px 20px;gap:8px}
+      .site-header nav a{margin-left:0;margin-right:16px}
+      .site-footer .inner{justify-content:center;text-align:center}
+      .site-footer nav a{margin-left:0;margin-right:16px}
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">本文へスキップ</a>
-
   <header class="site-header">
-    <div class="shell header-inner">
-      <a class="logo" href="https://ai-shin-ka.com/">増渕 敦</a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
-        <span class="nav-toggle-bars" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-        <span class="nav-toggle-label">メニュー</span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="メイン">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#works">Works</a>
-        <a href="../index.html#contact">Contact</a>
-        <a href="../mentor.html">確認用</a>
+    <div class="inner">
+      <a class="brand" href="https://ai-shin-ka.com/">アーチデザイン<span>工房</span></a>
+      <nav id="site-nav" aria-label="メインナビゲーション">
+        <a href="../web.html">ウェブ工房</a>
+        <a href="../app.html">アプリ工房</a>
+        <a href="../reserve.html">予約システム</a>
+        <a href="../coding.html">コーディング</a>
       </nav>
     </div>
   </header>
-
   <main id="main" class="case">
     <div class="shell">
-      <div class="case-intro">
-        <p class="crumb"><a href="../index.html#works">Works</a> / バイタル記録ノート</p>
-        <p class="section-label">Work</p>
-        <h1>バイタル記録ノート</h1>
-        <p class="case-lead">血圧・脈拍・体重・体温をスマートフォンで記録し、履歴を振り返るための軽量<span class="text-keep">Webアプリ</span>です。</p>
-        <p class="case-lead">毎日続けやすいよう、「記録する」と「見る」の画面をシンプルに分けています。</p>
-
-        <dl class="meta-grid">
-          <div>
-            <dt>担当</dt>
-            <dd>個人制作（企画・画面構成・UIデザイン・コーディング）</dd>
-          </div>
-          <div>
-            <dt>技術</dt>
-            <dd><span class="text-keep">HTML / CSS / JavaScript</span>、<span class="text-keep">PWA（manifest / service worker）</span></dd>
-          </div>
-        </dl>
-        <p class="shot-note">画面イメージは制作時点のものです。クリックで拡大できます（＋／−、または <span class="text-keep">Ctrl＋ホイール</span>。Macは Command）。</p>
-      </div>
-
-      <section class="case-zigzag case-zigzag-text-first" aria-labelledby="problem-title">
-        <div class="case-zigzag-copy case-block">
-          <h2 id="problem-title">課題</h2>
-          <ol class="case-points">
-            <li>
-              <span class="case-point-label">記録のしづらさ</span>
-              <span class="case-point-text">紙だと字が読みにくく、あとから数値を追いづらい。</span>
-            </li>
-            <li>
-              <span class="case-point-label">きっかけ</span>
-              <span class="case-point-text">手描きの推移では変化が伝わりにくく、母から印刷して医師に見せられるようにしてほしいと言われた。</span>
-            </li>
-            <li>
-              <span class="case-point-label">目指したこと</span>
-              <span class="case-point-text">スマホで入力し、期間のまとめやチャート、PDFで状態を分かりやすく確認できるようにする。</span>
-            </li>
-          </ol>
-        </div>
+      <p class="crumb"><a href="../index.html">トップ</a> / バイタル記録ノート</p>
+      <p class="section-label">Work</p>
+      <h1>バイタル記録ノート</h1>
+      <p class="case-lead">血圧・脈拍・体重・体温をスマートフォンで記録し、履歴を振り返るための軽量<span class="text-keep">Webアプリ</span>です。</p>
+      <p class="case-lead">毎日続けやすいよう、「記録する」と「見る」の画面をシンプルに分けています。</p>
+      <p class="shot-note">画面イメージは制作時点のものです。クリックで拡大できます（＋／−、または Ctrl＋ホイール。Macは Command）。</p>
+      <section class="manga-card" aria-label="課題">
         <figure class="case-zigzag-shot shot-card">
           <figcaption>記録する<span class="shot-click-hint">クリックで拡大</span></figcaption>
           <div class="phone-frame">
@@ -83,9 +98,25 @@
             </div>
           </div>
         </figure>
+        <div class="manga-body">
+          <h2>課題</h2>
+          <ol class="case-points mini-row">
+            <li>
+              <p class="point-label">記録のしづらさ</p>
+              <p>紙だと字が読みにくく、あとから数値を追いづらい。</p>
+            </li>
+            <li>
+              <p class="point-label">きっかけ</p>
+              <p>手描きの推移では変化が伝わりにくく、母から印刷して医師に見せられるようにしてほしいと言われた。</p>
+            </li>
+            <li>
+              <p class="point-label">目指したこと</p>
+              <p>スマホで入力し、期間のまとめやチャート、PDFで状態を分かりやすく確認できるようにする。</p>
+            </li>
+          </ol>
+        </div>
       </section>
-
-      <section class="case-zigzag case-zigzag-media-first" aria-labelledby="approach-title">
+      <section class="manga-card" aria-label="工夫した点">
         <figure class="case-zigzag-shot shot-card">
           <figcaption>カレンダーで振り返る<span class="shot-click-hint">クリックで拡大</span></figcaption>
           <div class="phone-frame">
@@ -94,48 +125,19 @@
             </div>
           </div>
         </figure>
-        <div class="case-zigzag-copy case-block">
-          <h2 id="approach-title">工夫した点</h2>
-          <ul>
-            <li>「記録する／見る」の2画面に絞り、操作を単純にする</li>
-            <li>スマホ表示を前提に、文字を大きめ・余白広め・ボタンを押しやすくし、高齢の方でも入力しやすいレイアウトにする</li>
-            <li><span class="text-keep">Chrome</span>で開いて、スマートフォンにアプリとしてインストールできるようにする（<span class="text-keep">PWA</span>）</li>
-            <li><span class="text-keep">CSV</span>でバックアップ／復元できるほか、必要なときはバックアップ画面から全記録を削除できる</li>
-            <li>選択した期間のまとめ・グラフ・測定一覧を<span class="text-keep">PDF</span>として保存・印刷できる</li>
-            <li>入力した数値から注意・確認の目安を表示し、必要に応じて受診を検討するよう促す</li>
+        <div class="manga-body">
+          <h2>工夫した点</h2>
+          <ul class="case-points check-list">
+            <li><span class="tick" aria-hidden="true">✓</span><span>「記録する／見る」の2画面に絞り、操作を単純にする</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span>スマホ表示を前提に、文字を大きめ・余白広め・ボタンを押しやすくし、高齢の方でも入力しやすいレイアウトにする</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span>Chromeで開いて、スマートフォンにアプリとしてインストールできるようにする（<span class="text-keep">PWA</span>）</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><span class="text-keep">CSV</span>でバックアップ／復元できるほか、必要なときはバックアップ画面から全記録を削除できる</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span>選択した期間のまとめ・グラフ・測定一覧を<span class="text-keep">PDF</span>として保存・印刷できる</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span>入力した数値から注意・確認の目安を表示し、必要に応じて受診を検討するよう促す</span></li>
           </ul>
         </div>
       </section>
-
-      <section class="case-zigzag case-zigzag-text-first" aria-labelledby="try-title">
-        <div class="case-zigzag-copy case-block case-block-try">
-          <h2 id="try-title">使ってみる</h2>
-          <p><span class="text-keep">Chrome</span>で開き、必要ならインストール。動作確認にはデモ用<span class="text-keep">CSV</span>も使えます。</p>
-          <p class="work-links work-links-try">
-            <a class="btn btn-primary" href="https://butti0108-spec.github.io/vital-record-notebook/" target="_blank" rel="noopener noreferrer">アプリを開く</a>
-            <a class="btn btn-ghost" href="https://github.com/butti0108-spec/vital-record-notebook" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn btn-primary" href="../assets/vital-demo-sample.csv" download="vital-demo-sample.csv">デモ用CSV</a>
-          </p>
-          <ol class="case-points">
-            <li>
-              <span class="case-point-label">試す</span>
-              <span class="case-point-text">アプリを開き、必要ならインストールして動作を確認します。</span>
-            </li>
-            <li>
-              <span class="case-point-label">リセットする</span>
-              <span class="case-point-text">確認後は、バックアップ画面から記録を削除できます。</span>
-            </li>
-            <li>
-              <span class="case-point-label">自分用に使う</span>
-              <span class="case-point-text">そのあと、自分や家族の記録用として使い始められます。</span>
-            </li>
-          </ol>
-          <p class="case-cta">
-            同種のアプリ制作やご相談があれば、
-            <a href="../index.html#contact">Contact</a>
-            からお気軽にご連絡ください。
-          </p>
-        </div>
+      <section class="manga-card" aria-label="使ってみる">
         <figure class="case-zigzag-shot shot-card">
           <figcaption>グラフで推移を確認<span class="shot-click-hint">クリックで拡大</span></figcaption>
           <div class="phone-frame">
@@ -144,17 +146,49 @@
             </div>
           </div>
         </figure>
+        <div class="manga-body">
+          <h2>使ってみる</h2>
+          <p>Chromeで開き、必要ならインストール。動作確認にはデモ用<span class="text-keep">CSV</span>も使えます。</p>
+          <p class="work-links work-links-try"><a class="btn btn-primary" href="https://butti0108-spec.github.io/vital-record-notebook/" target="_blank" rel="noopener noreferrer">アプリを開く</a></p>
+          <p class="work-links work-links-sub"><a class="btn btn-ghost" href="../assets/vital-demo-sample.csv" download="vital-demo-sample.csv">デモ用CSV</a><a class="btn btn-ghost" href="https://github.com/butti0108-spec/vital-record-notebook" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+          <ol class="case-points mini-row">
+            <li>
+              <p class="point-label">試す</p>
+              <p>アプリを開き、必要ならインストールして動作を確認します。</p>
+            </li>
+            <li>
+              <p class="point-label">リセットする</p>
+              <p>確認後は、バックアップ画面から記録を削除できます。</p>
+            </li>
+            <li>
+              <p class="point-label">自分用に使う</p>
+              <p>そのあと、自分や家族の記録用として使い始められます。</p>
+            </li>
+          </ol>
+        </div>
       </section>
-
-      <p class="case-nav">
-        <a href="../index.html#works">← Works一覧</a>
-      </p>
+      <section class="info-card" aria-label="担当と技術">
+        <table class="info-table">
+          <tbody>
+            <tr><th scope="row">担当</th><td>個人制作（企画・画面構成・UIデザイン・コーディング）</td></tr>
+            <tr><th scope="row">技術</th><td><span class="text-keep">HTML / CSS / JavaScript</span>、<span class="text-keep">PWA（manifest / service worker）</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p class="case-cta">同種のアプリ制作やご相談があれば、<a href="../index.html#contact">Contact</a>からお気軽にご連絡ください。</p>
+      <p class="case-nav"><a href="../index.html">← トップへ戻る</a></p>
     </div>
   </main>
-
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <p>© Atsushi Masubuchi</p>
+    <div class="inner">
+      <p class="fname"><a href="https://ai-shin-ka.com/">アーチデザイン工房</a></p>
+      <nav aria-label="フッターナビゲーション">
+        <a href="../web.html">ウェブ工房</a>
+        <a href="../app.html">アプリ工房</a>
+        <a href="../reserve.html">予約システム</a>
+        <a href="../coding.html">コーディング</a>
+      </nav>
+      <p class="fsmall">© 2026 アーチデザイン工房 · <a href="https://ai-shin-ka.com/business-info/">事業者情報</a></p>
     </div>
   </footer>
 </body>

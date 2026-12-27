@@ -8,6 +8,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="flow.css">
+<style>
+/* index.html のみ：モックの並びへの組み替え（2026-12-28）。文言・金額・写真・リンク先は現行のまま。 */
+.hero h1.big{text-align:center}
+.sec>h2.big{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;color:var(--brand-deep)}
+.sec>h2.big::before,.sec>h2.big::after{content:"";flex:1 1 0;max-width:140px;height:1px;background:var(--line)}
+#about>p:first-of-type{text-align:center}
+#about .subh{text-align:center}
+#works>p{text-align:center}
+#kobo .tax-note{text-align:center}
+.guide-grid .card h3{text-align:center}
+.guide-grid .card .slabel{text-align:center}
+.strength-layout{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
+.strength-layout .demo-cards{margin:0}
+.strength-layout h4:first-child{margin-top:0}
+.contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 4px}
+.contact-btns .btn{margin:0}
+#contact .card p{text-align:center}
+#contact .card .diag-sidepath{margin:16px 0 0}
+@media (max-width:700px){.strength-layout{grid-template-columns:1fr}}
+@media (max-width:599px){.contact-btns{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -27,99 +48,6 @@
 <div class="catch-frame">
 <p>ホームページと業務アプリの制作を承ります。<br>はじめての方でも迷わず進めるように、Webの道案内をする存在です。</p>
 </div>
-</div>
-
-<!-- About -->
-<div class="sec" id="about">
-<h2 class="big">自己紹介</h2>
-<p><strong>アーチデザイン工房 代表・Web交通誘導員 増渕 敦（Atsushi Masubuchi）</strong></p>
-
-<h3 class="subh">Webの交通誘導員って？</h3>
-<p>ホームページを自分で作りたい方には、できるだけ簡単に作れる方法をご案内します。</p>
-<p>専門的なご要望については、それぞれの分野を得意とする方と連携して作業を進めさせていただきます。</p>
-
-<h3 class="subh">大切にしていること</h3>
-<div class="value-grid">
-<div class="value-card">
-<h4>【使う人基準】</h4>
-<p>見た目の新しさより、触ったときに迷わないかを先に判断する。</p>
-</div>
-<div class="value-card">
-<h4>【優先順位】</h4>
-<p>伝えたい順番を決めてから並べる。</p>
-</div>
-<div class="value-card">
-<h4>【統一感】</h4>
-<p>色・見出し・余白のトーンをサイト全体でそろえる。ページごとの見た目がそろうようにする。</p>
-</div>
-<div class="value-card">
-<h4>【引き算】</h4>
-<p>足す前に、無くても伝わるかを見る。かっこいいだけの、意味のないものは置かない。無駄な演出を省く分、金額を抑えられます。</p>
-</div>
-</div>
-
-<h3 class="subh">強み</h3>
-<div class="strength">
-<h4>要望を「困りごと」から聞く</h4>
-<p>いきなり画面を作るのではなく、何に困っているかを先に聞いて、必要なものを作ります。</p>
-<h4>課題から設計する力</h4>
-<p>「<a href="https://appkobo.ai-shin-ka.com/vital.html">バイタル記録ノート</a>」は、実際の母の困りごとから、機能・構成・画面を考えました。</p>
-<h4>実物で判断する</h4>
-<p>言葉だけで決めず、画面を触ってから直します。</p>
-<div class="demo-cards">
-<a class="demo-card" href="https://appkobo.ai-shin-ka.com/vital.html">
-<span class="dc-frame"><img src="thumbs/vital.jpg" alt="バイタル記録ノートの画面（血圧・脈拍・体重・体温の記録）" loading="lazy"></span>
-<span class="dc-open">タップで開く</span>
-</a>
-</div>
-</div>
-
-<details class="hobby">
-<summary><h3 class="subh subh-lg">仕事を離れた時間</h3></summary>
-<p>仕事を離れた時間には、お囃子にも親しんでいます。地域の人たちと音を合わせる時間は、私にとって大切なひとときです。</p>
-<img class="fig-photo fig-mt" src="assets/ohayashi-photo.jpg" alt="お囃子の笛を吹く様子" width="1920" height="1189" loading="lazy">
-</details>
-</div>
-
-<!-- Works -->
-<div class="sec" id="works">
-<h2 class="big">作品紹介</h2>
-<p>制作したサイト・Webアプリの一部です。下の作品を押すと、詳細や実サイトを確認できます。</p>
-
-<div class="guide-grid">
-<div class="card">
-<a href="https://appkobo.ai-shin-ka.com/vital.html"><img class="fig-photo" src="assets/vital-thumb.png" alt="バイタル記録ノートの画面キャプチャ" width="1200" height="750" loading="lazy"></a>
-<p class="slabel">ウェブアプリ</p>
-<h3>バイタル記録ノート</h3>
-<p>血圧・脈拍をスマートフォンで簡単に記録し、グラフ等で振り返ることができるアプリです。</p>
-<p>無料でインストールできます。</p>
-<a class="btn" href="https://appkobo.ai-shin-ka.com/vital.html">紹介ページはこちら</a>
-</div>
-
-<div class="card">
-<a href="https://butti0108-spec.github.io/niji-fes/"><img class="fig-photo" src="assets/thumb-niji-circuit-1024x640.png" alt="ニジ・サーキットの画面キャプチャ" width="1200" height="750" loading="lazy"></a>
-<p class="slabel">架空サイト</p>
-<h3>ニジ・サーキット</h3>
-<p>架空のポップアップフェアのイベントサイト（作例）。開催概要・出店情報・スケジュールをまとめたイベント紹介ページ。</p>
-<a class="btn" href="https://butti0108-spec.github.io/niji-fes/">サイトを見る</a>
-</div>
-<div class="card">
-<a href="reserve-jisseki.html"><img class="fig-photo" src="assets/case-top-pc.png" alt="lulu SPORTS CONDITIONING SALONのホームページの画面キャプチャ" width="1280" height="900" loading="lazy"></a>
-<p class="slabel">予約システム</p>
-<h3>lulu SPORTS CONDITIONING SALONのホームページと予約システム</h3>
-<p>横浜・金沢文庫のlulu SPORTS CONDITIONING SALON様の、ホームページと予約システム一式を制作しました。近日公開予定です。</p>
-<a class="btn" href="reserve-jisseki.html">実績紹介を見る</a>
-</div>
-
-  <div class="card">
-    <a href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/02-salon-lueur.html"><img class="fig-photo" src="thumbs/lueur-card.jpg" alt="ヘアサロン LUEURの見本ページの画面（スマートフォン表示のトップ画面）" width="720" height="450" loading="lazy"></a>
-    <p class="slabel">見本サイト</p>
-    <h3>5,000円プランの見本「ヘアサロン LUEUR」</h3>
-    <p>名刺代わりのホームページの見本です。この形のページが、型と色を選ぶご自身で作るプランで、5,000円から作れます（丸投げ2万円）。</p>
-    <a class="btn" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/02-salon-lueur.html">サイトを見る</a>
-  </div>
-</div>
-    
 </div>
 
 <!-- 工房のご案内 -->
@@ -166,16 +94,116 @@
 
 </div>
 
+<!-- Works -->
+<div class="sec" id="works">
+<h2 class="big">作品紹介</h2>
+<p>制作したサイト・Webアプリの一部です。下の作品を押すと、詳細や実サイトを確認できます。</p>
+
+<div class="guide-grid">
+<div class="card">
+<a href="https://appkobo.ai-shin-ka.com/vital.html"><img class="fig-photo" src="assets/vital-thumb.png" alt="バイタル記録ノートの画面キャプチャ" width="1200" height="750" loading="lazy"></a>
+<p class="slabel">ウェブアプリ</p>
+<h3>バイタル記録ノート</h3>
+<p>血圧・脈拍をスマートフォンで簡単に記録し、グラフ等で振り返ることができるアプリです。</p>
+<p>無料でインストールできます。</p>
+<a class="btn" href="https://appkobo.ai-shin-ka.com/vital.html">紹介ページはこちら</a>
+</div>
+
+<div class="card">
+<a href="https://butti0108-spec.github.io/niji-fes/"><img class="fig-photo" src="assets/thumb-niji-circuit-1024x640.png" alt="ニジ・サーキットの画面キャプチャ" width="1200" height="750" loading="lazy"></a>
+<p class="slabel">架空サイト</p>
+<h3>ニジ・サーキット</h3>
+<p>架空のポップアップフェアのイベントサイト（作例）。開催概要・出店情報・スケジュールをまとめたイベント紹介ページ。</p>
+<a class="btn" href="https://butti0108-spec.github.io/niji-fes/">サイトを見る</a>
+</div>
+<div class="card">
+<a href="reserve-jisseki.html"><img class="fig-photo" src="assets/case-top-pc.png" alt="lulu SPORTS CONDITIONING SALONのホームページの画面キャプチャ" width="1280" height="900" loading="lazy"></a>
+<p class="slabel">予約システム</p>
+<h3>lulu SPORTS CONDITIONING SALONのホームページと予約システム</h3>
+<p>横浜・金沢文庫のlulu SPORTS CONDITIONING SALON様の、ホームページと予約システム一式を制作しました。近日公開予定です。</p>
+<a class="btn" href="reserve-jisseki.html">実績紹介を見る</a>
+</div>
+
+  <div class="card">
+    <a href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/02-salon-lueur.html"><img class="fig-photo" src="thumbs/lueur-card.jpg" alt="ヘアサロン LUEURの見本ページの画面（スマートフォン表示のトップ画面）" width="720" height="450" loading="lazy"></a>
+    <p class="slabel">見本サイト</p>
+    <h3>5,000円プランの見本「ヘアサロン LUEUR」</h3>
+    <p>名刺代わりのホームページの見本です。この形のページが、型と色を選ぶご自身で作るプランで、5,000円から作れます（丸投げ2万円）。</p>
+    <a class="btn" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/02-salon-lueur.html">サイトを見る</a>
+  </div>
+</div>
+    
+</div>
+
+<!-- About -->
+<div class="sec" id="about">
+<h2 class="big">自己紹介</h2>
+<p><strong>アーチデザイン工房 代表・Web交通誘導員 増渕 敦（Atsushi Masubuchi）</strong></p>
+
+<h3 class="subh">Webの交通誘導員って？</h3>
+<p>ホームページを自分で作りたい方には、できるだけ簡単に作れる方法をご案内します。</p>
+<p>専門的なご要望については、それぞれの分野を得意とする方と連携して作業を進めさせていただきます。</p>
+
+<h3 class="subh">大切にしていること</h3>
+<div class="value-grid">
+<div class="value-card">
+<h4>【使う人基準】</h4>
+<p>見た目の新しさより、触ったときに迷わないかを先に判断する。</p>
+</div>
+<div class="value-card">
+<h4>【優先順位】</h4>
+<p>伝えたい順番を決めてから並べる。</p>
+</div>
+<div class="value-card">
+<h4>【統一感】</h4>
+<p>色・見出し・余白のトーンをサイト全体でそろえる。ページごとの見た目がそろうようにする。</p>
+</div>
+<div class="value-card">
+<h4>【引き算】</h4>
+<p>足す前に、無くても伝わるかを見る。かっこいいだけの、意味のないものは置かない。無駄な演出を省く分、金額を抑えられます。</p>
+</div>
+</div>
+
+<h3 class="subh">強み</h3>
+<div class="strength">
+<div class="strength-layout">
+<div class="demo-cards">
+<a class="demo-card" href="https://appkobo.ai-shin-ka.com/vital.html">
+<span class="dc-frame"><img src="thumbs/vital.jpg" alt="バイタル記録ノートの画面（血圧・脈拍・体重・体温の記録）" loading="lazy"></span>
+<span class="dc-open">タップで開く</span>
+</a>
+</div>
+<div>
+<h4>要望を「困りごと」から聞く</h4>
+<p>いきなり画面を作るのではなく、何に困っているかを先に聞いて、必要なものを作ります。</p>
+<h4>課題から設計する力</h4>
+<p>「<a href="https://appkobo.ai-shin-ka.com/vital.html">バイタル記録ノート</a>」は、実際の母の困りごとから、機能・構成・画面を考えました。</p>
+<h4>実物で判断する</h4>
+<p>言葉だけで決めず、画面を触ってから直します。</p>
+</div>
+</div>
+</div>
+
+<details class="hobby">
+<summary><h3 class="subh subh-lg">仕事を離れた時間</h3></summary>
+<p>仕事を離れた時間には、お囃子にも親しんでいます。地域の人たちと音を合わせる時間は、私にとって大切なひとときです。</p>
+<img class="fig-photo fig-mt" src="assets/ohayashi-photo.jpg" alt="お囃子の笛を吹く様子" width="1920" height="1189" loading="lazy">
+</details>
+</div>
+
 <!-- Contact -->
 <div class="sec" id="contact">
 <h2 class="big">お問い合わせ</h2>
+<div class="card">
 <p>何か希望のある方はもちろん、どんなことを聞いていいかよくわからない方も、お気軽にご相談ください。</p>
 <p>使い分けの目安として、ちょっとした質問は公式LINEから、具体的なご相談はZoomでお受けしています。</p>
+<div class="contact-btns">
 <a class="btn sub" href="https://line.me/R/ti/p/@799qinao">公式LINEはこちら</a>
 <a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949">Zoom相談はこちら</a>
 </div>
-
 <p class="diag-sidepath">まずは診断で確認したい方はこちら → <a href="diag-web.html">ウェブ診断</a>／<a href="diag-app.html">アプリ診断</a>／<a href="diag-reserve.html">予約システム診断</a></p>
+</div>
+</div>
 
 </div>
 

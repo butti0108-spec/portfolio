@@ -6,48 +6,82 @@
 <title>コーディングのご依頼｜アーチデザイン工房</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="flow.css">
+<style>
+.wrap>h1{font-family:"Shippori Mincho",serif;font-size:clamp(2.3rem,6vw,3.4rem);color:#1e5a10;text-align:center;line-height:1.3}
+.catch{text-align:center}
+.section-title{display:flex;align-items:center;justify-content:center;gap:14px;color:#1e5a10;font-family:"Shippori Mincho",serif;text-align:center}
+.section-title::before,.section-title::after{content:"";height:1px;width:64px;max-width:18vw;background:#1e5a10;flex:0 0 auto}
+.card{text-align:center}
+.price-intro{text-align:center}
+table.price{width:100%;border-collapse:collapse;text-align:left}
+table.price th,table.price td{padding:18px 20px;border-bottom:1px solid #dfe8d8;vertical-align:middle}
+table.price tr.base th,table.price tr.base td{background:#1e5a10;color:#fff}
+.price-main{font-size:clamp(2rem,6vw,2.9rem);font-weight:900;color:#fff;white-space:nowrap;line-height:1.1}
+.price-note{font-size:.85rem;color:#fff;white-space:nowrap}
+.price-big{font-size:clamp(1.4rem,4vw,1.9rem);font-weight:900;color:#1e5a10;white-space:nowrap}
+.works-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;text-align:left}
+.works-grid figure{margin:0}
+.works-grid img{width:100%;height:auto;display:block;border-radius:12px}
+.works-text{text-align:center}
+.consult{text-align:center}
+.consult-buttons{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.btn{display:inline-block;background:#1e5a10;color:#fff;border:2px solid #1e5a10;border-radius:999px;padding:12px 26px;font-weight:700;text-decoration:none}
+.btn-line{display:inline-block;background:#fff;color:#1e5a10;border:2px solid #1e5a10;border-radius:999px;padding:12px 26px;font-weight:700;text-decoration:none}
+@media(max-width:700px){
+.works-grid{grid-template-columns:1fr}
+table.price tr{display:block;padding:8px 0}
+table.price th,table.price td{display:block;text-align:center;border-bottom:none;padding:6px 12px}
+table.price tr{border-bottom:1px solid #dfe8d8}
+.price-main{font-size:2.1rem}
+}
+</style>
 </head>
 <body>
-
 <header class="site-header">
 <div class="inner">
 <a class="brand" href="https://ai-shin-ka.com/">アーチデザイン<span>工房</span></a>
-<nav><a href="https://ai-shin-ka.com/">入口</a><a href="web.html">ウェブ工房</a><a href="app.html">アプリ工房</a><a href="reserve.html">予約システム</a></nav>
+<nav><a href="https://ai-shin-ka.com/">入口</a><a href="web.html">ウェブ工房</a><a href="app.html">アプリ工房</a><a href="coding.html" aria-current="page">コーディング</a></nav>
 </div>
 </header>
-
 <div class="wrap">
 <h1>コーディングのご依頼</h1>
 <p class="catch">コーディングのみのご依頼も、お受けしています</p>
-<h2 id="price">料金</h2>
-<p>LPと通常ページは区別せず、料金は次のとおりです（いずれも税込）。</p>
+<section class="card">
+<h2 id="price" class="section-title">料金</h2>
+<p class="price-intro">LPと通常ページは区別せず、料金は次のとおりです（いずれも税込）。</p>
 <table class="price">
-<tr><th>基本料金</th><td>50,000円（5ページまで含みます）</td></tr>
-<tr><th>ページ追加</th><td>6ページ目からは、1ページにつき10,000円を加算します</td></tr>
-<tr><th>構成から組み立てる場合</th><td>構成がざっくりで、組み立てながら考えるものは、100,000円からとなります</td></tr>
+<tr class="base"><th>基本料金</th><td><span class="price-main">50,000円</span> <span class="price-note">（5ページまで含みます）</span></td></tr>
+<tr><th>ページ追加</th><td>6ページ目からは、1ページにつき<span class="price-big">10,000円</span>を加算します</td></tr>
+<tr><th>構成から組み立てる場合</th><td>構成がざっくりで、組み立てながら考えるものは、<span class="price-big">100,000円から</span>となります</td></tr>
 </table>
-<h2 id="fix">修正について</h2>
+</section>
+<section class="card">
+<h2 id="fix" class="section-title">修正について</h2>
 <p>修正は、公開までは回数・内容とも無制限で、ご納得いただけるまで対応いたします。</p>
 <p>途中で構成そのものが根本的に変わるようであれば、別案件として改めてご相談させてください。</p>
-
-<h2 id="works">制作の実績</h2>
+</section>
+<section class="card">
+<div class="works-grid">
+<figure><a href="reserve-jisseki.html"><img src="images/reserve-jisseki-top.png" alt="制作実績の写真"></a></figure>
+<div class="works-text">
+<h2 id="works" class="section-title">制作の実績</h2>
 <p>こういうページを作っています。ホームページと予約システム一式の制作実績を、画面の写真つきでご紹介しています。</p>
-<figure class="fig-shot" style="max-width:560px;">
-<a href="reserve-jisseki.html"><img src="assets/case-top-pc.png" alt="制作したサロンのホームページのトップ画面（パソコン幅）" width="1280" height="900" loading="lazy"></a>
-<figcaption><a href="reserve-jisseki.html">制作実績のご紹介を見る</a></figcaption>
-</figure>
-
-<h2 id="contact">ご相談</h2>
-<a class="btn sub" href="https://line.me/R/ti/p/@799qinao">公式LINEで相談する</a>
-<a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949">相談を予約する</a>
+<p><a class="btn" href="reserve-jisseki.html">制作実績のご紹介を見る</a></p>
 </div>
-
+</div>
+</section>
+<section class="consult">
+<h2 id="contact" class="section-title">ご相談</h2>
+<p class="consult-buttons"><a class="btn-line" href="https://line.me/R/ti/p/@799qinao">公式LINEで相談する</a><a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949">相談を予約する</a></p>
+</section>
+</div>
 <footer class="site-footer">
 <div class="inner">
-<p class="fname"><a href="https://ai-shin-ka.com/">アーチデザイン工房</a></p><p><small><a href="https://ai-shin-ka.com/business-info/">事業者情報</a></small></p>
-<nav><a href="https://ai-shin-ka.com/">入口</a><a href="web.html">ウェブ工房</a><a href="app.html">アプリ工房</a><a href="reserve.html">予約システム</a></nav>
+<a class="footer-brand" href="https://ai-shin-ka.com/">アーチデザイン<span>工房</span></a>
+<p class="footer-note">このサイトはGitHub Pagesで公開しています。</p>
+<p class="copyright">© 2025 アーチデザイン工房</p>
 </div>
 </footer>
 </body>

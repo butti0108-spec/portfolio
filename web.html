@@ -8,16 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="flow.css">
-<style>
-/* 入口は大きなボタン1つにし、中で「自分で作る／丸投げ」を分ける
-   （2026-12-26 本人決定：小さいボタンをあちこちに置かない） */
-.big-entry{display:block;width:100%;background:var(--brand-deep);color:#fff;border:none;border-radius:999px;
-  padding:20px 22px;text-align:center;font-weight:bold;font-size:1.15rem;margin:16px 0;cursor:pointer}
-.big-entry:hover{background:var(--brand)}
-.choice-panel{border:2px solid var(--brand-deep);border-radius:14px;padding:16px 18px;margin:0 0 16px;background:#fff}
-.choice-panel p{margin:10px 0 4px}
-.choice-panel .btn{margin:8px 0 12px}
-</style>
 
 <style>
 .t-title{color:#a35c0e;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:900;font-size:clamp(2rem,6.5vw,2.7rem);letter-spacing:.02em}
@@ -63,26 +53,6 @@
 <p><b><a href="https://butti0108-spec.github.io/kantan-hp-kobo/omakase.html">お任せ　20,000円から</a></b></p>
 <p>文章づくりから工房にお任せいただく形です。公開までは、修正回数無制限・無料でお直しします。</p><p><a class="btn" href="https://butti0108-spec.github.io/kantan-hp-kobo/omakase.html">丸投げでお任せしたい方はこちら</a></p>
 </div>
-<button type="button" class="big-entry" id="createBtn" aria-expanded="false">ページを作成される方はこちら</button>
-<div class="choice-panel" id="createPanel" hidden>
-<p><b>自分で作りたい方</b>（公開のみ　5,000円）</p>
-<a class="btn sub" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">自分で作る（5,000円）はこちらから</a>
-<p><b>丸投げでお任せしたい方</b>（お任せ　20,000円から）</p>
-<a class="btn" href="https://butti0108-spec.github.io/kantan-hp-kobo/omakase.html">丸投げでお任せ（20,000円から）はこちらから</a>
-</div>
-<script>
-(function(){
-  var btn = document.getElementById('createBtn');
-  var panel = document.getElementById('createPanel');
-  if (!btn || !panel) return;
-  btn.addEventListener('click', function(){
-    var open = panel.hidden;
-    panel.hidden = !open;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-  });
-})();
-</script>
 <h3 class="subh">始め方</h3>
 <p>始め方は2通りあります。見本を選んで、そのまま編集を始めていただいても大丈夫です。先にご相談いただいてから始めることもできます。どちらから始めても、同じプラン・同じ進め方になります。</p>
 <h3 class="subh">サポート</h3>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アプリ工房｜プランA・B・C ― 記録・集計・状態管理（税込・買い切り）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flow.css">
+<style>
+.t-catch{color:#a35c0e;font-weight:700}
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.ov{border:1px solid #e5d9cf;border-radius:12px;padding:14px;background:#fff}
+.ov h3{margin:0 0 4px}
+.ov .yen{font-weight:900;color:#a35c0e}
+.ov p{margin:6px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;position:sticky;top:0;z-index:5;background:#f6efe8;padding-top:8px}
+.tab-btn{flex:1;min-width:180px;padding:14px 10px;border:2px solid #a35c0e;border-bottom:none;border-radius:12px 12px 0 0;background:#f6efe8;color:#2b2118;font-weight:900;cursor:pointer;font-size:1rem;font-family:inherit}
+.tab-btn[aria-selected="true"]{background:#a35c0e;color:#fff;box-shadow:inset 0 -4px 0 #7c3f12}.tab-btn[aria-selected="true"]::after{content:"（選択中）";font-size:.85em}
+.tab-panel{border:2px solid #a35c0e;border-radius:0 0 14px 14px;padding:20px 18px;background:#fff}
+.tab-panel h2{margin-top:0}
+.plan-links a{margin:0 4px}
+.demo-cards{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 8px}
+.demo-card{width:250px;max-width:100%;background:#fff;border:1px solid #e5d9cf;border-radius:16px;padding:10px 10px 12px;text-decoration:none;color:#2b2118;box-shadow:0 2px 10px rgba(90,60,20,.06)}
+.demo-card:hover{border-color:#c9a35c}
+.dc-frame{display:block;background:#fff;border:1px solid #e8e2d9;border-radius:14px;padding:6px}
+.dc-frame img{width:100%;display:block;border-radius:10px}
+.dc-name{display:block;margin-top:10px;font-weight:900;text-align:center;font-size:1.05rem}
+.dc-open{display:block;text-align:center;font-size:.92rem;color:#a35c0e;font-weight:700;margin-top:2px}
+.dc-sub{display:block;text-align:center;font-size:.92rem;color:#5b5348;margin-top:2px}
+.phone{width:280px;max-width:100%;margin:14px auto;border:10px solid #2b2118;border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12)}.phone-screen{padding:12px;font-size:14px}.ph-head{background:#a35c0e;color:#fff;font-weight:900;text-align:center;padding:8px;margin:-12px -12px 10px}.ph-row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0}.ph-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}.ph-done{background:#e6f4ea;color:#1e7d32}.ph-todo{background:#fdeeda;color:#a35c0e}.ph-bars{display:flex;align-items:flex-end;gap:8px;height:70px;margin:8px 0}.ph-bar{flex:1;background:#c67c2e;border-radius:4px 4px 0 0}.ph-btn{display:block;text-align:center;background:#a35c0e;color:#fff;border-radius:999px;padding:8px;margin-top:10px;font-weight:700}.ph-note{font-size:12px;color:#5b5348}.ph-cap{text-align:center;font-size:13px;color:#5b5348}.tab-panel.switched{animation:panelFlash .65s ease}@keyframes panelFlash{from{background:#fdf0e0}to{background:#fff}}@media(max-width:640px){.overview{grid-template-columns:1fr}.demo-card{width:100%}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="inner"><p class="brand"><a href="https://ai-shin-ka.com/">アーチデザイン工房</a></p><nav><a href="web.html">ウェブ工房</a><a href="app.html">アプリ工房</a><a href="reserve.html">予約システム</a><a href="coding.html">コーディング</a></nav></div></header>
+<main class="wrap">
+<h1>アプリ工房のプラン一覧</h1>
+<p class="t-catch">記録・集計・状態管理の3プランを、1枚のページにまとめました</p>
+<p>アプリ工房のプランは、記録のためのプランA、集計・グラフ・帳票PDFを加えたプランB、状態管理と項目連携を加えたプランCの3つです。試作品は無料でお作りします。実際に使っていただいてから、購入されるかどうかをお決めいただけます。料金は税込・買い切り・月額なし。まずはプランAで始めて、あとから差額でプランB・プランCへ広げることもできます。</p>
+<h2>3プランの要点</h2>
+<div class="overview">
+<div class="ov"><h3>プランA ― 記録</h3><p class="yen">50,000円（税込・買い切り）</p><p>毎日の記録を、スマホに残すための基本プランです</p><p><a href="#plan-a">プランAを見る</a></p></div>
+<div class="ov"><h3>プランB ― 集計</h3><p class="yen">80,000円（税込・買い切り）</p><p>記録に、集計・グラフ・帳票PDFを加えたプランです</p><p><a href="#plan-b">プランBを見る</a></p></div>
+<div class="ov"><h3>プランC ― 状態管理</h3><p class="yen">100,000円（税込・買い切り）</p><p>記録・集計に、状態管理と項目連携を加えたプランです</p><p><a href="#plan-c">プランCを見る</a></p></div>
+</div>
+<div class="tabs" id="plan-tabs" role="tablist" aria-label="アプリ工房のプラン">
+<button type="button" class="tab-btn" id="tab-a" role="tab" aria-selected="true" aria-controls="plan-a">プランA ― 記録（50,000円）</button>
+<button type="button" class="tab-btn" id="tab-b" role="tab" aria-selected="false" aria-controls="plan-b" tabindex="-1">プランB ― 集計（80,000円）</button>
+<button type="button" class="tab-btn" id="tab-c" role="tab" aria-selected="false" aria-controls="plan-c" tabindex="-1">プランC ― 状態管理（100,000円）</button>
+</div>
+<div class="tab-panel" id="plan-a" role="tabpanel" aria-labelledby="tab-a">
+<h2>プランA ― 記録（アプリ工房）</h2>
+<p class="t-catch">毎日の記録を、スマホに残すための基本プランです</p>
+<p>紙のカルテや記録カード、データが増え続け、探すだけで時間がかかっていませんか。プランAは、記録の入力と保存、一覧と検索、CSV入出力までをそろえた、記録のためのプランです。紙の台帳を、そのままスマホへ移す形です。</p><p><b>料金：50,000円（税込・買い切り・月額なし）</b><br>含まれるもの：記録の入力と保存、一覧と検索、CSV入出力</p>
+<h3>このプランでできること</h3>
+<ul>
+<li>記録の入力と保存（項目は、お使いの記録用紙に合わせます）</li>
+<li>一覧と検索（日付や名前、項目で絞り込み）</li>
+<li>CSV入出力（パソコンの表計算ソフトへ渡せます）</li>
+</ul>
+<h3>触れる作例</h3>
+<p>下の作例は、実際のアプリを触って確かめられるものです。スマホの画面そのままに動きます。※バイタル記録ノートは、プランB相当の作例です。こちらは集計・グラフが入っているため、プランBのイメージとしてもご覧いただけます。</p><div class="phone"><div class="phone-screen"><div class="ph-head">記録ノート</div><div class="ph-row"><span>12/27 血圧</span><b>120/80</b></div><div class="ph-row"><span>12/27 脈拍</span><b>68</b></div><div class="ph-row"><span>12/26 血圧</span><b>118/76</b></div><div class="ph-row"><span>12/26 体重</span><b>60.2kg</b></div><div class="ph-btn">保存する</div></div></div><p class="ph-cap">記録の入力と保存、一覧と検索ができます。</p>
+<div class="demo-cards">
+<a class="demo-card" href="https://butti0108-spec.github.io/vital-record-notebook/index.html?test=1"><span class="dc-frame"><img src="thumbs/vital.jpg" alt="バイタル記録ノートの画面（血圧・脈拍・体重・体温の記録）" loading="lazy"></span><span class="dc-name">バイタル記録ノート</span><span class="dc-sub">プランB相当の作例</span><span class="dc-open">タップで開く</span></a>
+<a class="demo-card" href="https://appkobo.ai-shin-ka.com/demo-karte.html"><span class="dc-frame"><img src="thumbs/karte.jpg" alt="サロン・カルテの画面（顧客カルテ＆来店履歴）" loading="lazy"></span><span class="dc-name">サロン・カルテ</span><span class="dc-sub">プランAの作例</span><span class="dc-open">タップで開く</span></a>
+</div>
+<p class="linkline">実際に使っている方の声 → <a href="https://appkobo.ai-shin-ka.com/vital.html#voice">開発者の母が実際に使ってみた感想</a></p>
+</div>
+<div class="tab-panel" id="plan-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+<h2>プランB ― 集計（アプリ工房）</h2>
+<p class="t-catch">記録に、集計・グラフ・帳票PDFを加えたプランです</p>
+<p>プランBは、プランA（記録）の内容に、集計とグラフ、帳票のPDF出力を追加したプランです。数字をまとめてひと目で見たい、書類の形にして印刷したり渡したりしたい、という方へ。月末の集計作業が、その場で終わります。</p><p><b>料金：80,000円（税込・買い切り・月額なし）</b><br>含まれるもの：プランAの内容に、集計とグラフ、帳票のPDF出力を追加</p>
+<h3>このプランでできること</h3>
+<ul>
+<li>プランAの内容すべて（記録の入力と保存、一覧と検索、CSV入出力）</li>
+<li>集計とグラフ（期間や種別で絞り込み、数字をひと目で確認）</li>
+<li>帳票のPDF出力（書類の形にして印刷・共有ができます）</li>
+</ul>
+<h3>触れる作例</h3>
+<p>下の作例は、実際のアプリを触って確かめられるものです。スマホの画面そのままに動きます。</p><div class="phone"><div class="phone-screen"><div class="ph-head">記録ノート</div><div class="ph-row"><span>12/27 血圧</span><b>120/80</b></div><div class="ph-row"><span>12/26 血圧</span><b>118/76</b></div><p class="ph-note">今月の集計</p><div class="ph-bars"><div class="ph-bar" style="height:40%"></div><div class="ph-bar" style="height:65%"></div><div class="ph-bar" style="height:85%"></div><div class="ph-bar" style="height:55%"></div></div><div class="ph-row"><span>今月の記録</span><b>12件</b></div><div class="ph-btn">帳票PDFを出す</div></div></div><p class="ph-cap">集計とグラフ、帳票のPDF出力が加わります。</p><div class="demo-cards"><a class="demo-card" href="https://appkobo.ai-shin-ka.com/demo-report.html"><span class="dc-frame"><img src="thumbs/report.jpg" alt="売上レポートの画面（集計・グラフ・帳票）" loading="lazy"></span><span class="dc-name">売上レポート</span><span class="dc-open">タップで開く</span></a>
+</div>
+</div>
+<div class="tab-panel" id="plan-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+<h2>プランC ― 状態管理（アプリ工房）</h2>
+<p class="t-catch">記録・集計に、状態管理と項目連携を加えたプランです</p>
+<p>プランCは、プランB（集計）の内容に、一点ごとの状態管理と項目連携を追加したプランです。「済み／未済み」のような進み具合が分かって、項目同士が連動して動きます。今の状況を確認したり、次にやることをお知らせしたりしたい方へ。</p><p><b>料金：100,000円（税込・買い切り・月額なし）</b><br>含まれるもの：プランBの内容に、一点ごとの状態管理と項目連携を追加</p><p><b>連携オプション：+50,000円</b><br>プランC（状態管理・100,000円）が前提のオプションです。プランCに+50,000円で付けられ、合計150,000円になります。スプレッドシートやパソコンとの双方向の連携（スマホで入れた内容がシートに、シートで直した内容がアプリに反映されます）</p><p class="note">※言葉の区別：「項目連携」は、アプリの中の項目同士が連動する機能で、このプランCに含まれます。「連携オプション」は、スプレッドシートやパソコンなど、アプリの外との連携です。</p>
+<h3>このプランでできること</h3>
+<ul>
+<li>プランBの内容すべて（記録の入力と保存、一覧と検索、CSV入出力、集計とグラフ、帳票のPDF出力）</li>
+<li>状態管理（一点ごとの「済み／未済み」などが分かります）</li>
+<li>項目連携（アプリの中の項目同士が連動して動きます）</li>
+</ul>
+<h3>触れる作例</h3>
+<p>下の作例は、実際のアプリを触って確かめられるものです。スマホの画面そのままに動きます。</p><div class="phone"><div class="phone-screen"><div class="ph-head">記録ノート</div><div class="ph-row"><span>在庫チェック</span><span class="ph-chip ph-done">済み</span></div><div class="ph-row"><span>発注の確認</span><span class="ph-chip ph-todo">未済み</span></div><div class="ph-row"><span>棚卸し</span><span class="ph-chip ph-todo">未済み</span></div><p class="ph-note">項目連携：発注数が在庫数に連動します</p><div class="ph-row"><span>集計（今月）</span><b>12件</b></div><div class="ph-row"><span>連携オプション</span><b>シートと連携中</b></div></div></div><p class="ph-cap">状態管理と項目連携が加わります。</p><div class="demo-cards"><a class="demo-card" href="https://appkobo.ai-shin-ka.com/demo-stock.html"><span class="dc-frame"><img src="thumbs/stock.jpg" alt="在庫管理ノートの画面" loading="lazy"></span><span class="dc-name">在庫管理ノート</span><span class="dc-open">タップで開く</span></a>
+</div>
+</div>
+
+<h2>進め方</h2>
+<ol class="flow-steps">
+<li class="fs"><b>STEP 1 ヒアリングと見積り</b><br>記録の項目と、使い方をうかがいます。見積りを出すときは、料金が確定しているので、追加の料金はかかりません。</li>
+<li class="fs"><b>STEP 2 試作品（無料）</b><br>最短2〜3日で試作品をお渡しします。7日間、実際に使っていただきます。※試作品は、すべての機能を入れたものではなく、主な機能に絞ったものです。</li>
+<li class="fs"><b>STEP 3 調整と購入</b><br>試作品の使い心地に合わせて、項目や表示を調整します。気に入っていただけたら、購入の手続きへ進みます。購入後に、すべての機能を入れた本番のアプリを公開します。</li>
+<li class="fs"><b>STEP 4 使い方のご案内</b><br>本番のアプリの使い方を、書面でお渡しします。分かりにくいところは、追加料金なしでご相談いただけます。</li>
+</ol>
+<h2>よくある質問</h2>
+<p><b>Q. 試作品は本当に無料ですか？</b><br>A. はい。無料で試作品をお作りします。最短2〜3日でお渡しし、7日間の試用期間に実際に使っていただいてから、購入するかどうかをお決めいただけます。試作品と試用期間の詳しい条件は、アプリ工房の<a href="https://appkobo.ai-shin-ka.com/faq.html#q2">よくある質問</a>と<a href="https://appkobo.ai-shin-ka.com/terms.html#art2">利用条件（第2条）</a>にまとめています。</p>
+<p><b>Q. 今お使いの記録用紙の項目を、そのまま使えますか？</b><br>A. はい。お使いの記録用紙の項目に合わせて作ります。項目の追加や変更もできます。まずは今の記録用紙を見せていただければ、同じ形で作ります。</p>
+<p><b>Q. あとから機能を広げることはできますか？</b><br>A. はい。まずはプランAで始めて、あとから差額でプランB・プランCへ広げることもできます。広げるときは、差額のみで対応します。なお、差額は、購入時点の価格（税込）をもとに計算します。</p>
+<p><b>Q. パソコンやスプレッドシートと連携できますか？</b><br>A. プランC（状態管理）に、連携オプション（+50,000円）を付ける形で対応します（プランCと合わせて合計150,000円）。スマホで入れた内容がシートに反映され、シートやパソコンで直した内容もアプリに反映される、双方向の連携です。</p>
+<h2 id="contact">ご相談</h2>
+<p><a class="btn sub" href="https://line.me/R/ti/p/@799qinao">公式LINEで相談する</a></p>
+<p><a class="btn" href="https://timerex.net/s/atsushi.masubuchi.work_5023/98060949">相談予約をする</a></p>
+<p><a href="app.html">アプリ工房のページへ戻る</a></p>
+</main>
+<footer class="site-footer"><div class="inner"><p class="fname"><a href="https://ai-shin-ka.com/">アーチデザイン工房</a></p><nav><a href="https://ai-shin-ka.com/">入口</a><a href="web.html">ウェブ工房</a><a href="app.html">アプリ工房</a><a href="reserve.html">予約システム</a><a href="coding.html">コーディング</a></nav></div></footer>
+<script>
+(function(){
+  var tabs={a:document.getElementById('tab-a'),b:document.getElementById('tab-b'),c:document.getElementById('tab-c')};
+  var panels={a:document.getElementById('plan-a'),b:document.getElementById('plan-b'),c:document.getElementById('plan-c')};
+  function keyFromHash(){var h=(location.hash||'').replace('#','');return (h==='plan-a'||h==='plan-b'||h==='plan-c')?h.slice(5):'a';}
+  function activate(key,focusTab){
+    ['a','b','c'].forEach(function(k){var on=k===key;tabs[k].setAttribute('aria-selected',on?'true':'false');tabs[k].tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focusTab)tabs[key].focus();
+  }
+  Object.keys(tabs).forEach(function(k){
+    tabs[k].addEventListener('click',function(){activate(k,false);panels[k].classList.remove('switched');void panels[k].offsetWidth;panels[k].classList.add('switched');setTimeout(function(){panels[k].classList.remove('switched');},650);history.replaceState(null,'','#plan-'+k);});
+    tabs[k].addEventListener('keydown',function(e){
+      var order=['a','b','c'];var i=order.indexOf(k);var n=null;
+      if(e.key==='ArrowRight')n=order[(i+1)%3];
+      if(e.key==='ArrowLeft')n=order[(i+2)%3];
+      if(e.key==='Home')n='a';
+      if(e.key==='End')n='c';
+      if(n){e.preventDefault();activate(n,true);panels[n].classList.remove('switched');void panels[n].offsetWidth;panels[n].classList.add('switched');setTimeout(function(){panels[n].classList.remove('switched');},650);history.replaceState(null,'','#plan-'+n);}
+    });
+  });
+  window.addEventListener('hashchange',function(){var k2=keyFromHash();activate(k2,false);panels[k2].classList.remove('switched');void panels[k2].offsetWidth;panels[k2].classList.add('switched');setTimeout(function(){panels[k2].classList.remove('switched');},650);document.getElementById('plan-tabs').scrollIntoView();});
+  activate(keyFromHash(),false);
+  if(location.hash){document.getElementById('plan-tabs').scrollIntoView();}
+})();
+</script>
+</body>
+</html>

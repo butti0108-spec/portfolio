@@ -177,7 +177,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
      オプション（サポート・ページ追加・独自ドメイン）は質問では聞かず、
      結果の下で「つける／つけない」を選ぶと合計が変わる形（2026-12-21 本人決定）。
      サポートは +5,000円（公開までの修正2回分＋ビデオ通話1時間）。
-     10,000円は「5,000円＋サポート」、55,000円は「50,000円＋サポート」の合計として出す。 */
+     10,000円は「5,000円＋サポート」の合計として出す。サポートは2万円以下のプランだけに付けられ、50,000円プランでは選択肢自体を出さない。 */
   var QUESTIONS = [
     { key:"q1", short:"ページの種類", title:"作りたいのは、どんなページですか？", sub:"いちばん近いものを1つ選んでください。",
       options:[
@@ -236,11 +236,18 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       anchor:"web-20000.html", base:20000, kara:true };
   }
 
+  function supportAvailable(){
+    /* サポート（+5,000円）は「2万円以下のプランにお付けできます」。
+       50,000円プランでは選択肢自体を出さず、合計・リンク先・コピー用テキストにも一切影響させない。 */
+    return basePlan().base <= 20000;
+  }
+
   function calc(){
     var bp = basePlan();
     var desc = bp.desc;
     var anchor = bp.anchor;
-    if(state.opts.support){
+    var supportOn = state.opts.support && supportAvailable();
+    if(supportOn){
       desc += " サポート付きです。";
       if(anchor === "web-5000.html") anchor = "web-10000.html";
       if(anchor === "web-50000.html") anchor = "web-55000.html";
@@ -248,12 +255,13 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     var lines = [{ label:bp.lineLabel, price:bp.base, kara:bp.kara, sogaku:bp.sogaku }];
     OPTIONS.forEach(function(o){
       if(!state.opts[o.key]) return;
+      if(o.key === "support" && !supportOn) return;
       if(o.key === "support") lines.push({ label:SUPPORT_LABEL, price:o.price });
       else if(o.qty) lines.push({ label:o.label + "（" + state.pageCount + "ページ × " + yen(o.price) + "）", price:o.price * state.pageCount });
       else lines.push({ label:o.label, price:o.price });
     });
     var total = lines.reduce(function(s,l){ return s + l.price; }, 0);
-    var display = bp.plan + (state.opts.support ? "（サポート付き）" : "");
+    var display = bp.plan + (supportOn ? "（サポート付き）" : "");
     var totalKara = !!bp.kara && total === bp.base;
     var totalSogaku = !!bp.sogaku && (total === 50000 || total === 55000);
     return { plan:bp.plan, display:display, desc:desc, anchor:anchor, lines:lines, total:total, totalKara:totalKara, totalSogaku:totalSogaku };
@@ -305,6 +313,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
   function renderOptions(){
     var list = $("opt-list"); list.innerHTML = "";
     OPTIONS.forEach(function(o){
+      if(o.key === "support" && !supportAvailable()) return;
       var row = document.createElement("div"); row.className = "opt-row";
       var priceText = o.qty ? ("1" + o.unit + " " + yen(o.price)) : ("+" + yen(o.price));
       var html = '<div class="opt-top"><div class="opt-info"><span class="opt-name">' + o.label + '</span>';

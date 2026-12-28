@@ -224,7 +224,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     if(ans(3) === "self"){
       return { plan:"ご自身で更新できる仕組みプラン", lineLabel:"ご自身で更新できる仕組みプラン",
         desc:"公開後もご自身で文章や写真を直せる仕組みで作ります。基本プランとの合算ではなく、このプランの総額です。",
-        anchor:"web-50000.html", base:50000 };
+        anchor:"web-50000.html", base:50000, sogaku:true };
     }
     if(ans(2) === "self"){
       return { plan:"ご自身で作るプラン", lineLabel:"ご自身で作るプラン（公開のみ）",
@@ -233,7 +233,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     }
     return { plan:"お任せプラン", lineLabel:"お任せプラン",
       desc:"文章や画像の入れ替えを工房が代行するプランです。公開後の修正は、その都度工房へご依頼いただけます。",
-      anchor:"web-20000.html", base:20000 };
+      anchor:"web-20000.html", base:20000, kara:true };
   }
 
   function calc(){
@@ -245,7 +245,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
       if(anchor === "web-5000.html") anchor = "web-10000.html";
       if(anchor === "web-50000.html") anchor = "web-55000.html";
     }
-    var lines = [{ label:bp.lineLabel, price:bp.base }];
+    var lines = [{ label:bp.lineLabel, price:bp.base, kara:bp.kara, sogaku:bp.sogaku }];
     OPTIONS.forEach(function(o){
       if(!state.opts[o.key]) return;
       if(o.key === "support") lines.push({ label:SUPPORT_LABEL, price:o.price });
@@ -254,9 +254,13 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     });
     var total = lines.reduce(function(s,l){ return s + l.price; }, 0);
     var display = bp.plan + (state.opts.support ? "（サポート付き）" : "");
-    return { plan:bp.plan, display:display, desc:desc, anchor:anchor, lines:lines, total:total };
+    var totalKara = !!bp.kara && total === bp.base;
+    var totalSogaku = !!bp.sogaku && (total === 50000 || total === 55000);
+    return { plan:bp.plan, display:display, desc:desc, anchor:anchor, lines:lines, total:total, totalKara:totalKara, totalSogaku:totalSogaku };
   }
   function yen(n){ return n.toLocaleString("ja-JP") + "円"; }
+  function lineYen(l){ return (l.sogaku ? "総額" : "") + yen(l.price) + (l.kara ? "から" : ""); }
+  function totalYen(r){ return (r.totalSogaku ? "総額" : "") + yen(r.total) + (r.totalKara ? "から" : ""); }
 
   function setProgress(n){
     var total = QUESTIONS.length;
@@ -364,8 +368,8 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     var r = calc();
     $("r-verdict").textContent = r.display;
     $("r-reason").textContent = r.desc;
-    var rows = r.lines.map(function(l){ return '<div class="est-row"><span class="est-label">' + l.label + '</span><span class="est-price">' + yen(l.price) + "</span></div>"; });
-    $("r-estimate").innerHTML = '<div class="est-lines">' + rows.join("") + "</div>" + '<div class="est-total-row"><span class="est-total">合計（税込）： ' + yen(r.total) + '</span></div><span class="est-note">' + ESTIMATE_NOTE + "</span>";
+    var rows = r.lines.map(function(l){ return '<div class="est-row"><span class="est-label">' + l.label + '</span><span class="est-price">' + lineYen(l) + "</span></div>"; });
+    $("r-estimate").innerHTML = '<div class="est-lines">' + rows.join("") + "</div>" + '<div class="est-total-row"><span class="est-total">合計（税込）： ' + totalYen(r) + '</span></div><span class="est-note">' + ESTIMATE_NOTE + "</span>";
     var lp = $("link-plan");
     lp.href = r.anchor;
     lp.textContent = r.plan + "の詳細はこちら";
@@ -417,8 +421,8 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     L.push(r.plan);
     L.push("");
     L.push("■ 金額の内訳（税込）");
-    r.lines.forEach(function(l){ L.push("・" + l.label + "：" + yen(l.price)); });
-    L.push("合計（税込）：" + yen(r.total));
+    r.lines.forEach(function(l){ L.push("・" + l.label + "：" + lineYen(l)); });
+    L.push("合計（税込）：" + totalYen(r));
     L.push("※" + ESTIMATE_NOTE);
     L.push("");
     L.push("アーチデザイン工房 ウェブ工房 https://butti0108-spec.github.io/portfolio/diag-web.html");

@@ -28,6 +28,16 @@
 #contact .card .diag-sidepath{margin:16px 0 0}
 @media (max-width:700px){.strength-layout{grid-template-columns:1fr}}
 @media (max-width:599px){.contact-btns{grid-template-columns:1fr}}
+#kobo .guide-grid .card.card-featured{border:3px solid var(--line);box-shadow:0 6px 20px rgba(45,122,30,0.16)}
+#kobo .feature-pill{align-self:center;display:inline-block;background:var(--brand-deep);color:#fff;border-radius:999px;padding:4px 16px;font-size:13.5px;font-weight:bold;letter-spacing:.08em;margin:8px 0 2px}
+#kobo .app-catch{font-weight:bold;font-size:19px;text-align:center;color:var(--brand-deep);margin:4px 0 0}
+#kobo .app-sub{text-align:center;font-size:15px;margin:2px 0 6px}
+#kobo .app-examples{list-style:none;margin:8px 0;padding:0;font-size:14.5px;line-height:1.7;text-align:left;flex-grow:1}
+#kobo .app-examples li{position:relative;padding-left:16px}
+#kobo .app-examples li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+#kobo .zero-line{background:var(--bg-soft);border-radius:10px;padding:8px 12px;text-align:center;flex-grow:0}
+#kobo .reserve-note,#kobo .bridge-note{font-size:14.5px;line-height:1.7}
+#kobo .bridge-note{text-align:center;color:var(--brand-deep)}
 </style>
 </head>
 <body>
@@ -62,16 +72,25 @@
 <h3>ウェブページ制作</h3>
 <p>ホームページの第一歩。見本と色を選んで、文章と写真をご用意いただければ、公開までこちらで引き受けます。</p>
 <p class="price-line price-rows"><span class="pr"><span>ご自身で作るプラン</span><span class="pr-amt">5,000円</span></span><span class="pr"><span>お任せプラン</span><span class="pr-amt">20,000円から</span></span></p>
+<p class="bridge-note">紙やExcelでの記録・管理にお困りでしたら、次の業務アプリのご案内もご覧ください。</p>
 <a class="btn" href="diag-web.html">ウェブ診断へ</a>
 </div>
 
-<div class="card">
+<div class="card card-featured">
 <img class="fig-photo" src="assets/door-app.png" alt="アプリ工房の入口画像" width="1200" height="750" loading="lazy">
 <span class="num">02</span>
+<span class="feature-pill">当工房の主力サービス</span>
 <h3>業務アプリ制作</h3>
+<p class="app-catch">あなただけが必要なアプリ</p>
+<p class="app-sub">業務の『困った』を、そのまま形にします。</p>
 <p>紙とデータの記録を、スマホの専用アプリに。探す時間を減らせるよう、一人ひとりの仕事の流れに合わせたアプリを作ります。</p>
-<p class="price-line price-rows pr-center"><span class="pr"><span class="pr-head">基本料金は3段階</span></span><span class="pr"><span>Aプラン</span><span class="pr-amt">5万円</span></span><span class="pr"><span>Bプラン</span><span class="pr-amt">8万円</span></span><span class="pr"><span>Cプラン</span><span class="pr-amt">10万円</span></span></p><p>月額費用は0円。試作品は無料でお作りします。</p>
-<p style="font-weight:bold; font-size:17px; margin:10px 0 2px; text-align:center;">あなただけが必要なアプリ</p>
+<ul class="app-examples">
+<li>お客様のカルテを、その場で記録・確認できる仕組みにしました。</li>
+<li>毎日のバイタル記録を入力するだけで、PDFとして出力できます。</li>
+<li>お店の声を集めて、次に来てもらう仕組みにもできます。</li>
+</ul>
+<p class="price-line price-rows pr-center"><span class="pr"><span class="pr-head">基本料金は3段階</span></span><span class="pr"><span>Aプラン</span><span class="pr-amt">5万円</span></span><span class="pr"><span>Bプラン</span><span class="pr-amt">8万円</span></span><span class="pr"><span>Cプラン</span><span class="pr-amt">10万円</span></span></p>
+<p class="zero-line">月額費用は0円。試作品は無料でお作りします。</p>
 <a class="btn" href="diag-app.html">アプリ診断へ</a>
 </div>
 
@@ -80,6 +99,7 @@
 <h3>予約システム</h3>
 <p>予約ページと管理画面が一式になった、小規模店舗向けの仕組みです。空き枠の確認から当日の管理まで、一つの仕組みで回せます。</p>
 <p class="price-line">全部入りパック 50万円</p>
+<p class="reserve-note">外部予約サイトの月額費や送客手数料がかからない買い切り型。機能を引き算して店舗に合わせて調整できるため、長く使うほど固定費を大きく抑えられます。</p>
 <a class="btn" href="diag-reserve.html">予約システム診断へ</a>
 </div>
 

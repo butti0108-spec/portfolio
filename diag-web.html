@@ -250,7 +250,6 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     if(supportOn){
       desc += " サポート付きです。";
       if(anchor === "web-5000.html") anchor = "web-10000.html";
-      if(anchor === "web-50000.html") anchor = "web-55000.html";
     }
     var lines = [{ label:bp.lineLabel, price:bp.base, kara:bp.kara, sogaku:bp.sogaku }];
     OPTIONS.forEach(function(o){
@@ -263,7 +262,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     var total = lines.reduce(function(s,l){ return s + l.price; }, 0);
     var display = bp.plan + (supportOn ? "（サポート付き）" : "");
     var totalKara = !!bp.kara && total === bp.base;
-    var totalSogaku = !!bp.sogaku && (total === 50000 || total === 55000);
+    var totalSogaku = !!bp.sogaku && total === 50000;
     return { plan:bp.plan, display:display, desc:desc, anchor:anchor, lines:lines, total:total, totalKara:totalKara, totalSogaku:totalSogaku };
   }
   function yen(n){ return n.toLocaleString("ja-JP") + "円"; }
@@ -382,7 +381,7 @@ h2.q{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.45;margin:0 0 6px;color:va
     var lp = $("link-plan");
     lp.href = r.anchor;
     lp.textContent = r.plan + "の詳細はこちら";
-    var THUMBS = { "web-5000.html":"thumbs/sample-lueur.jpg", "web-10000.html":"thumbs/sample-lueur.jpg", "web-20000.html":"thumbs/sample-cafe.jpg", "web-50000.html":"thumbs/sample-dental.jpg", "web-55000.html":"thumbs/sample-dental.jpg" };
+    var THUMBS = { "web-5000.html":"thumbs/sample-lueur.jpg", "web-10000.html":"thumbs/sample-lueur.jpg", "web-20000.html":"thumbs/sample-cafe.jpg", "web-50000.html":"thumbs/sample-dental.jpg" };
     $("link-thumb").href = r.anchor;
     $("r-thumb").src = THUMBS[r.anchor] || "thumbs/sample-lueur.jpg";
   }
